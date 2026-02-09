@@ -1,0 +1,34 @@
+import db from "../db.js";
+
+export function insert_range(nation_id, queue_range) {
+    try {
+        if (!nation_id || !queue_range) return false;
+
+        const q = db.prepare("INSERT INTO queue_updates (id, nation_id, queue_range) VALUES (?, ?, ?)");
+        q.run(crypto.randomUUID(), nation_id, queue_range);
+
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+export function insert_one_in_one_out(nation_id, one_in_one_out) {
+    try {
+        if (!nation_id || one_in_one_out === undefined) return false;
+
+        const q = db.prepare(`
+            INSERT INTO nation_status (nation_id, one_in_one_out, updated_at)
+            VALUES (?, ?, CURRENT_TIMESTAMP)
+            ON CONFLICT(nation_id) DO UPDATE SET
+                one_in_one_out = excluded.one_in_one_out,
+                updated_at = CURRENT_TIMESTAMP  
+            `);
+
+        q.run(nation_id, one_in_one_out);
+
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
