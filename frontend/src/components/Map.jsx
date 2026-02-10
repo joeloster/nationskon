@@ -26,7 +26,12 @@ function Map({ nations }) {
                 {nations.map((n) => {
                     return (
                         <Marker key={n.id} position={[n.lat, n.long]}>
-                            <Popup>{n.name}</Popup>
+                            <Popup>
+                                <div className="flex flex-col">
+                                    <p>{n.name}</p>
+                                    <p>{n.address}</p>
+                                </div>
+                            </Popup>
                         </Marker>
                     );
                 })}
