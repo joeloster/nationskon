@@ -1,11 +1,11 @@
-import { insert_range } from "./queries.js";
+import { insert_queue_range } from "./queries.js";
 
-function submit_queue_range(req, res) {
+function post_queue_range(req, res) {
     try {
         // nations_id ska komma från cookies
         const { nation_id, queue_range } = req.body;
 
-        if (!insert_range(nation_id, queue_range)) throw Error();
+        if (!insert_queue_range(nation_id, queue_range)) throw Error();
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {
@@ -14,4 +14,4 @@ function submit_queue_range(req, res) {
     }
 }
 
-export default submit_queue_range;
+export default post_queue_range;

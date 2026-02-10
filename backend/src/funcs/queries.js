@@ -1,6 +1,6 @@
 import db from "../db.js";
 
-export function insert_range(nation_id, queue_range) {
+export function insert_queue_range(nation_id, queue_range) {
     try {
         if (!nation_id || !queue_range) return false;
 
@@ -8,6 +8,19 @@ export function insert_range(nation_id, queue_range) {
         q.run(crypto.randomUUID(), nation_id, queue_range);
 
         return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+export function select_latest_queue_range(nation_id) {
+    try {
+        if (!nation_id) return false;
+
+        const q = db.prepare("SELECT * FROM queue_updates WHERE nation_id = ? ORDER BY updated_at DESC LIMIT 1");
+        const data = q.get(nation_id);
+
+        return data;
     } catch (error) {
         return false;
     }
@@ -28,6 +41,19 @@ export function insert_one_in_one_out(nation_id, one_in_one_out) {
         q.run(nation_id, one_in_one_out);
 
         return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+export function select_one_in_one_out(nation_id) {
+    try {
+        if (!nation_id) return false;
+
+        const q = db.prepare("SELECT one_in_one_out FROM nation_status WHERE nation_id = ?");
+        const data = q.get(nation_id);
+
+        return data;
     } catch (error) {
         return false;
     }

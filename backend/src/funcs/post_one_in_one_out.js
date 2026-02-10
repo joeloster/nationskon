@@ -1,6 +1,6 @@
 import { insert_one_in_one_out } from "./queries.js";
 
-function submit_one_in_one_out(req, res) {
+function post_one_in_one_out(req, res) {
     try {
         // nations_id ska komma från cookies
         const { nation_id, one_in_one_out } = req.body;
@@ -14,4 +14,4 @@ function submit_one_in_one_out(req, res) {
     }
 }
 
-export default submit_one_in_one_out;
+export default post_one_in_one_out;
