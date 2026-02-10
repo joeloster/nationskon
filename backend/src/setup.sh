@@ -5,10 +5,11 @@ sqlite3 $PWD/db.db "
     CREATE TABLE nations (
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
-        adress TEXT NOT NULL,
-        lat TEXT NOT NULL,
-        long TEXT NOT NULL,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP 
+        ref TEXT NOT NULL,
+        address TEXT NOT NULL,
+        lat REAL NOT NULL,
+        long REAL NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
 
     CREATE TABLE admins (
@@ -34,6 +35,10 @@ sqlite3 $PWD/db.db "
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (nation_id) REFERENCES nations(id)
     );
+
+    INSERT INTO nations (id, name, ref, address, lat, long) VALUES ('9d596d24-9d59-4377-8275-24a7ff6e35c8', 'Lunds Nation', 'lundsnation', 'Agardhsgatan 1, 22351, Lund', 55.703495, 13.199800);
+    INSERT INTO nations (id, name, ref, address, lat, long) VALUES ('4a0013c6-9dc7-4d5a-acb0-3ce03df2cf62', 'Blekingska Nationen', 'blekingskanationen', 'Ole Römers väg 14d, 22363, Lund', 55.712805, 13.213409);
+    INSERT INTO nations (id, name, ref, address, lat, long) VALUES ('ffcb3a61-b4dd-4cfb-81eb-0fede000ed67', 'Göteborgs Nation', 'göteborgsnation', 'Kajplats 15 Ö:a Mårtensgatan, 22361, Lund', 55.701384, 13.199818);
 
     CREATE INDEX idx_queue_club_range ON queue_updates(nation_id, updated_at DESC);
 "

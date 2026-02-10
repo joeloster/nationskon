@@ -1,7 +1,7 @@
 import "leaflet/dist/leaflet.css";
-import { MapContainer, TileLayer, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 
-function Map() {
+function Map({ nations }) {
     return (
         <div className="h-full w-full">
             <MapContainer
@@ -22,6 +22,14 @@ function Map() {
                     attribution='&copy; <a href="http://jawg.io">Jawg</a>'
                     url="https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=REDACTED_JAWG_KEY"
                 />
+
+                {nations.map((n) => {
+                    return (
+                        <Marker key={n.id} position={[n.lat, n.long]}>
+                            <Popup>{n.name}</Popup>
+                        </Marker>
+                    );
+                })}
             </MapContainer>
         </div>
     );

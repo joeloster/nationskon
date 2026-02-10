@@ -1,4 +1,4 @@
-import db from "../db.js";
+import db from "../../db.js";
 
 export function insert_queue_range(nation_id, queue_range) {
     try {
@@ -52,6 +52,32 @@ export function select_one_in_one_out(nation_id) {
 
         const q = db.prepare("SELECT one_in_one_out FROM nation_status WHERE nation_id = ?");
         const data = q.get(nation_id);
+
+        return data;
+    } catch (error) {
+        return false;
+    }
+}
+
+export function select_all_nations() {
+    try {
+        const data = db.prepare("SELECT * FROM nations").all();
+
+        if (Array.isArray(data) && data.length === 0) return false;
+
+        return data;
+    } catch (error) {
+        return false;
+    }
+}
+
+export function select_nation(ref) {
+    try {
+        if (!ref) return false;
+
+        const data = db.prepare("SELECT * FROM nations WHERE ref = ?").get(ref);
+
+        if (!data) return false;
 
         return data;
     } catch (error) {
