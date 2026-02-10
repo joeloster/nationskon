@@ -1,4 +1,4 @@
 import { createRoot } from "react-dom/client";
-import Layout from "./components/Layout.jsx";
+import Router from "./Router";
 
-createRoot(document.getElementById("root")).render(<Layout />);
+createRoot(document.getElementById("root")).render(<Router />);

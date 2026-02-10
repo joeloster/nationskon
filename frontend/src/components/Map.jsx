@@ -1,11 +1,26 @@
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { useRef } from "react";
+
+import generate_logo from "../misc/generate_logo.js";
 
 function Map({ nations }) {
+    const map_ref = useRef(null);
+
+    function pan_to_pos(elem) {
+        if (!map_ref.current || !elem) return;
+
+        map_ref.current.panTo([elem.lat, elem.long]);
+
+        // ska denna funktionen också trigga en popup?
+        // då kan elem.id användas för att hitta tider osv som ska finnas i popupen
+    }
+
     return (
         <div className="h-full w-full">
             <MapContainer
-                center={[55.7029, 13.1947]}
+                ref={map_ref}
+                center={[55.7029, 13.2047]}
                 zoom={14}
                 scrollWheelZoom={true}
                 zoomControl={false}
@@ -25,7 +40,17 @@ function Map({ nations }) {
 
                 {nations.map((n) => {
                     return (
-                        <Marker key={n.id} position={[n.lat, n.long]}>
+                        <Marker
+                            key={n.id}
+                            position={[n.lat, n.long]}
+                            icon={generate_logo(n.logo_url)}
+                            // byt ut popupen här mot en egen popup som täcker större del av skärmen, centrera är fine under popup
+                            eventHandlers={{
+                                popupopen: () => {
+                                    setTimeout(() => pan_to_pos(n), 100);
+                                },
+                            }}
+                        >
                             <Popup>
                                 <div className="flex flex-col">
                                     <p>{n.name}</p>

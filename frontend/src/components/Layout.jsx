@@ -1,14 +1,8 @@
-import Header from "./Header";
-import Router from "../Router";
-
-function Layout() {
+function Layout({ header, main }) {
     return (
-        // h-svh
-        <div className="relative h-screen">
-            <Header />
-            <div className="h-full">
-                <Router />
-            </div>
+        <div className="relative h-svh md:h-screen">
+            {header}
+            <div className="h-full">{main}</div>
         </div>
     );
 }
