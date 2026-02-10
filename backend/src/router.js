@@ -9,7 +9,7 @@ import get_nation from "./funcs/api/get_nation.js";
 const router = express.Router();
 
 router.post("/post_queue_range", post_queue_range);
-router.post("/submit_one_in_one_out", post_one_in_one_out);
+router.post("/post_one_in_one_out", post_one_in_one_out);
 router.get("/get_latest_queue_range/:nation_id", get_latest_queue_range);
 router.get("/get_one_in_one_out/:nation_id", get_one_in_one_out);
 router.get("/get_all_nations", get_all_nations);

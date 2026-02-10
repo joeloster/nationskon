@@ -38,7 +38,7 @@ export function insert_one_in_one_out(nation_id, one_in_one_out) {
                 updated_at = CURRENT_TIMESTAMP  
             `);
 
-        q.run(nation_id, one_in_one_out);
+        q.run(nation_id, one_in_one_out ? 1 : 0);
 
         return true;
     } catch (error) {
