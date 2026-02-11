@@ -1,7 +1,7 @@
 import L from "leaflet";
 
 // denna kan också vara dynamisk och passas in som parameter beroende på vad som passar bilden
-const ICON_SIZE = 46;
+const ICON_SIZE = 56;
 
 function generate_logo(logo_url) {
     if (logo_url === "") return;

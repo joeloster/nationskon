@@ -2,6 +2,7 @@ import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import { useRef } from "react";
 
+import Club_icon from "../icons/Club_icon.jsx";
 import generate_logo from "../misc/generate_logo.js";
 
 function Map({ nations }) {
@@ -43,7 +44,7 @@ function Map({ nations }) {
                         <Marker
                             key={n.id}
                             position={[n.lat, n.long]}
-                            icon={generate_logo(n.logo_url)}
+                            icon={generate_logo("/pub.png")}
                             // byt ut popupen här mot en egen popup som täcker större del av skärmen, centrera är fine under popup
                             eventHandlers={{
                                 popupopen: () => {
