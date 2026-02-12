@@ -48,7 +48,7 @@ sqlite3 $PWD/db.db "
         FOREIGN KEY (nation_id) REFERENCES nations(id)
     );
 
-    INSERT INTO nations (id, name, ref, pub, club, pub_open_hours, club_open_hours, address, lat, long, logo_url) VALUES ('ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1', 'Lunds Nation', 'lundsnation', '', '', '', '', 'Agardhsgatan 1,22351,Lund', 55.703495, 13.199800, '/lunds_nation.png');
+    INSERT INTO nations (id, name, ref, pub, club, pub_open_hours, club_open_hours, address, lat, long, logo_url) VALUES ('ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1', 'Lunds Nation', 'lundsnation', 'Pub Åströms', 'Penthouse', '', '', 'Agardhsgatan 1,22351,Lund', 55.703495, 13.199800, '/lunds_nation.png');
     INSERT INTO nations (id, name, ref, pub, club, pub_open_hours, club_open_hours, address, lat, long, logo_url) VALUES ('8b2337c8-8b2c-45fc-b58b-057242a882cc', 'Blekingska Nationen', 'blekingskanationen', '', '', '', '', 'Ole Römers väg 14d,22363,Lund', 55.712805, 13.213409, '/blekingska_nationen.png');
     INSERT INTO nations (id, name, ref, pub, club, pub_open_hours, club_open_hours, address, lat, long, logo_url) VALUES ('e1b2b03b-f8ee-4392-a833-30c6c086a97b', 'Göteborgs Nation', 'göteborgsnation', '', '', '', '', 'Kajplats 15 Ö:a Mårtensgatan,22361,Lund', 55.701384, 13.199818, '/göteborgs_nation.png');
     INSERT INTO nations (id, name, ref, pub, club, pub_open_hours, club_open_hours, address, lat, long, logo_url) VALUES ('eaba11d9-9a3c-4bbb-be16-119eda491741', 'Hallands Nation', 'hallandsnation', '', '', '', '', 'Thomanders väg 1,22465,Lund', 55.705405, 13.211135, '/hallands_nation.png');

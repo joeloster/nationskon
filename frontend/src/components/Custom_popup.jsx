@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import get_latest_queue_range from "../api/get_latest_queue_range.js";
 import mock_queue_ranges from "../misc/mock_queue_ranges.js";
 
-function Custom_popup({ nation }) {
+function Custom_popup({ nation, type }) {
     const [queue_ranges, set_queue_ranges] = useState([]);
 
     const address = nation.address.split(",");
@@ -13,13 +13,13 @@ function Custom_popup({ nation }) {
         set_queue_ranges(filtered_mock);
     }, []);
 
-    // useEffect(() => {
-    //     async function load_queue_ranges() {
-    //         const res = await get_latest_queue_range(nation.id);
-    //         set_queue_ranges(res);
-    //     }
-    //     load_queue_ranges();
-    // }, []);
+    useEffect(() => {
+        async function load_queue_ranges() {
+            const res = await get_latest_queue_range(nation.id);
+            set_queue_ranges(res);
+        }
+        load_queue_ranges();
+    }, []);
 
     function TimeTable({ order }) {
         if (queue_ranges.length < order + 1) return;
@@ -39,8 +39,7 @@ function Custom_popup({ nation }) {
                 <div className="flex flex-col">
                     <p className="text-2xl font-semibold">{nation.name}</p>
 
-                    {/* ska egentligen vara dynamiskt värde som beror på pub eller club */}
-                    <p className="">Penthouse</p>
+                    <p>{type === "pub" ? nation.pub : nation.club}</p>
                     <div className="flex gap-2">
                         <span>{address[0]}</span>
                         <span>{address[2]}</span>
