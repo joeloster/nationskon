@@ -1,11 +1,17 @@
 import { useState, useEffect } from "react";
 
 import get_latest_queue_range from "../api/get_latest_queue_range.js";
+import mock_queue_ranges from "../misc/mock_queue_ranges.js";
 
 function Custom_popup({ nation }) {
     const [queue_ranges, set_queue_ranges] = useState([]);
 
     const address = nation.address.split(",");
+
+    useEffect(() => {
+        const filtered_mock = mock_queue_ranges.filter((e) => e.nation_id === nation.id);
+        set_queue_ranges(filtered_mock);
+    }, []);
 
     // useEffect(() => {
     //     async function load_queue_ranges() {

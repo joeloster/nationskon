@@ -84,3 +84,39 @@ export function select_nation(ref) {
         return false;
     }
 }
+
+export function insert_nation_type(nation_id, type) {
+    try {
+        const valid_types = ["club", "pub"];
+
+        if (!nation_id || !type) return false;
+        if (!valid_types.includes(type)) return false;
+
+        const q = db.prepare(`
+            INSERT INTO nation_type (nation_id, type, updated_at)
+            VALUES (?, ?, CURRENT_TIMESTAMP)
+            ON CONFLICT(nation_id) DO UPDATE SET
+            type = ?,
+            updated_at = CURRENT_TIMESTAMP
+        `);
+
+        q.run(nation_id, type, type);
+
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+export function select_nation_type(nation_id) {
+    try {
+        if (!nation_id) return false;
+
+        const q = db.prepare("SELECT type FROM nation_type WHERE nation_id = ?");
+        const data = q.get(nation_id);
+
+        return data;
+    } catch (error) {
+        return false;
+    }
+}
