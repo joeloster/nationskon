@@ -22,6 +22,8 @@ function Custom_popup({ nation }) {
     // }, []);
 
     function TimeTable({ order }) {
+        if (queue_ranges.length < order + 1) return;
+
         return (
             <div className="flex gap-4">
                 <p>{queue_ranges[order].updated_at}</p>

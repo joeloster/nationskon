@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import { useRef, useState, useEffect } from "react";
 
 import generate_logo from "../misc/generate_logo.js";
+import get_nation_type from "../api/get_nation_type.js";
 import Custom_popup from "./Custom_popup.jsx";
 
 function Map({ nations }) {
@@ -68,11 +69,24 @@ function Map({ nations }) {
                 />
 
                 {nations.map((n) => {
+                    const [type, set_type] = useState("club");
+
+                    // useEffect(() => {
+                    //     async function load_type(nation) {
+                    //         const res = await get_nation_type(nation.id);
+
+                    //         if (!res) return;
+
+                    //         set_type(res.type);
+                    //     }
+                    //     load_type(n);
+                    // }, []);
+
                     return (
                         <Marker
                             key={n.id}
                             position={[n.lat, n.long]}
-                            icon={generate_logo("/pub.png")}
+                            icon={generate_logo(type == "pub" ? "/pub.png" : "/club.png")}
                             eventHandlers={{
                                 click: () => lock_to_marker(n),
                                 popupclose: () => unlock_map(),

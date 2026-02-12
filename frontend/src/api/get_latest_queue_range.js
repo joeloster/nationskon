@@ -1,9 +1,7 @@
-import fetcher from "./fetcher.js";
+import fetcher from "../misc/fetcher.js";
 import { base_url } from "../misc/base_url.js";
 
 async function get_latest_queue_range(nation_id) {
-    console.log(nation_id);
-
     try {
         const data = await fetcher(`${base_url}/api/get_latest_queue_range/${nation_id}`, "GET");
 
