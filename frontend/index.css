@@ -3,3 +3,12 @@
 button {
     cursor: pointer;
 }
+
+.popup .leaflet-popup-content-wrapper {
+    width: 98svw;
+    justify-content: center;
+}
+
+.leaflet-popup-tip-container {
+  display: none;
+}

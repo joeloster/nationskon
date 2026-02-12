@@ -1,26 +1,54 @@
 import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 
-import Club_icon from "../icons/Club_icon.jsx";
 import generate_logo from "../misc/generate_logo.js";
+import Custom_popup from "./Custom_popup.jsx";
 
 function Map({ nations }) {
+    const [locked_nation, set_locked_nation] = useState(null);
     const map_ref = useRef(null);
+    let map = map_ref.current;
 
-    function pan_to_pos(elem) {
-        if (!map_ref.current || !elem) return;
+    function lock_to_marker(nation) {
+        if (!map || !nation) return;
 
-        map_ref.current.panTo([elem.lat, elem.long]);
+        set_locked_nation(nation);
 
-        // ska denna funktionen också trigga en popup?
-        // då kan elem.id användas för att hitta tider osv som ska finnas i popupen
+        map.setView([nation.lat, nation.long], map.getZoom());
+        map.dragging.disable();
     }
+
+    function unlock_map() {
+        if (!map) return;
+
+        map.dragging.enable();
+        set_locked_nation(null);
+    }
+
+    useEffect(() => {
+        if (!map || !locked_nation) return;
+
+        map.setView([locked_nation.lat, locked_nation.long], map.getZoom());
+
+        const handleZoom = () => {
+            map.setView([locked_nation.lat, locked_nation.long], map.getZoom());
+        };
+
+        map.on("zoom", handleZoom);
+
+        return () => {
+            map.off("zoom", handleZoom);
+        };
+    }, [locked_nation]);
 
     return (
         <div className="h-full w-full">
             <MapContainer
                 ref={map_ref}
+                whenReady={(e) => {
+                    map = e.target;
+                }}
                 center={[55.7029, 13.2047]}
                 zoom={14}
                 scrollWheelZoom={true}
@@ -44,18 +72,15 @@ function Map({ nations }) {
                         <Marker
                             key={n.id}
                             position={[n.lat, n.long]}
-                            icon={generate_logo("/pub.png")}
-                            // byt ut popupen här mot en egen popup som täcker större del av skärmen, centrera är fine under popup
+                            icon={generate_logo("/club.png")}
                             eventHandlers={{
-                                popupopen: () => {
-                                    setTimeout(() => pan_to_pos(n), 100);
-                                },
+                                click: () => lock_to_marker(n),
+                                popupclose: () => unlock_map(),
                             }}
                         >
-                            <Popup>
-                                <div className="flex flex-col">
-                                    <p>{n.name}</p>
-                                    <p>{n.address}</p>
+                            <Popup className="popup" offset={[0, 0]}>
+                                <div className="flex flex-col h-full gap-2">
+                                    <Custom_popup nation={n} />
                                 </div>
                             </Popup>
                         </Marker>
