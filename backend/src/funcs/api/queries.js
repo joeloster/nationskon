@@ -17,8 +17,8 @@ export function select_latest_queue_range(nation_id) {
     try {
         if (!nation_id) return false;
 
-        const q = db.prepare("SELECT * FROM queue_updates WHERE nation_id = ? ORDER BY updated_at DESC LIMIT 1");
-        const data = q.get(nation_id);
+        const q = db.prepare("SELECT * FROM queue_updates WHERE nation_id = ? ORDER BY updated_at DESC LIMIT 3");
+        const data = q.all(nation_id);
 
         return data;
     } catch (error) {

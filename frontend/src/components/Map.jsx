@@ -31,14 +31,14 @@ function Map({ nations }) {
 
         map.setView([locked_nation.lat, locked_nation.long], map.getZoom());
 
-        const handleZoom = () => {
+        const handle_zoom = () => {
             map.setView([locked_nation.lat, locked_nation.long], map.getZoom());
         };
 
-        map.on("zoom", handleZoom);
+        map.on("zoom", handle_zoom);
 
         return () => {
-            map.off("zoom", handleZoom);
+            map.off("zoom", handle_zoom);
         };
     }, [locked_nation]);
 
@@ -72,7 +72,7 @@ function Map({ nations }) {
                         <Marker
                             key={n.id}
                             position={[n.lat, n.long]}
-                            icon={generate_logo("/club.png")}
+                            icon={generate_logo("/pub.png")}
                             eventHandlers={{
                                 click: () => lock_to_marker(n),
                                 popupclose: () => unlock_map(),
