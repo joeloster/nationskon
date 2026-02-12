@@ -8,12 +8,12 @@ async function fetcher(endpoint, method, body) {
         };
 
         if (body && method !== "GET") {
-            settings.body = body;
+            settings.body = JSON.stringify(body);
         }
 
         const res = await fetch(endpoint, settings);
 
-        if (!res.ok) return false;
+        if (!res.ok) throw new Error();
 
         return res.json();
     } catch (error) {

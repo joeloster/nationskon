@@ -71,16 +71,16 @@ function Map({ nations }) {
                 {nations.map((n) => {
                     const [type, set_type] = useState("club");
 
-                    useEffect(() => {
-                        async function load_type(nation) {
-                            const res = await get_nation_type(nation.id);
+                    // useEffect(() => {
+                    //     async function load_type(nation) {
+                    //         const res = await get_nation_type(nation.id);
 
-                            if (!res) return;
+                    //         if (!res) return;
 
-                            set_type(res.type);
-                        }
-                        load_type(n);
-                    }, []);
+                    //         set_type(res.type);
+                    //     }
+                    //     load_type(n);
+                    // }, []);
 
                     return (
                         <Marker

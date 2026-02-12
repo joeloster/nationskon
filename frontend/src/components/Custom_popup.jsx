@@ -13,13 +13,16 @@ function Custom_popup({ nation, type }) {
         set_queue_ranges(filtered_mock);
     }, []);
 
-    useEffect(() => {
-        async function load_queue_ranges() {
-            const res = await get_latest_queue_range(nation.id);
-            set_queue_ranges(res);
-        }
-        load_queue_ranges();
-    }, []);
+    // useEffect(() => {
+    //     async function load_queue_ranges() {
+    //         const res = await get_latest_queue_range(nation.id);
+
+    //         if (!res) return;
+
+    //         set_queue_ranges(res);
+    //     }
+    //     load_queue_ranges();
+    // }, []);
 
     function TimeTable({ order }) {
         if (queue_ranges.length < order + 1) return;

@@ -5,6 +5,8 @@ async function get_all_nations() {
     try {
         const data = await fetcher(`${base_url}/api/get_all_nations`, "GET");
 
+        if (!data) throw new Error();
+
         return data.data;
     } catch (error) {
         console.log(error);

@@ -5,6 +5,8 @@ async function get_latest_queue_range(nation_id) {
     try {
         const data = await fetcher(`${base_url}/api/get_latest_queue_range/${nation_id}`, "GET");
 
+        if (!data) throw new Error();
+
         return data.data;
     } catch (error) {
         console.log(error);

@@ -1,4 +1,4 @@
-function Menu_icon({ size = "24" }) {
+function Map_icon({ size = "24" }) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -12,12 +12,10 @@ function Menu_icon({ size = "24" }) {
             strokeLinejoin="round"
         >
             <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-            <path d="M7 6h10" />
-            <path d="M4 12h16" />
-            <path d="M7 12h13" />
-            <path d="M7 18h10" />
+            <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+            <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0" />
         </svg>
     );
 }
 
-export default Menu_icon;
+export default Map_icon;
