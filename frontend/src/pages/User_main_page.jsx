@@ -1,33 +1,24 @@
 import { useState, useEffect } from "react";
 
-import Map from "../components/Map";
+import { use_user_page_context } from "../User_page_context.jsx";
 import Nav from "../components/Nav";
-import get_all_nations from "../api/get_all_nations.js";
+import Map_view from "../components/Map_view";
+import List_view from "../components/List_view";
+import { load_nations } from "../misc/load_data.js";
 import { mock_nations } from "../misc/mock_nations.js";
 
 function User_main_page() {
     const [nations, set_nations] = useState(mock_nations);
-    const [view, set_view] = useState("map");
+    const { view } = use_user_page_context();
 
-    function handle_view(view) {
-        set_view(view);
-    }
-
-    useEffect(() => {
-        async function load_nations() {
-            const res = await get_all_nations();
-
-            if (!res) return;
-
-            set_nations(res);
-        }
-        load_nations();
-    }, []);
+    // useEffect(() => {
+    //     load_nations(set_nations);
+    // }, []);
 
     return (
         <div className="h-full w-full">
-            <Nav callback={handle_view} view={view} />
-            {view == "list" ? <></> : <Map nations={nations} />}
+            <Nav />
+            {view == "list" ? <List_view nations={nations} /> : <Map_view nations={nations} />}
         </div>
     );
 }

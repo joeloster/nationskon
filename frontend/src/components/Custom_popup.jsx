@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 
-import get_latest_queue_range from "../api/get_latest_queue_range.js";
-import get_one_in_one_out from "../api/get_one_in_one_out.js";
+import { load_queue_ranges } from "../misc/load_data.js";
+import { load_one_in_one_out } from "../misc/load_data.js";
 import One_in_one_out_icon from "../icons/One_in_one_out_icon.jsx";
-import Queue_icon from "../icons/Queue_icon.jsx";
+import Time_table_item from "./Time_table_item.jsx";
 import mock_queue_ranges from "../misc/mock_queue_ranges.js";
 
 function Custom_popup({ nation, type }) {
@@ -17,48 +17,13 @@ function Custom_popup({ nation, type }) {
         set_queue_ranges(filtered_mock);
     }, []);
 
-    useEffect(() => {
-        async function load_queue_ranges() {
-            const res = await get_latest_queue_range(nation.id);
-
-            if (!res) return;
-
-            set_queue_ranges(res);
-        }
-
-        async function load_one_in_one_out() {
-            const res = await get_one_in_one_out(nation.id);
-
-            if (!res) return;
-
-            set_one_in_one_out(res);
-        }
-
-        load_queue_ranges();
-        load_one_in_one_out();
-    }, []);
-
-    function TimeTable({ order }) {
-        if (queue_ranges.length < order + 1) return;
-
-        const time = queue_ranges[order].updated_at.slice(-8).slice(0, 5);
-
-        return (
-            <div
-                className={`flex items-center gap-4 w-full text-lg ${order === 1 ? "opacity-80" : order === 2 ? "opacity-60" : ""}`}
-            >
-                <div className="flex">
-                    <Queue_icon />
-                    <p className="flex justify-center w-20">{queue_ranges[order].queue_range}</p>
-                </div>
-
-                <p>{time}</p>
-            </div>
-        );
-    }
+    // useEffect(() => {
+    //     load_queue_ranges(nation, set_queue_ranges);
+    //     load_one_in_one_out(nation, set_one_in_one_out);
+    // }, []);
 
     return (
-        <div className="flex flex-col gap-6 h-60">
+        <div className="flex flex-col gap-2 h-60">
             <div className="flex gap-6 items-center">
                 <img src={nation.logo_url} alt="" style={{ width: 70 }} />
                 <div className="flex flex-col">
@@ -72,7 +37,7 @@ function Custom_popup({ nation, type }) {
                 </div>
             </div>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 p-4">
                 {one_in_one_out && (
                     <div className="flex gap-4 items-center text-red-600">
                         <One_in_one_out_icon />
@@ -82,9 +47,9 @@ function Custom_popup({ nation, type }) {
                 <div>
                     {queue_ranges.length > 0 ? (
                         <div className="flex flex-col gap-2">
-                            <TimeTable order={0} />
-                            <TimeTable order={1} />
-                            <TimeTable order={2} />
+                            <Time_table_item order={0} queue_ranges={queue_ranges} />
+                            <Time_table_item order={1} queue_ranges={queue_ranges} />
+                            <Time_table_item order={2} queue_ranges={queue_ranges} />
                         </div>
                     ) : (
                         <p className="text-lg">Ingen registrerad längd på kön</p>

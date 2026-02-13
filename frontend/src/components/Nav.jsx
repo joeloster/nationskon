@@ -1,9 +1,9 @@
 import Toggle from "./Toggle";
 
-function Nav({ callback, view }) {
+function Nav() {
     return (
-        <div className="absolute bottom-4 z-10 bg-transparent flex justify-center w-full">
-            <Toggle callback={callback} view={view} />
+        <div className="fixed bottom-4 z-10 bg-transparent flex justify-center w-full">
+            <Toggle />
         </div>
     );
 }

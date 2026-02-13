@@ -1,6 +1,10 @@
+import { use_user_page_context } from "../User_page_context";
+
 function User_header() {
+    const { view } = use_user_page_context();
+
     return (
-        <div className="absolute top-0 w-full z-10 p-4 text-blue-600">
+        <div className={`fixed top-0 w-full z-10 p-4 text-blue-600 ${view === "map" ? "bg-transparent" : "bg-white"}`}>
             <p className="text-3xl font-bold">Nationskön.se</p>
         </div>
     );

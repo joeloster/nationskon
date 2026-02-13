@@ -1,7 +1,10 @@
+import { use_user_page_context } from "../User_page_context";
 import List_icon from "../icons/List_icon";
 import Map_icon from "../icons/Map_icon";
 
-function Toggle({ callback, view }) {
+function Toggle() {
+    const { view, set_view } = use_user_page_context();
+
     return (
         <div className="flex items-center gap-2 bg-gray-200 rounded-full p-1">
             <button
@@ -10,7 +13,7 @@ function Toggle({ callback, view }) {
                         ? "bg-blue-600 text-white shadow-md"
                         : "bg-transparent text-gray-600 hover:text-gray-900"
                 }`}
-                onClick={() => callback("list")}
+                onClick={() => set_view("list")}
             >
                 <List_icon />
             </button>
@@ -20,7 +23,7 @@ function Toggle({ callback, view }) {
                         ? "bg-blue-600 text-white shadow-md"
                         : "bg-transparent text-gray-600 hover:text-gray-900"
                 }`}
-                onClick={() => callback("map")}
+                onClick={() => set_view("map")}
             >
                 <Map_icon />
             </button>
