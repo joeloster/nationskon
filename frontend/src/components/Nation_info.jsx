@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 
-import mock_queue_ranges from "../misc/mock_queue_ranges.js";
 import { load_queue_ranges } from "../misc/load_data.js";
 import { load_one_in_one_out } from "../misc/load_data.js";
 import One_in_one_out_icon from "../icons/One_in_one_out_icon.jsx";
 import Time_table_item from "./Time_table_item.jsx";
+import mock_queue_ranges from "../misc/mock_queue_ranges.js";
 
-function List_item({ nation, type }) {
+function Nation_info({ nation, type, class_name }) {
     const [queue_ranges, set_queue_ranges] = useState([]);
-    const [one_in_one_out, set_one_in_one_out] = useState(false);
+    const [one_in_one_out, set_one_in_one_out] = useState(true);
 
     const address = nation.address.split(",");
 
@@ -23,7 +23,7 @@ function List_item({ nation, type }) {
     // }, []);
 
     return (
-        <div className="rounded-lg shadow border border-gray-100 h-auto w-full md:w-2/3 p-4">
+        <div className={class_name}>
             <div className="flex gap-6 items-center">
                 <img src={nation.logo_url} alt="" style={{ width: 70 }} />
                 <div className="flex flex-col">
@@ -60,4 +60,4 @@ function List_item({ nation, type }) {
     );
 }
 
-export default List_item;
+export default Nation_info;

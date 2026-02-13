@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from "react";
 
 import generate_logo from "../misc/generate_logo.js";
 import { load_type } from "../misc/load_data.js";
-import Custom_popup from "./Custom_popup.jsx";
+import Nation_info from "./Nation_info.jsx";
 
 function Map_view({ nations }) {
     const [locked_nation, set_locked_nation] = useState(null);
@@ -68,7 +68,7 @@ function Map_view({ nations }) {
                     url="https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=REDACTED_JAWG_KEY"
                 />
                 {nations.map((n) => {
-                    const [type, set_type] = useState("club");
+                    const [type, set_type] = useState("pub");
 
                     // useEffect(() => {
                     //     load_type(n, set_type);
@@ -86,7 +86,7 @@ function Map_view({ nations }) {
                         >
                             <Popup className="popup" offset={[0, 350]}>
                                 <div className="flex flex-col h-full gap-2">
-                                    <Custom_popup nation={n} type={type} />
+                                    <Nation_info nation={n} type={type} class_name={"flex flex-col gap-2 h-60"} />
                                 </div>
                             </Popup>
                         </Marker>

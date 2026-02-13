@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 import { load_type } from "../misc/load_data.js";
-import List_item from "./List_item";
+import Nation_info from "./Nation_info.jsx";
 
 function List_view({ nations }) {
     return (
@@ -13,7 +13,14 @@ function List_view({ nations }) {
                 //     load_type(n, set_type);
                 // }, []);
 
-                return <List_item key={n.id} nation={n} type={type} />;
+                return (
+                    <Nation_info
+                        key={n.id}
+                        nation={n}
+                        type={type}
+                        class_name={"rounded-lg shadow border border-gray-100 h-auto w-full md:w-2/3 p-4"}
+                    />
+                );
             })}
         </div>
     );
