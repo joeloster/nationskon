@@ -67,20 +67,19 @@ function Map({ nations }) {
                     attribution='&copy; <a href="http://jawg.io">Jawg</a>'
                     url="https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=REDACTED_JAWG_KEY"
                 />
-
                 {nations.map((n) => {
                     const [type, set_type] = useState("club");
 
-                    // useEffect(() => {
-                    //     async function load_type(nation) {
-                    //         const res = await get_nation_type(nation.id);
+                    useEffect(() => {
+                        async function load_type(nation) {
+                            const res = await get_nation_type(nation.id);
 
-                    //         if (!res) return;
+                            if (!res) return;
 
-                    //         set_type(res.type);
-                    //     }
-                    //     load_type(n);
-                    // }, []);
+                            set_type(res.type);
+                        }
+                        load_type(n);
+                    }, []);
 
                     return (
                         <Marker
@@ -92,7 +91,7 @@ function Map({ nations }) {
                                 popupclose: () => unlock_map(),
                             }}
                         >
-                            <Popup className="popup" offset={[0, 0]}>
+                            <Popup className="popup" offset={[0, 350]}>
                                 <div className="flex flex-col h-full gap-2">
                                     <Custom_popup nation={n} type={type} />
                                 </div>

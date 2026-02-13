@@ -7,22 +7,22 @@ import { mock_nations } from "../misc/mock_nations.js";
 
 function User_main_page() {
     const [nations, set_nations] = useState(mock_nations);
-    const [view, set_view] = useState("list");
+    const [view, set_view] = useState("map");
 
     function handle_view(view) {
         set_view(view);
     }
 
-    // useEffect(() => {
-    //     async function load_nations() {
-    //         const res = await get_all_nations();
+    useEffect(() => {
+        async function load_nations() {
+            const res = await get_all_nations();
 
-    //         if (!res) return;
+            if (!res) return;
 
-    //         set_nations(res);
-    //     }
-    //     load_nations();
-    // }, []);
+            set_nations(res);
+        }
+        load_nations();
+    }, []);
 
     return (
         <div className="h-full w-full">

@@ -1,6 +1,6 @@
 function Layout({ header, main }) {
     return (
-        <div className="relative h-svh md:h-screen">
+        <div className="relative h-svh">
             {header}
             <div className="h-full">{main}</div>
         </div>

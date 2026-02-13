@@ -8,9 +8,6 @@ function get_nation_type(req, res) {
 
         if (data === false) throw new Error();
 
-        // undefined innebär att nationen existerar men att inget värde för type har satts ännu
-        // Om jag sätter default värde i db är detta dock unreachable case
-        // false är default här istället
         if (data === undefined) {
             return res.status(200).json({ message: "Ok", data: false });
         }
