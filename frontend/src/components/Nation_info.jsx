@@ -18,10 +18,10 @@ function Nation_info({ nation, type, wrapper_style }) {
         set_queue_ranges(filtered_mock);
     }, []);
 
-    useEffect(() => {
-        load_data(nation.id, get_latest_queue_range, set_queue_ranges);
-        load_data(nation.id, get_one_in_one_out, set_one_in_one_out);
-    }, []);
+    // useEffect(() => {
+    //     load_data(nation.id, get_latest_queue_range, set_queue_ranges);
+    //     load_data(nation.id, get_one_in_one_out, set_one_in_one_out);
+    // }, []);
 
     if (type) {
         return (
