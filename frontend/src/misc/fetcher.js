@@ -5,6 +5,7 @@ async function fetcher(endpoint, method, body) {
             headers: {
                 "Content-Type": "application/json",
             },
+            credentials: "include",
         };
 
         if (body && method !== "GET") {

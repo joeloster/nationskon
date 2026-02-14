@@ -2,8 +2,8 @@ import { insert_queue_range } from "./queries.js";
 
 function post_queue_range(req, res) {
     try {
-        // nations_id ska komma från cookies
-        const { nation_id, queue_range } = req.body;
+        const nation_id = req.cookies.nation_id;
+        const { queue_range } = req.body;
 
         if (!insert_queue_range(nation_id, queue_range)) throw new Error();
 

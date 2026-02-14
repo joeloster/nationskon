@@ -2,8 +2,8 @@ import { insert_active_nation_type } from "./queries.js";
 
 function post_active_nation_type(req, res) {
     try {
-        // nations_id ska komma från cookies
-        const { nation_id, type, name, open_hours } = req.body;
+        const nation_id = req.cookies.nation_id;
+        const { type, name, open_hours } = req.body;
 
         if (!insert_active_nation_type(nation_id, type, name, open_hours)) throw new Error();
 

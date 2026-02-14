@@ -2,7 +2,6 @@ export const mock_nations = [
     {
         id: "ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1",
         name: "Lunds Nation",
-        ref: "lundsnation",
         address: "Agardhsgatan 1,22351,Lund",
         lat: 55.703495,
         long: 13.1998,
@@ -11,7 +10,6 @@ export const mock_nations = [
     {
         id: "8b2337c8-8b2c-45fc-b58b-057242a882cc",
         name: "Blekingska Nationen",
-        ref: "blekingskanationen",
         address: "Ole Römers väg 14d,22363,Lund",
         lat: 55.712805,
         long: 13.213409,
@@ -20,7 +18,6 @@ export const mock_nations = [
     {
         id: "e1b2b03b-f8ee-4392-a833-30c6c086a97b",
         name: "Göteborgs Nation",
-        ref: "göteborgsnation",
         address: "Kajplats 15 Ö:a Mårtensgatan,22361,Lund",
         lat: 55.701384,
         long: 13.199818,
@@ -29,7 +26,6 @@ export const mock_nations = [
     {
         id: "eaba11d9-9a3c-4bbb-be16-119eda491741",
         name: "Hallands Nation",
-        ref: "hallandsnation",
         address: "Thomanders väg 1,22465,Lund",
         lat: 55.705405,
         long: 13.211135,
@@ -38,7 +34,6 @@ export const mock_nations = [
     {
         id: "da796ae6-282d-4376-8c7c-52f222586484",
         name: "Helsingkrona Nation",
-        ref: "helsingkronanation",
         address: "Tornavägen 3c,22364,Lund",
         lat: 55.709639,
         long: 13.207805,
@@ -47,7 +42,6 @@ export const mock_nations = [
     {
         id: "c4b71078-06d3-44e7-83fc-7cfa7b104e94",
         name: "Kalmar Nation",
-        ref: "kalmarnation",
         address: "Biskopsgatan 12,22362,Lund",
         lat: 55.706487,
         long: 13.19837,
@@ -56,7 +50,6 @@ export const mock_nations = [
     {
         id: "1ef212a2-497b-4a5e-8a33-dc4a54a0be90",
         name: "Kristianstads Nation",
-        ref: "kristianstadsnation",
         address: "Tornavägen 7,22364,Lund",
         lat: 55.708953,
         long: 13.207285,
@@ -65,7 +58,6 @@ export const mock_nations = [
     {
         id: "80c017d4-48bc-4a2d-a860-c26561bb9eaa",
         name: "Sydskånska Nationen",
-        ref: "sydskånskanationen",
         address: "Tornavägen 5,22364,Lund",
         lat: 55.709319,
         long: 13.206935,
@@ -74,7 +66,6 @@ export const mock_nations = [
     {
         id: "3f2e5f25-d35e-4b0d-9fc8-5901b427e9c4",
         name: "Malmö Nation",
-        ref: "malmönation",
         address: "Östra Vallgatan 51,22361,Lund",
         lat: 55.704706,
         long: 13.19981,
@@ -83,7 +74,6 @@ export const mock_nations = [
     {
         id: "246edce4-5a05-4aa7-91b3-14867ae61e6b",
         name: "Smålands Nation",
-        ref: "smålandsnation",
         address: "Kastanjegatan 7,22359,Lund",
         lat: 55.697874,
         long: 13.198537,
@@ -92,7 +82,6 @@ export const mock_nations = [
     {
         id: "8de87773-a502-4ff7-96e9-efddd06c6f5d",
         name: "Västgöta Nation",
-        ref: "västgötanation",
         address: "Tornavägen 17-19,22364,Lund",
         lat: 55.705209,
         long: 13.210433,
@@ -101,7 +90,6 @@ export const mock_nations = [
     {
         id: "337eac8d-1300-4876-8825-41c48c59502b",
         name: "Wermlands Nation",
-        ref: "wermlandsnation",
         address: "Stora Tvärgatan 13,22353,Lund",
         lat: 55.699414,
         long: 13.193838,
@@ -110,7 +98,6 @@ export const mock_nations = [
     {
         id: "a1bbc384-4f05-40a3-ac88-29805a40d7c4",
         name: "Östgöta Nation",
-        ref: "östgötanation",
         address: "Adelgatan 4,22350,Lund",
         lat: 55.704543,
         long: 13.198001,

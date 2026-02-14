@@ -2,8 +2,8 @@ import { insert_one_in_one_out } from "./queries.js";
 
 function post_one_in_one_out(req, res) {
     try {
-        // nations_id ska komma från cookies
-        const { nation_id, one_in_one_out } = req.body;
+        const nation_id = req.cookies.nation_id;
+        const { one_in_one_out } = req.body;
 
         if (!insert_one_in_one_out(nation_id, one_in_one_out)) throw new Error();
 

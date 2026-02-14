@@ -73,11 +73,11 @@ export function select_all_nations() {
     }
 }
 
-export function select_nation(ref) {
+export function select_nation(nation_id) {
     try {
-        if (!ref) return false;
+        if (!nation_id) return false;
 
-        const data = db.prepare("SELECT * FROM nations WHERE ref = ?").get(ref);
+        const data = db.prepare("SELECT * FROM nations WHERE id = ?").get(nation_id);
 
         if (!data) return false;
 

@@ -2,9 +2,9 @@ import { select_nation } from "./queries.js";
 
 function get_nation(req, res) {
     try {
-        const { ref } = req.params;
+        const nation_id = req.cookies.nation_id;
 
-        const data = select_nation(ref);
+        const data = select_nation(nation_id);
 
         if (!data) throw new Error();
 

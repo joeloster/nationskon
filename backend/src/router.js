@@ -19,8 +19,18 @@ router.post("/post_active_nation_type", post_active_nation_type);
 router.get("/get_latest_queue_range/:nation_id", get_latest_queue_range);
 router.get("/get_one_in_one_out/:nation_id", get_one_in_one_out);
 router.get("/get_all_nations", get_all_nations);
-router.get("/get_nation/:ref", get_nation);
+router.get("/get_nation", get_nation);
 router.get("/get_all_nation_types/:nation_id", get_all_nation_types);
 router.get("/get_active_nation_type/:nation_id", get_active_nation_type);
+
+// sätter en cookie med nation_id (dev)
+router.get("/set_test_cookie/:nation_id", (req, res) => {
+    res.cookie("nation_id", req.params.nation_id, {
+        httpOnly: false,
+        secure: false,
+        sameSite: "lax",
+    });
+    res.json({ message: "Cookie set!", nation_id: req.params.nation_id });
+});
 
 export default router;
