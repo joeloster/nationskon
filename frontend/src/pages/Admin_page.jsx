@@ -4,9 +4,9 @@ import { load_nation } from "../misc/load_data.js";
 function Admin_page() {
     const [nation, set_nation] = useState({});
 
-    useEffect(() => {
-        load_nation(set_nation);
-    }, []);
+    // useEffect(() => {
+    //     load_nation(set_nation);
+    // }, []);
 
     return (
         <div className="h-full w-full">
