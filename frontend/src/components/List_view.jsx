@@ -10,9 +10,9 @@ function List_view({ nations }) {
             {nations.map((n) => {
                 const [nation_type, set_nation_type] = useState({});
 
-                // useEffect(() => {
-                //     load_data(n.id, get_active_nation_type, set_nation_type);
-                // }, []);
+                useEffect(() => {
+                    load_data(n.id, get_active_nation_type, set_nation_type);
+                }, []);
 
                 if (nation_type.type) {
                     return (

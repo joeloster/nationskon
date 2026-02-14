@@ -124,3 +124,35 @@ export function select_active_nation_type(nation_id) {
         return false;
     }
 }
+
+export function insert_nation_type(nation_id, type, name, open_hours) {
+    try {
+        if (!nation_id || !type || !name || !open_hours) return false;
+
+        const valid_types = ["club", "pub"];
+
+        if (!valid_types.includes(type)) return false;
+
+        const q = db.prepare("INSERT INTO nation_types (id, nation_id, type, name, open_hours) VALUES (?, ?, ?, ?, ?)");
+
+        q.run(crypto.randomUUID(), nation_id, type, name, open_hours);
+
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+export function select_all_nation_types(nation_id) {
+    try {
+        if (!nation_id) return false;
+
+        const q = db.prepare("SELECT * FROM nation_types WHERE nation_id = ?");
+
+        const data = q.all(nation_id);
+
+        return data;
+    } catch (error) {
+        return false;
+    }
+}
