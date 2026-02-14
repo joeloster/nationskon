@@ -1,10 +1,10 @@
-import { select_nation_type } from "./queries.js";
+import { select_active_nation_type } from "./queries.js";
 
-function get_nation_type(req, res) {
+function get_active_nation_type(req, res) {
     try {
         const { nation_id } = req.params;
 
-        const data = select_nation_type(nation_id);
+        const data = select_active_nation_type(nation_id);
 
         if (data === false) throw new Error();
 
@@ -19,4 +19,4 @@ function get_nation_type(req, res) {
     }
 }
 
-export default get_nation_type;
+export default get_active_nation_type;

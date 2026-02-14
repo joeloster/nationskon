@@ -1,9 +1,9 @@
 import fetcher from "../misc/fetcher.js";
 import { base_url } from "../misc/base_url.js";
 
-async function get_nation_type(nation_id) {
+async function get_active_nation_type(nation_id) {
     try {
-        const data = await fetcher(`${base_url}/api/get_nation_type/${nation_id}`, "GET");
+        const data = await fetcher(`${base_url}/api/get_active_nation_type/${nation_id}`, "GET");
 
         if (!data) throw new Error();
 
@@ -14,4 +14,4 @@ async function get_nation_type(nation_id) {
     }
 }
 
-export default get_nation_type;
+export default get_active_nation_type;

@@ -3,7 +3,8 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import { useRef, useState, useEffect } from "react";
 
 import generate_logo from "../misc/generate_logo.js";
-import { load_type } from "../misc/load_data.js";
+import get_active_nation_type from "../api/get_active_nation_type.js";
+import { load_data } from "../misc/load_data.js";
 import Nation_info from "./Nation_info.jsx";
 
 function Map_view({ nations }) {
@@ -68,29 +69,53 @@ function Map_view({ nations }) {
                     url="https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=REDACTED_JAWG_KEY"
                 />
                 {nations.map((n) => {
-                    const [type, set_type] = useState("pub");
+                    const [nation_type, set_nation_type] = useState({});
 
-                    // useEffect(() => {
-                    //     load_type(n, set_type);
-                    // }, []);
+                    useEffect(() => {
+                        load_data(n.id, get_active_nation_type, set_nation_type);
+                    }, []);
 
-                    return (
-                        <Marker
-                            key={n.id}
-                            position={[n.lat, n.long]}
-                            icon={generate_logo(type == "pub" ? "/pub.png" : "/club.png")}
-                            eventHandlers={{
-                                click: () => lock_to_marker(n),
-                                popupclose: () => unlock_map(),
-                            }}
-                        >
-                            <Popup className="popup" offset={[0, 350]}>
-                                <div className="flex flex-col h-full gap-2">
-                                    <Nation_info nation={n} type={type} class_name={"flex flex-col gap-2 h-60"} />
-                                </div>
-                            </Popup>
-                        </Marker>
-                    );
+                    if (nation_type.type) {
+                        return (
+                            <Marker
+                                key={n.id}
+                                position={[n.lat, n.long]}
+                                icon={generate_logo(nation_type.type == "pub" ? "/pub.png" : "/club.png")}
+                                eventHandlers={{
+                                    click: () => lock_to_marker(n),
+                                    popupclose: () => unlock_map(),
+                                }}
+                            >
+                                <Popup className="popup" offset={[0, 350]}>
+                                    <div className="flex flex-col h-full gap-2">
+                                        <Nation_info
+                                            nation={n}
+                                            type={nation_type}
+                                            wrapper_style={"flex flex-col gap-2 h-60"}
+                                        />
+                                    </div>
+                                </Popup>
+                            </Marker>
+                        );
+                    } else {
+                        return (
+                            <Marker
+                                key={n.id}
+                                position={[n.lat, n.long]}
+                                // icon={generate_logo()}
+                                eventHandlers={{
+                                    click: () => lock_to_marker(n),
+                                    popupclose: () => unlock_map(),
+                                }}
+                            >
+                                <Popup className="popup" offset={[0, 350]}>
+                                    <div className="flex flex-col h-full gap-2">
+                                        <Nation_info nation={n} wrapper_style={"flex flex-col gap-2 h-60"} />
+                                    </div>
+                                </Popup>
+                            </Marker>
+                        );
+                    }
                 })}
             </MapContainer>
         </div>

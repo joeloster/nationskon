@@ -11,9 +11,9 @@ function User_main_page() {
     const [nations, set_nations] = useState(mock_nations);
     const { view } = use_user_page_context();
 
-    // useEffect(() => {
-    //     load_nations(set_nations);
-    // }, []);
+    useEffect(() => {
+        load_nations(set_nations);
+    }, []);
 
     return (
         <div className="h-full w-full">

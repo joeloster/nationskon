@@ -87,22 +87,24 @@ export function select_nation(ref) {
     }
 }
 
-export function insert_nation_type(nation_id, type) {
+export function insert_active_nation_type(nation_id, type, name, open_hours) {
     try {
         const valid_types = ["club", "pub"];
 
-        if (!nation_id || !type) return false;
+        if (!nation_id || !type || !name || !open_hours) return false;
         if (!valid_types.includes(type)) return false;
 
         const q = db.prepare(`
-            INSERT INTO nation_type (nation_id, type, updated_at)
-            VALUES (?, ?, CURRENT_TIMESTAMP)
+            INSERT INTO active_nation_type (nation_id, type, name, open_hours, updated_at)
+            VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
             ON CONFLICT(nation_id) DO UPDATE SET
-            type = ?,
-            updated_at = CURRENT_TIMESTAMP
+                type = excluded.type,
+                name = excluded.name,
+                open_hours = excluded.open_hours,
+                updated_at = CURRENT_TIMESTAMP
         `);
 
-        q.run(nation_id, type, type);
+        q.run(nation_id, type, name, open_hours);
 
         return true;
     } catch (error) {
@@ -110,11 +112,11 @@ export function insert_nation_type(nation_id, type) {
     }
 }
 
-export function select_nation_type(nation_id) {
+export function select_active_nation_type(nation_id) {
     try {
         if (!nation_id) return false;
 
-        const q = db.prepare("SELECT type FROM nation_type WHERE nation_id = ?");
+        const q = db.prepare("SELECT * FROM active_nation_type WHERE nation_id = ?");
         const data = q.get(nation_id);
 
         return data;

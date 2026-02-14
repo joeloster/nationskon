@@ -11,7 +11,7 @@ function Toggle() {
                 className={`w-20 px-4 py-2 rounded-full transition-all duration-300 flex justify-center ${
                     view === "list"
                         ? "bg-blue-600 text-white shadow-md"
-                        : "bg-transparent text-gray-600 hover:text-gray-900"
+                        : "bg-transparent text-gray-600 hover:text-black"
                 }`}
                 onClick={() => set_view("list")}
             >
@@ -21,7 +21,7 @@ function Toggle() {
                 className={`w-20 px-4 py-2 rounded-full transition-all duration-300 flex justify-center ${
                     view === "map"
                         ? "bg-blue-600 text-white shadow-md"
-                        : "bg-transparent text-gray-600 hover:text-gray-900"
+                        : "bg-transparent text-gray-600 hover:text-black"
                 }`}
                 onClick={() => set_view("map")}
             >
