@@ -82,7 +82,9 @@ function Active_event_control_panel({ nation }) {
                     </div>
                 </div>
             ) : (
-                <p>Ingen aktivt event</p>
+                <p className="grow rounded-lg shadow border border-gray-100 bg-gray-50 h-auto w-full p-4">
+                    Ingen aktivt event
+                </p>
             )}
         </div>
     );

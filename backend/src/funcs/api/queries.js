@@ -112,6 +112,20 @@ export function insert_active_nation_type(nation_id, type, name, open_hours) {
     }
 }
 
+export function remove_active_nation_type(nation_id) {
+    try {
+        if (!nation_id) return false;
+
+        const q = db.prepare("DELETE FROM active_nation_type WHERE nation_id = ?");
+
+        q.run(nation_id);
+
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
 export function select_active_nation_type(nation_id) {
     try {
         if (!nation_id) return false;

@@ -1,6 +1,7 @@
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import { capitalize } from "../../misc/capitalize.js";
 import post_active_nation_type from "../../api/posts/post_active_nation_type.js";
+import delete_active_nation_type from "../../api/posts/delete_active_nation_type.js";
 
 function Event_type({ event }) {
     const { active_event, set_active_event, refresher } = use_admin_page_context();
@@ -11,10 +12,19 @@ function Event_type({ event }) {
         if (success) {
             console.log("det gick");
             set_active_event(event);
-            refresher();
         } else {
             console.log("det gick inte");
         }
+        refresher();
+    }
+
+    async function deactivate_event() {
+        const success = await delete_active_nation_type();
+
+        if (success) {
+            set_active_event({});
+        }
+        refresher();
     }
 
     if (event.name)
@@ -23,7 +33,7 @@ function Event_type({ event }) {
                 <div className="flex items-center justify-between">
                     <p className="text-lg text-blue-600">{event.name}</p>
                     {event.name === active_event.name ? (
-                        <button onClick={() => activate_event({})} className="text-red-600 hover:scale-105">
+                        <button onClick={() => deactivate_event({})} className="text-red-600 hover:scale-105">
                             avaktivera
                         </button>
                     ) : (
@@ -42,5 +52,3 @@ function Event_type({ event }) {
 }
 
 export default Event_type;
-
-// måste göra panelen inaktiv på något sätt om inget aktivt
