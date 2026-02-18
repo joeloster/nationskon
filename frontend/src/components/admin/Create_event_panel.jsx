@@ -1,6 +1,9 @@
 import { useState } from "react";
 
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
+import Loader from "../Loader.jsx";
+import X_icon from "../../icons/X_icon.jsx";
+import Check_icon from "../../icons/Check_icon.jsx";
 import post_nation_type from "../../api/posts/post_nation_type.js";
 
 function Create_event_panel({ callback }) {
@@ -9,6 +12,7 @@ function Create_event_panel({ callback }) {
     const [event_name, set_event_name] = useState("");
     const [event_type, set_event_type] = useState("");
     const [event_open_hours, set_event_open_hours] = useState("");
+    const [button_content, set_button_content] = useState("Skapa event");
 
     async function create_event() {
         const event = {
@@ -17,12 +21,19 @@ function Create_event_panel({ callback }) {
             open_hours: event_open_hours,
         };
 
+        set_button_content(<Loader color={"#FFFFFF"} size={20} />);
         const success = await post_nation_type(event);
 
-        if (success) {
-            refresher();
-            callback(false);
-        }
+        const message = success ? <Check_icon /> : <X_icon />;
+
+        setTimeout(() => {
+            set_button_content(message);
+            setTimeout(() => {
+                set_button_content("Skapa event");
+                refresher();
+                callback();
+            }, 1000);
+        }, 1000);
     }
 
     const is_disabled = event_name === "" || event_type === "" || event_open_hours === "";
@@ -52,10 +63,10 @@ function Create_event_panel({ callback }) {
             />
             <button
                 disabled={is_disabled}
-                className="text-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50"
+                className="flex justify-center items-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50 h-10"
                 onClick={() => create_event()}
             >
-                Skapa event
+                {button_content}
             </button>
         </div>
     );

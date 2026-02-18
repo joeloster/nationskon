@@ -1,30 +1,49 @@
+import { useState } from "react";
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import { capitalize } from "../../misc/capitalize.js";
 import post_active_nation_type from "../../api/posts/post_active_nation_type.js";
 import delete_active_nation_type from "../../api/posts/delete_active_nation_type.js";
 
+import Loader from "../Loader.jsx";
+import X_icon from "../../icons/X_icon.jsx";
+import Check_icon from "../../icons/Check_icon.jsx";
+
 function Event_type({ event }) {
     const { active_event, set_active_event, refresher } = use_admin_page_context();
 
+    const [activate_button_content, set_activate_button_content] = useState("aktivera");
+    const [deactivate_button_content, set_deactivate_button_content] = useState("avaktivera");
+
     async function activate_event() {
+        set_activate_button_content(<Loader color="#2563eb" size={16} />);
         const success = await post_active_nation_type(event);
 
-        if (success) {
-            console.log("det gick");
-            set_active_event(event);
-        } else {
-            console.log("det gick inte");
-        }
-        refresher();
+        const message = success ? <Check_icon size="20" /> : <X_icon size="20" />;
+
+        setTimeout(() => {
+            set_activate_button_content(message);
+            setTimeout(() => {
+                set_activate_button_content("aktivera");
+                set_active_event(event);
+                refresher();
+            }, 1000);
+        }, 1000);
     }
 
     async function deactivate_event() {
+        set_deactivate_button_content(<Loader color="#e7000b" size={16} />);
         const success = await delete_active_nation_type();
 
-        if (success) {
-            set_active_event({});
-        }
-        refresher();
+        const message = success ? <Check_icon size="20" /> : <X_icon size="20" />;
+
+        setTimeout(() => {
+            set_deactivate_button_content(message);
+            setTimeout(() => {
+                set_deactivate_button_content("aktivera");
+                set_active_event({});
+                refresher();
+            }, 1000);
+        }, 1000);
     }
 
     if (event.name)
@@ -33,12 +52,18 @@ function Event_type({ event }) {
                 <div className="flex items-center justify-between">
                     <p className="text-lg text-blue-600">{event.name}</p>
                     {event.name === active_event.name ? (
-                        <button onClick={() => deactivate_event({})} className="text-red-600 hover:scale-105">
-                            avaktivera
+                        <button
+                            onClick={() => deactivate_event({})}
+                            className="flex items-center justify-center w-20 text-red-600 hover:scale-105"
+                        >
+                            {deactivate_button_content}
                         </button>
                     ) : (
-                        <button onClick={() => activate_event({})} className="text-blue-600 hover:scale-105">
-                            aktivera
+                        <button
+                            onClick={() => activate_event({})}
+                            className="flex items-center justify-center w-20 text-blue-600 hover:scale-105"
+                        >
+                            {activate_button_content}
                         </button>
                     )}
                 </div>

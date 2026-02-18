@@ -9,6 +9,9 @@ import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import Event_type from "./Event_type.jsx";
 import Toggle_admin from "./Toggle_admin.jsx";
 import Queue_range_alt from "./Queue_range_alt.jsx";
+import Loader from "../Loader.jsx";
+import X_icon from "../../icons/X_icon.jsx";
+import Check_icon from "../../icons/Check_icon.jsx";
 
 function Active_event_control_panel({ nation }) {
     const { active_event, set_active_event, refresh, refresher } = use_admin_page_context();
@@ -16,6 +19,7 @@ function Active_event_control_panel({ nation }) {
     const [updated_range, set_updated_range] = useState("");
     const [updated_oioo, set_updated_oioo] = useState(false);
     const [values_updated, set_values_updated] = useState(false);
+    const [button_content, set_button_content] = useState("Uppdatera");
 
     useEffect(() => {
         load_data({ nation_id: nation.id, getter: get_active_nation_type, setter: set_active_event });
@@ -33,17 +37,25 @@ function Active_event_control_panel({ nation }) {
     }
 
     async function handle_update() {
+        set_button_content(<Loader color={"#FFFFFF"} size={20} />);
         const res_one = await post_one_in_one_out({ one_in_one_out: updated_oioo });
         let res_two = true;
         if (updated_range !== "") {
             res_two = await post_queue_range({ queue_range: updated_range });
         }
 
-        if (res_one && res_two) console.log("uppdaterat");
+        const success = res_one && res_two;
+        const message = success ? <Check_icon /> : <X_icon />;
 
-        set_updated_range("");
-        set_values_updated(false);
-        refresher();
+        setTimeout(() => {
+            set_button_content(message);
+            setTimeout(() => {
+                set_button_content("Uppdatera");
+                set_updated_range("");
+                set_values_updated(false);
+                refresher();
+            }, 1000);
+        }, 1000);
     }
 
     const ranges = Array.from({ length: 8 }, (_, i) => {
@@ -75,9 +87,9 @@ function Active_event_control_panel({ nation }) {
                         <button
                             disabled={!values_updated}
                             onClick={handle_update}
-                            className="text-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50"
+                            className="flex justify-center items-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50 h-10"
                         >
-                            Uppdatera
+                            {button_content}
                         </button>
                     </div>
                 </div>
