@@ -10,6 +10,7 @@ import List_view from "../components/user/List_view.jsx";
 
 function User_page() {
     const [nations, set_nations] = useState([]);
+
     const { view } = use_user_page_context();
 
     useEffect(() => {

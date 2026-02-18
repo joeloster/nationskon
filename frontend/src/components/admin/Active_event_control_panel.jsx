@@ -7,7 +7,7 @@ import post_one_in_one_out from "../../api/posts/post_one_in_one_out.js";
 import post_queue_range from "../../api/posts/post_queue_range.js";
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import Event_type from "./Event_type.jsx";
-import Toggle_admin from "./Toggle_admin.jsx";
+import Toggle from "../Toggle.jsx";
 import Queue_range_alt from "./Queue_range_alt.jsx";
 import Loader from "../Loader.jsx";
 import X_icon from "../../icons/X_icon.jsx";
@@ -26,8 +26,8 @@ function Active_event_control_panel({ nation }) {
         load_data({ nation_id: nation.id, getter: get_one_in_one_out, setter: set_updated_oioo });
     }, [refresh]);
 
-    function handle_one_in_one_out(bool) {
-        set_updated_oioo(bool);
+    function handle_one_in_one_out() {
+        set_updated_oioo((prev) => !prev);
         set_values_updated(true);
     }
 
@@ -76,7 +76,12 @@ function Active_event_control_panel({ nation }) {
                     <div className="grow flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-4">
                         <div className="flex items-center gap-4">
                             <p>En in en ut</p>
-                            <Toggle_admin setter={handle_one_in_one_out} value={updated_oioo} />
+                            <Toggle
+                                key={String(updated_oioo)}
+                                size={35}
+                                setter={handle_one_in_one_out}
+                                defaultOn={updated_oioo}
+                            />
                         </div>
 
                         <div className="flex flex-col gap-2">
