@@ -77,3 +77,8 @@ sqlite3 $PWD/db.db "
 # eftersom en admin har en referens till en nation genom dess id kan jag enkelt koppla rätt uppdateringar till rätt nationer
 
 # tänker att man nu som admin kan skapa olika nation_types kopplat till en nation och så kan man enkelt sätta vilken som är aktiv
+
+
+# ska nation_types ha en active prop
+# ska nations ha en active_type prop så jag kan sortera på vilka som har det eller inte i list_view
+# lägg till unique constraints, tex på nation_types name

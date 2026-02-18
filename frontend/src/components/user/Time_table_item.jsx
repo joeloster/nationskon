@@ -1,4 +1,4 @@
-import Queue_icon from "../icons/Queue_icon";
+import Queue_icon from "../../icons/Queue_icon.jsx";
 
 function Time_table_item({ order, queue_ranges }) {
     if (queue_ranges.length < order + 1) return;

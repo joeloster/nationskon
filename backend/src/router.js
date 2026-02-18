@@ -23,14 +23,4 @@ router.get("/get_nation", get_nation);
 router.get("/get_all_nation_types/:nation_id", get_all_nation_types);
 router.get("/get_active_nation_type/:nation_id", get_active_nation_type);
 
-// sätter en cookie med nation_id (dev)
-router.get("/set_test_cookie/:nation_id", (req, res) => {
-    res.cookie("nation_id", req.params.nation_id, {
-        httpOnly: false,
-        secure: false,
-        sameSite: "lax",
-    });
-    res.json({ message: "Cookie set!", nation_id: req.params.nation_id });
-});
-
 export default router;

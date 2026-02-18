@@ -1,34 +1,42 @@
 import { useState, useEffect } from "react";
-import { load_nation } from "../misc/load_data.js";
+
+import get_nation from "../api/get_nation.js";
+import load_data from "../misc/load_data.js";
+import { use_admin_page_context } from "../contexts/Admin_page_context.jsx";
+import Events from "../components/admin/Events.jsx";
+import Active_event_control_panel from "../components/admin/Active_event_control_panel.jsx";
 
 function Admin_page() {
+    const { refresh } = use_admin_page_context();
+
     const [nation, set_nation] = useState({});
 
-    // useEffect(() => {
-    //     load_nation(set_nation);
-    // }, []);
+    useEffect(() => {
+        load_data({ getter: get_nation, setter: set_nation });
+    }, [refresh]);
+
+    // loader
+    if (!nation.name) return <div>waiting</div>;
 
     return (
-        <div className="h-full w-full">
-            {nation.name ? <p>{nation.name}</p> : <p>ingen nation</p>}
-            <Dev_cookie_setter />
+        <div className="p-6 flex flex-col gap-6">
+            <div className="flex items-center gap-4">
+                <img src={nation.logo_url} alt="" style={{ width: 80 }} />
+                <div className="flex flex-col">
+                    <p className="text-2xl">{nation.name}</p>
+                    <p>{"Inloggad som: < placeholder >"}</p>
+                </div>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
+                <div className="flex justify-center p-3 bg-gray-100 rounded-lg">
+                    <Active_event_control_panel nation={nation} />
+                </div>
+                <div className="flex justify-center p-3 bg-gray-100 rounded-lg">
+                    <Events nation={nation} />
+                </div>
+            </div>
         </div>
     );
 }
 
 export default Admin_page;
-
-function Dev_cookie_setter() {
-    const set_dev_cookie = async () => {
-        await fetch("http://localhost:3029/api/set_test_cookie/ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1", {
-            credentials: "include",
-        });
-        alert("Cookie set! Refresh page.");
-    };
-
-    return (
-        <button onClick={set_dev_cookie} className="p-2 bg-gray-300">
-            Set dev Cookie
-        </button>
-    );
-}

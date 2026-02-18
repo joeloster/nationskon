@@ -1,8 +1,8 @@
-import { use_user_page_context } from "../User_page_context";
-import List_icon from "../icons/List_icon";
-import Map_icon from "../icons/Map_icon";
+import { use_user_page_context } from "../../contexts/User_page_context.jsx";
+import List_icon from "../../icons/List_icon.jsx";
+import Map_icon from "../../icons/Map_icon.jsx";
 
-function Toggle() {
+function Toggle_view() {
     const { view, set_view } = use_user_page_context();
 
     return (
@@ -31,4 +31,4 @@ function Toggle() {
     );
 }
 
-export default Toggle;
+export default Toggle_view;

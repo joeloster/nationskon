@@ -1,0 +1,53 @@
+import { useState, useEffect } from "react";
+
+import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
+import Add_icon from "../../icons/Add_icon.jsx";
+import X_icon from "../../icons/X_icon.jsx";
+import Event_type from "./Event_type.jsx";
+import Create_event_panel from "./Create_event_panel.jsx";
+
+import get_all_nation_types from "../../api/get_all_nation_types.js";
+import load_data from "../../misc/load_data.js";
+
+function Events({ nation }) {
+    const { active_event, refresh } = use_admin_page_context();
+    const [events, set_events] = useState([]);
+    const [active_create, set_active_create] = useState(false);
+
+    useEffect(() => {
+        load_data({ nation_id: nation.id, getter: get_all_nation_types, setter: set_events });
+    }, [refresh]);
+
+    const events_to_load = events.filter((e) => e.name != active_event.name);
+
+    return (
+        <div className="flex flex-col gap-4 w-full">
+            <div className="flex items-center justify-between h-16">
+                <p className="text-lg">Event på {nation.name}</p>
+
+                <button
+                    onClick={() => set_active_create(!active_create)}
+                    className={`text-center p-2 rounded-lg hover:scale-105 ${active_create ? "bg-transparent text-black" : "bg-blue-600 text-white"}`}
+                >
+                    {active_create ? <X_icon /> : <Add_icon />}
+                </button>
+            </div>
+
+            {active_create && <Create_event_panel callback={set_active_create} />}
+
+            {events_to_load.length > 0 ? (
+                <div className="flex flex-col gap-2">
+                    {events_to_load.map((e) => {
+                        if (e.name !== active_event.name) return <Event_type key={e.id} event={e} />;
+                    })}
+                </div>
+            ) : (
+                <p className="grow rounded-lg shadow border border-gray-100 bg-gray-50 h-auto w-full p-4">
+                    Skapa ett nytt event
+                </p>
+            )}
+        </div>
+    );
+}
+
+export default Events;

@@ -1,11 +1,12 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import { User_page_context_provider } from "./User_page_context";
-import Layout from "./components/Layout";
-import User_header from "./components/User_header";
-import User_page from "./pages/User_page";
-import Admin_page from "./pages/Admin_page";
-import Admin_header from "./components/Admin_header";
+import { User_page_context_provider } from "./contexts/User_page_context.jsx";
+import { Admin_page_context_provider } from "./contexts/Admin_page_context.jsx";
+import Layout from "./components/Layout.jsx";
+import User_header from "./components/user/User_header.jsx";
+import Admin_header from "./components/admin/Admin_header.jsx";
+import User_page from "./pages/User_page.jsx";
+import Admin_page from "./pages/Admin_page.jsx";
 
 function Router() {
     return (
@@ -19,7 +20,14 @@ function Router() {
                         </User_page_context_provider>
                     }
                 />
-                <Route path="/admin" element={<Layout header={<Admin_header />} main={<Admin_page />} />} />
+                <Route
+                    path="/admin"
+                    element={
+                        <Admin_page_context_provider>
+                            <Layout header={<Admin_header />} main={<Admin_page />} />
+                        </Admin_page_context_provider>
+                    }
+                />
             </Routes>
         </BrowserRouter>
     );

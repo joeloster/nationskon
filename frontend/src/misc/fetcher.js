@@ -1,4 +1,4 @@
-async function fetcher(endpoint, method, body) {
+async function fetcher(endpoint, method = "GET", body) {
     try {
         const settings = {
             method: method,

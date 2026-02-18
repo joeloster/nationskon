@@ -1,4 +1,4 @@
-import { use_user_page_context } from "../User_page_context";
+import { use_user_page_context } from "../../contexts/User_page_context";
 
 function User_header() {
     const { view } = use_user_page_context();

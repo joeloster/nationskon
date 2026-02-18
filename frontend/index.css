@@ -8,6 +8,7 @@ button {
     width: 98svw;
     padding: 16px;
     margin: 0;
+    font-family: monospace;
 }
 
 .popup .leaflet-popup-content {
