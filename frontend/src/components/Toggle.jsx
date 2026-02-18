@@ -14,7 +14,7 @@ export default function Toggle({ size = 44, iconA, iconB, defaultOn = false, set
 
     const handle = () => {
         setOn(!on);
-        setter((prev) => !prev);
+        setter();
     };
 
     return (

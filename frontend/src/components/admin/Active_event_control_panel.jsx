@@ -76,6 +76,7 @@ function Active_event_control_panel({ nation }) {
                     <div className="grow flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-4">
                         <div className="flex items-center gap-4">
                             <p>En in en ut</p>
+
                             <Toggle
                                 key={String(updated_oioo)}
                                 size={35}
