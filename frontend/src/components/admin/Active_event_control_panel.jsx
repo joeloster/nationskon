@@ -14,17 +14,29 @@ import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";
 
 function Active_event_control_panel({ nation }) {
-    const { active_event, set_active_event, refresh, refresher } = use_admin_page_context();
-
+    const { active_event, set_active_event } = use_admin_page_context();
     const [updated_range, set_updated_range] = useState("");
     const [updated_oioo, set_updated_oioo] = useState(false);
     const [values_updated, set_values_updated] = useState(false);
     const [button_content, set_button_content] = useState("Uppdatera");
 
+    const [is_loading_ooio, set_is_loading_ooio] = useState(true);
+    const [is_loading_event, set_is_loading_event] = useState(true);
+
     useEffect(() => {
-        load_data({ nation_id: nation.id, getter: get_active_nation_type, setter: set_active_event });
-        load_data({ nation_id: nation.id, getter: get_one_in_one_out, setter: set_updated_oioo });
-    }, [refresh]);
+        load_data({
+            nation_id: nation.id,
+            getter: get_active_nation_type,
+            setter: set_active_event,
+            loader: set_is_loading_event,
+        });
+        load_data({
+            nation_id: nation.id,
+            getter: get_one_in_one_out,
+            setter: set_updated_oioo,
+            loader: set_is_loading_ooio,
+        });
+    }, []);
 
     function handle_one_in_one_out() {
         set_updated_oioo((prev) => !prev);
@@ -53,7 +65,6 @@ function Active_event_control_panel({ nation }) {
                 set_button_content("Uppdatera");
                 set_updated_range("");
                 set_values_updated(false);
-                refresher();
             }, 1000);
         }, 1000);
     }
@@ -66,44 +77,51 @@ function Active_event_control_panel({ nation }) {
         );
     });
 
+    if (is_loading_event)
+        return (
+            <div className="flex h-full justify-center items-center">
+                <Loader color="#2563eb" size={40} />
+            </div>
+        );
+
+    if (!active_event.name)
+        return (
+            <div className="flex flex-col gap-4 w-full">
+                <p className="flex items-center text-lg h-16">Inget aktivt event idag</p>
+            </div>
+        );
+
     return (
         <div className="flex flex-col gap-4 w-full">
             <p className="flex items-center text-lg h-16">Aktivt event</p>
+            <div className="grow flex flex-col gap-2">
+                <Event_type event={active_event} />
 
-            {active_event.name ? (
-                <div className="grow flex flex-col gap-2">
-                    <Event_type event={active_event} refresher={refresher} />
-                    <div className="grow flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-4">
-                        <div className="flex items-center gap-4">
-                            <p>En in en ut</p>
+                <div className="grow flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-4">
+                    <div className="flex items-center gap-4">
+                        <p>En in en ut</p>
 
-                            <Toggle
-                                key={String(updated_oioo)}
-                                size={35}
-                                setter={handle_one_in_one_out}
-                                defaultOn={updated_oioo}
-                            />
-                        </div>
-
-                        <div className="flex flex-col gap-2">
-                            <p>Uppskatta kölängden</p>
-                            <div className="flex flex-wrap gap-1">{ranges}</div>
-                        </div>
-
-                        <button
-                            disabled={!values_updated}
-                            onClick={handle_update}
-                            className="flex justify-center items-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50 h-10"
-                        >
-                            {button_content}
-                        </button>
+                        {is_loading_ooio ? (
+                            <Loader color="#2563eb" size={20} />
+                        ) : (
+                            <Toggle size={35} setter={handle_one_in_one_out} defaultOn={updated_oioo} />
+                        )}
                     </div>
+
+                    <div className="flex flex-col gap-2">
+                        <p>Uppskatta kölängden</p>
+                        <div className="flex flex-wrap gap-1">{ranges}</div>
+                    </div>
+
+                    <button
+                        disabled={!values_updated}
+                        onClick={handle_update}
+                        className="flex justify-center items-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50 h-10"
+                    >
+                        {button_content}
+                    </button>
                 </div>
-            ) : (
-                <p className="grow rounded-lg shadow border border-gray-100 bg-gray-50 h-auto w-full p-4">
-                    Ingen aktivt event
-                </p>
-            )}
+            </div>
         </div>
     );
 }

@@ -10,6 +10,7 @@ import get_nation from "./funcs/api/get_nation.js";
 import get_all_nation_types from "./funcs/api/get_all_nation_types.js";
 import get_active_nation_type from "./funcs/api/get_active_nation_type.js";
 import delete_active_nation_type from "./funcs/api/delete_active_nation_type.js";
+import delete_nation_type from "./funcs/api/delete_nation_type.js";
 
 const router = express.Router();
 
@@ -24,5 +25,6 @@ router.get("/get_nation", get_nation);
 router.get("/get_all_nation_types/:nation_id", get_all_nation_types);
 router.get("/get_active_nation_type/:nation_id", get_active_nation_type);
 router.delete("/delete_active_nation_type", delete_active_nation_type);
+router.delete("/delete_nation_type/:event_id", delete_nation_type);
 
 export default router;

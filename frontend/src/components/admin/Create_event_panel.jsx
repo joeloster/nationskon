@@ -7,8 +7,6 @@ import Check_icon from "../../icons/Check_icon.jsx";
 import post_nation_type from "../../api/posts/post_nation_type.js";
 
 function Create_event_panel({ callback }) {
-    const { refresher } = use_admin_page_context();
-
     const [event_name, set_event_name] = useState("");
     const [event_type, set_event_type] = useState("");
     const [event_open_hours, set_event_open_hours] = useState("");
@@ -30,8 +28,7 @@ function Create_event_panel({ callback }) {
             set_button_content(message);
             setTimeout(() => {
                 set_button_content("Skapa event");
-                refresher();
-                callback();
+                callback((prev) => !prev);
             }, 1000);
         }, 1000);
     }

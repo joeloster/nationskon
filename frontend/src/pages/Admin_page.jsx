@@ -2,21 +2,19 @@ import { useState, useEffect } from "react";
 
 import get_nation from "../api/gets/get_nation.js";
 import load_data from "../misc/load_data.js";
-import { use_admin_page_context } from "../contexts/Admin_page_context.jsx";
 import Loader from "../components/Loader.jsx";
 import Events from "../components/admin/Events.jsx";
 import Active_event_control_panel from "../components/admin/Active_event_control_panel.jsx";
 
 function Admin_page() {
-    const { refresh } = use_admin_page_context();
-
     const [nation, set_nation] = useState({});
+    const [is_loading, set_is_loading] = useState(true);
 
     useEffect(() => {
-        load_data({ getter: get_nation, setter: set_nation });
-    }, [refresh]);
+        load_data({ getter: get_nation, setter: set_nation, loader: set_is_loading });
+    }, []);
 
-    if (!nation.name)
+    if (is_loading)
         return (
             <div className="flex h-full justify-center items-center">
                 <Loader color="#2563eb" size={40} />
