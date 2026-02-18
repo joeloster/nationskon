@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-import get_active_nation_type from "../../api/get_active_nation_type.js";
+import get_active_nation_type from "../../api/gets/get_active_nation_type.js";
 import load_data from "../../misc/load_data.js";
 import Nation_info from "./Nation_info.jsx";
 

@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 
 import load_data from "../../misc/load_data.js";
-import get_active_nation_type from "../../api/get_active_nation_type.js";
-import get_one_in_one_out from "../../api/get_one_in_one_out.js";
+import get_active_nation_type from "../../api/gets/get_active_nation_type.js";
+import get_one_in_one_out from "../../api/gets/get_one_in_one_out.js";
 import post_one_in_one_out from "../../api/posts/post_one_in_one_out.js";
 import post_queue_range from "../../api/posts/post_queue_range.js";
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
@@ -58,28 +58,32 @@ function Active_event_control_panel({ nation }) {
         <div className="flex flex-col gap-4 w-full">
             <p className="flex items-center text-lg h-16">Aktivt event</p>
 
-            <div className="grow flex flex-col gap-2">
-                <Event_type event={active_event} refresher={refresher} />
-                <div className="grow flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-4">
-                    <div className="flex items-center gap-4">
-                        <p>En in en ut</p>
-                        <Toggle_admin setter={handle_one_in_one_out} value={updated_oioo} />
-                    </div>
+            {active_event.name ? (
+                <div className="grow flex flex-col gap-2">
+                    <Event_type event={active_event} refresher={refresher} />
+                    <div className="grow flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-4">
+                        <div className="flex items-center gap-4">
+                            <p>En in en ut</p>
+                            <Toggle_admin setter={handle_one_in_one_out} value={updated_oioo} />
+                        </div>
 
-                    <div className="flex flex-col gap-2">
-                        <p>Uppskatta kölängden</p>
-                        <div className="flex flex-wrap gap-1">{ranges}</div>
-                    </div>
+                        <div className="flex flex-col gap-2">
+                            <p>Uppskatta kölängden</p>
+                            <div className="flex flex-wrap gap-1">{ranges}</div>
+                        </div>
 
-                    <button
-                        disabled={!values_updated}
-                        onClick={handle_update}
-                        className="text-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50"
-                    >
-                        Uppdatera
-                    </button>
+                        <button
+                            disabled={!values_updated}
+                            onClick={handle_update}
+                            className="text-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50"
+                        >
+                            Uppdatera
+                        </button>
+                    </div>
                 </div>
-            </div>
+            ) : (
+                <p>Ingen aktivt event</p>
+            )}
         </div>
     );
 }

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-import get_nation from "../api/get_nation.js";
+import get_nation from "../api/gets/get_nation.js";
 import load_data from "../misc/load_data.js";
 import { use_admin_page_context } from "../contexts/Admin_page_context.jsx";
 import Events from "../components/admin/Events.jsx";

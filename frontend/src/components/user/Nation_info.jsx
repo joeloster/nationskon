@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
-import get_latest_queue_range from "../../api/get_latest_queue_range.js";
-import get_one_in_one_out from "../../api/get_one_in_one_out.js";
+import get_latest_queue_range from "../../api/gets/get_latest_queue_range.js";
+import get_one_in_one_out from "../../api/gets/get_one_in_one_out.js";
 import load_data from "../../misc/load_data.js";
 
 import One_in_one_out_icon from "../../icons/One_in_one_out_icon.jsx";

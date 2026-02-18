@@ -1,5 +1,5 @@
-import fetcher from "../misc/fetcher.js";
-import { base_url } from "../misc/base_url.js";
+import fetcher from "../../misc/fetcher.js";
+import { base_url } from "../../misc/base_url.js";
 
 async function get_nation() {
     try {

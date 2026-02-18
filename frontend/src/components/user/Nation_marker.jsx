@@ -3,7 +3,7 @@ import { Marker, Popup } from "react-leaflet";
 
 import generate_logo from "../../misc/generate_logo.js";
 import load_data from "../../misc/load_data.js";
-import get_active_nation_type from "../../api/get_active_nation_type.js";
+import get_active_nation_type from "../../api/gets/get_active_nation_type.js";
 import Nation_info from "./Nation_info.jsx";
 
 function Nation_marker({ nation, lock_to_marker, unlock_map }) {

@@ -6,7 +6,7 @@ import X_icon from "../../icons/X_icon.jsx";
 import Event_type from "./Event_type.jsx";
 import Create_event_panel from "./Create_event_panel.jsx";
 
-import get_all_nation_types from "../../api/get_all_nation_types.js";
+import get_all_nation_types from "../../api/gets/get_all_nation_types.js";
 import load_data from "../../misc/load_data.js";
 
 function Events({ nation }) {
