@@ -5,7 +5,7 @@ function delete_nation_type(req, res) {
         const nation_id = req.cookies.nation_id;
         const { event_id } = req.params;
 
-        if (!remove_nation_type(nation_id, event_id)) throw new Error("heeeeeeeereeeee");
+        remove_nation_type(nation_id, event_id);
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {

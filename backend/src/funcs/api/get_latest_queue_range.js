@@ -6,9 +6,7 @@ function get_latest_queue_range(req, res) {
 
         const data = select_latest_queue_range(nation_id);
 
-        if (!data) throw new Error();
-
-        return res.status(200).json({ message: "Ok", data: data });
+        return res.status(200).json(data);
     } catch (error) {
         console.log(error);
         return res.status(500).json({ message: "Internal server error" });

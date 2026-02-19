@@ -16,10 +16,12 @@ async function fetcher(endpoint, method = "GET", body) {
 
         if (!res.ok) throw new Error();
 
-        return res.json();
+        const data = await res.json();
+
+        return { ok: true, data: data };
     } catch (error) {
         console.log(error);
-        return false;
+        return { ok: false, data: null };
     }
 }
 

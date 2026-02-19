@@ -55,9 +55,13 @@ function Events({ nation }) {
                     })}
                 </div>
             ) : (
-                <p className="grow rounded-lg shadow border border-gray-100 bg-gray-50 h-auto w-full p-4">
-                    Skapa ett nytt event
-                </p>
+                <div
+                    onClick={() => set_active_create((prev) => !prev)}
+                    className="grow flex flex-col gap-2 justify-center items-center hover:cursor-pointer"
+                >
+                    <img src="/empty_box.png" alt="" style={{ width: 50 }} />
+                    <p className="text-gray-400 text-sm">Lägg till ett event</p>
+                </div>
             )}
         </div>
     );

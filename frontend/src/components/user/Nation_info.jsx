@@ -6,6 +6,7 @@ import load_data from "../../misc/load_data.js";
 
 import One_in_one_out_icon from "../../icons/One_in_one_out_icon.jsx";
 import Time_table_item from "./Time_table_item.jsx";
+import No_event_icon from "../../icons/No_event_icon.jsx";
 
 function Nation_info({ nation, type, wrapper_style }) {
     const [queue_ranges, set_queue_ranges] = useState([]);
@@ -71,7 +72,10 @@ function Nation_info({ nation, type, wrapper_style }) {
                     </div>
                 </div>
             </div>
-            <p className="p-4 text-lg">Inget event idag</p>
+            <div className="grow flex flex-col gap-2 items-center justify-center text-gray-500 pt-6">
+                <No_event_icon size="40" />
+                <p>Inget aktivt event</p>
+            </div>
         </div>
     );
 }

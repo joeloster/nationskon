@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import Loader from "../Loader.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";

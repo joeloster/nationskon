@@ -6,6 +6,7 @@ button {
 
 .popup .leaflet-popup-content-wrapper {
     width: 98svw;
+    max-width: 650px;
     padding: 16px;
     margin: 0;
 }
@@ -19,12 +20,12 @@ button {
     flex-direction: column;
 }
 
-/* Reset all child elements */
+
 .popup .leaflet-popup-content * {
     margin: 0;
 }
 
-/* Hide popup tip/arrow */
+
 .leaflet-popup-tip-container {
     display: none;
 }

@@ -86,8 +86,12 @@ function Active_event_control_panel({ nation }) {
 
     if (!active_event.name)
         return (
-            <div className="flex flex-col gap-4 w-full">
-                <p className="flex items-center text-lg h-16">Inget aktivt event idag</p>
+            <div className="flex flex-col w-full gap-4">
+                <div className="h-19"></div>
+                <div className="grow flex flex-col gap-2 items-center justify-center">
+                    <img src="/exclamation_mark.png" alt="" style={{ width: 50 }} />
+                    <p className="text-gray-400 text-sm">Så fort du aktiverar ett event uppdateras vyn</p>
+                </div>
             </div>
         );
 

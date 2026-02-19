@@ -5,7 +5,7 @@ function post_nation_type(req, res) {
         const nation_id = req.cookies.nation_id;
         const { type, name, open_hours } = req.body;
 
-        if (!insert_nation_type(nation_id, type, name, open_hours)) throw new Error();
+        insert_nation_type(nation_id, type, name, open_hours);
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {

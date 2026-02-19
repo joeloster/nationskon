@@ -5,9 +5,7 @@ async function get_all_nation_types(nation_id) {
     try {
         const data = await fetcher(`${base_url}/api/get_all_nation_types/${nation_id}`, "GET");
 
-        if (!data) throw new Error();
-
-        return data.data;
+        return data;
     } catch (error) {
         console.log(error);
         return false;

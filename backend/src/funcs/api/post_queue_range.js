@@ -5,7 +5,7 @@ function post_queue_range(req, res) {
         const nation_id = req.cookies.nation_id;
         const { queue_range } = req.body;
 
-        if (!insert_queue_range(nation_id, queue_range)) throw new Error();
+        insert_queue_range(nation_id, queue_range);
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {
