@@ -48,13 +48,16 @@ export function select_one_in_one_out(nation_id) {
     return data ? Boolean(data.one_in_one_out) : false;
 }
 
-export function select_all_nations() {
+export function select_all_nations_sorted() {
     const data = db
         .prepare(
             `
             SELECT nations.* FROM nations
-            LEFT JOIN active_nation_type ON nations.id = active_nation_type.nation_id
-            ORDER BY (active_nation_type.nation_id IS NOT NULL) DESC, nations.name ASC
+            LEFT JOIN nation_types
+            ON nations.id = nation_types.nation_id
+            AND nation_types.active = 1
+            AND nation_types.updated_at >= datetime('now', '-12 hours')
+            ORDER BY (nation_types.nation_id IS NOT NULL) DESC, nations.name ASC
         `,
         )
         .all();
@@ -70,39 +73,35 @@ export function select_nation(nation_id) {
     return data;
 }
 
-export function insert_active_nation_type(nation_id, type, name, open_hours) {
-    if (!nation_id || !type || !name || !open_hours) throw new Error();
+export function deactivate_nation_type(nation_id, event_id) {
+    if (!nation_id || !event_id) throw new Error();
 
-    const valid_types = ["club", "pub"];
-    if (!valid_types.includes(type)) throw new Error();
-
-    db.prepare(
-        `
-        INSERT INTO active_nation_type (nation_id, type, name, open_hours, updated_at)
-        VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
-        ON CONFLICT(nation_id) DO UPDATE SET
-            type = excluded.type,
-            name = excluded.name,
-            open_hours = excluded.open_hours,
-            updated_at = CURRENT_TIMESTAMP
-    `,
-    ).run(nation_id, type, name, open_hours);
-}
-
-export function remove_active_nation_type(nation_id) {
-    if (!nation_id) throw new Error();
-
-    db.prepare("DELETE FROM active_nation_type WHERE nation_id = ?").run(nation_id);
+    db.prepare("UPDATE nation_types SET active = 0, updated_at = CURRENT_TIMESTAMP WHERE nation_id = ? AND id = ?").run(
+        nation_id,
+        event_id,
+    );
 }
 
 export function select_active_nation_type(nation_id) {
     if (!nation_id) throw new Error();
 
     const data = db
-        .prepare("SELECT * FROM active_nation_type WHERE nation_id = ? AND updated_at >= datetime('now', '-12 hours')")
+        .prepare(
+            "SELECT * FROM nation_types WHERE nation_id = ? AND active = 1 AND updated_at >= datetime('now', '-12 hours')",
+        )
         .get(nation_id);
 
     return data ?? {};
+}
+
+export function set_active_nation_type(nation_id, event_id) {
+    if (!nation_id || !event_id) throw new Error();
+
+    db.prepare("UPDATE nation_types SET active = 0 WHERE nation_id = ?").run(nation_id);
+    db.prepare("UPDATE nation_types SET active = 1, updated_at = CURRENT_TIMESTAMP WHERE nation_id = ? AND id = ?").run(
+        nation_id,
+        event_id,
+    );
 }
 
 export function insert_nation_type(nation_id, type, name, open_hours) {

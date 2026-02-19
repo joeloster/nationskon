@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import { capitalize } from "../../misc/capitalize.js";
-import post_active_nation_type from "../../api/posts/post_active_nation_type.js";
-import delete_active_nation_type from "../../api/deletes/delete_active_nation_type.js";
+import activate_nation_type from "../../api/patches/activate_nation_type.js";
+import deactivate_nation_type from "../../api/patches/deactivate_nation_type.js";
 import delete_nation_type from "../../api/deletes/delete_nation_type.js";
 
 import Loader from "../Loader.jsx";
@@ -19,7 +19,7 @@ function Event_type({ event, callback }) {
 
     async function activate_event() {
         set_activate_button_content(<Loader color="#2563eb" size={16} />);
-        const success = await post_active_nation_type(event);
+        const success = await activate_nation_type({ event_id: event.id });
 
         const message = success ? <Check_icon size="20" /> : <X_icon size="20" />;
 
@@ -34,7 +34,7 @@ function Event_type({ event, callback }) {
 
     async function deactivate_event() {
         set_deactivate_button_content(<Loader color="#e7000b" size={16} />);
-        const success = await delete_active_nation_type();
+        const success = await deactivate_nation_type({ event_id: event.id });
 
         const message = success ? <Check_icon size="20" /> : <X_icon size="20" />;
 

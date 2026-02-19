@@ -3,7 +3,6 @@ DROP TABLE IF EXISTS admins;
 DROP TABLE IF EXISTS queue_updates;
 DROP TABLE IF EXISTS nation_status;
 DROP TABLE IF EXISTS nation_types;
-DROP TABLE IF EXISTS active_nation_type;
 
 CREATE TABLE nations (
     id TEXT PRIMARY KEY,
@@ -45,17 +44,10 @@ CREATE TABLE nation_types (
     type TEXT NOT NULL,
     name TEXT NOT NULL,
     open_hours TEXT NOT NULL,
+    active BOOLEAN DEFAULT 0,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (nation_id) REFERENCES nations(id)    
-);
-
-CREATE TABLE active_nation_type (
-    nation_id TEXT PRIMARY KEY,
-    type TEXT NOT NULL,
-    name TEXT NOT NULL,
-    open_hours TEXT NOT NULL,
-    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (nation_id) REFERENCES nations(id)
 );
 
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1', 'Lunds Nation', 'Agardhsgatan 1,22351,Lund', 55.703495, 13.199800, '/lunds_nation.png');

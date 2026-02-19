@@ -1,10 +1,11 @@
-import { remove_active_nation_type } from "./queries.js";
+import { deactivate_nation_type } from "./queries.js";
 
-function delete_active_nation_type(req, res) {
+function update_deactivate_nation_type(req, res) {
     try {
         const nation_id = req.cookies.nation_id;
+        const { event_id } = req.body;
 
-        remove_active_nation_type(nation_id);
+        deactivate_nation_type(nation_id, event_id);
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {
@@ -13,4 +14,4 @@ function delete_active_nation_type(req, res) {
     }
 }
 
-export default delete_active_nation_type;
+export default update_deactivate_nation_type;

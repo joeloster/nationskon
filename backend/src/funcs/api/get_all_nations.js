@@ -1,8 +1,8 @@
-import { select_all_nations } from "./queries.js";
+import { select_all_nations_sorted } from "./queries.js";
 
 function get_all_nations(req, res) {
     try {
-        const data = select_all_nations();
+        const data = select_all_nations_sorted();
 
         return res.status(200).json(data);
     } catch (error) {
