@@ -73,7 +73,12 @@ function Active_event_control_panel({ nation }) {
         const lower = i === 0 ? 0 : i * 20 - 10;
         const higher = lower === 0 ? 10 : lower + 20;
         return (
-            <Queue_range_alt key={i} callback={handle_queue_range} value={updated_range} range={`${lower}-${higher}`} />
+            <Queue_range_alt
+                key={`${nation.id}-${i}`}
+                callback={handle_queue_range}
+                value={updated_range}
+                range={`${lower}-${higher}`}
+            />
         );
     });
 
@@ -87,7 +92,7 @@ function Active_event_control_panel({ nation }) {
     if (!active_event.name)
         return (
             <div className="flex flex-col w-full gap-4">
-                <div className="h-19"></div>
+                <div className="md:h-19"></div>
                 <div className="grow flex flex-col gap-2 items-center justify-center">
                     <img src="/exclamation_mark.png" alt="" style={{ width: 50 }} />
                     <p className="text-gray-400 text-sm">Så fort du aktiverar ett event uppdateras vyn</p>

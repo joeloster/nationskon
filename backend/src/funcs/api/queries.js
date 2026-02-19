@@ -15,7 +15,7 @@ export function select_latest_queue_range(nation_id) {
 
     const data = db
         .prepare(
-            "SELECT *, datetime(updated_at, '+1 hour') as updated_at FROM queue_updates WHERE nation_id = ? ORDER BY updated_at DESC LIMIT 3",
+            "SELECT *, datetime(updated_at, '+1 hour') as updated_at FROM queue_updates WHERE nation_id = ? AND updated_at >= datetime('now', '-12 hours') ORDER BY updated_at DESC LIMIT 3",
         )
         .all(nation_id);
 
@@ -39,7 +39,11 @@ export function insert_one_in_one_out(nation_id, one_in_one_out) {
 export function select_one_in_one_out(nation_id) {
     if (!nation_id) throw new Error();
 
-    const data = db.prepare("SELECT one_in_one_out FROM nation_status WHERE nation_id = ?").get(nation_id);
+    const data = db
+        .prepare(
+            "SELECT one_in_one_out FROM nation_status WHERE nation_id = ? AND updated_at >= datetime('now', '-12 hours')",
+        )
+        .get(nation_id);
 
     return data ? Boolean(data.one_in_one_out) : false;
 }
@@ -86,9 +90,11 @@ export function remove_active_nation_type(nation_id) {
 export function select_active_nation_type(nation_id) {
     if (!nation_id) throw new Error();
 
-    const data = db.prepare("SELECT * FROM active_nation_type WHERE nation_id = ?").get(nation_id);
+    const data = db
+        .prepare("SELECT * FROM active_nation_type WHERE nation_id = ? AND updated_at >= datetime('now', '-12 hours')")
+        .get(nation_id);
 
-    return data;
+    return data ?? {};
 }
 
 export function insert_nation_type(nation_id, type, name, open_hours) {

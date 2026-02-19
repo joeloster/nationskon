@@ -2,8 +2,6 @@ import Loader from "../Loader.jsx";
 import Nation_item from "./Nation_item.jsx";
 
 function List_view({ nations }) {
-    console.log("Loggar tom:     " + nations);
-
     if (nations.length < 1)
         return (
             <div className="flex h-full justify-center items-center">
@@ -12,13 +10,13 @@ function List_view({ nations }) {
         );
 
     return (
-        <div className="relative top-20 flex flex-col items-center gap-4 p-4 pb-20">
+        <div className="relative top-18 flex flex-col items-center gap-4 p-4 pb-20 bg-blue-50">
             {nations.map((n) => {
                 return (
                     <Nation_item
                         key={n.id}
                         nation={n}
-                        wrapper_style={"rounded-lg shadow border border-gray-100 h-auto w-full md:w-2/3 p-4"}
+                        wrapper_style={"rounded-lg shadow h-auto w-full md:w-2/3 p-4 bg-white"}
                     />
                 );
             })}
