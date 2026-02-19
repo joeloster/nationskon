@@ -49,7 +49,15 @@ export function select_one_in_one_out(nation_id) {
 }
 
 export function select_all_nations() {
-    const data = db.prepare("SELECT * FROM nations").all();
+    const data = db
+        .prepare(
+            `
+            SELECT nations.* FROM nations
+            LEFT JOIN active_nation_type ON nations.id = active_nation_type.nation_id
+            ORDER BY (active_nation_type.nation_id IS NOT NULL) DESC, nations.name ASC
+        `,
+        )
+        .all();
 
     return data;
 }
