@@ -70,5 +70,3 @@ INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('246edce4-5
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('8de87773-a502-4ff7-96e9-efddd06c6f5d', 'Västgöta Nation', 'Tornavägen 17-19,22364,Lund', 55.705209, 13.210433, '/västgöta_nation.png');
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('337eac8d-1300-4876-8825-41c48c59502b', 'Wermlands Nation', 'Stora Tvärgatan 13,22353,Lund', 55.699414, 13.193838, '/wermlands_nation.png');
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('a1bbc384-4f05-40a3-ac88-29805a40d7c4', 'Östgöta Nation', 'Adelgatan 4,22350,Lund', 55.704543, 13.198001, '/östgöta_nation.png');
-
--- CREATE INDEX idx_queue_club_range ON queue_updates(nation_id, updated_at DESC);
