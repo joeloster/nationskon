@@ -20,8 +20,8 @@ function Nation_marker({ nation, lock_to_marker, unlock_map }) {
     const icon = generate_logo(
         nation_type.type
             ? nation_type.type === "pub"
-                ? "/pin-bar-green.png"
-                : "/pin-klubb-green.png"
+                ? "/pin-bar-red.png"
+                : "/pin-klubb-red.png"
             : "/pin-nothing.png",
     );
 

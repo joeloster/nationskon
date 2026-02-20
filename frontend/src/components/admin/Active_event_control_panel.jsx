@@ -24,19 +24,27 @@ function Active_event_control_panel({ nation }) {
     const [is_loading_event, set_is_loading_event] = useState(true);
 
     useEffect(() => {
+        if (!nation?.id) return;
+
         load_data({
             nation_id: nation.id,
             getter: get_active_nation_type,
             setter: set_active_event,
             loader: set_is_loading_event,
         });
+    }, [nation?.id]);
+
+    useEffect(() => {
+        if (!nation?.id || !active_event?.id) return;
+
         load_data({
             nation_id: nation.id,
+            event_id: active_event.id,
             getter: get_one_in_one_out,
             setter: set_updated_oioo,
             loader: set_is_loading_ooio,
         });
-    }, []);
+    }, [nation?.id, active_event?.id]);
 
     function handle_one_in_one_out() {
         set_updated_oioo((prev) => !prev);
@@ -50,10 +58,10 @@ function Active_event_control_panel({ nation }) {
 
     async function handle_update() {
         set_button_content(<Loader color={"#FFFFFF"} size={20} />);
-        const res_one = await post_one_in_one_out({ one_in_one_out: updated_oioo });
+        const res_one = await post_one_in_one_out({ one_in_one_out: updated_oioo, event_id: active_event.id });
         let res_two = true;
         if (updated_range !== "") {
-            res_two = await post_queue_range({ queue_range: updated_range });
+            res_two = await post_queue_range({ queue_range: updated_range, event_id: active_event.id });
         }
 
         const success = res_one && res_two;
@@ -65,8 +73,8 @@ function Active_event_control_panel({ nation }) {
                 set_button_content("Uppdatera");
                 set_updated_range("");
                 set_values_updated(false);
-            }, 1000);
-        }, 1000);
+            }, 600);
+        }, 600);
     }
 
     const ranges = Array.from({ length: 8 }, (_, i) => {

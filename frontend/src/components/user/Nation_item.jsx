@@ -9,7 +9,7 @@ function Nation_item({ nation, wrapper_style }) {
 
     useEffect(() => {
         load_data({ nation_id: nation.id, getter: get_active_nation_type, setter: set_nation_type });
-    }, []);
+    }, [nation.id]);
 
     return (
         <Nation_info nation={nation} type={nation_type.type ? nation_type : undefined} wrapper_style={wrapper_style} />

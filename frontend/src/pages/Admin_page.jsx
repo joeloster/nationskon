@@ -31,10 +31,10 @@ function Admin_page() {
                 </div>
             </div>
             <div className="grid md:grid-cols-2 gap-4 h-full w-full">
-                <div className="flex justify-center p-3 bg-gray-100 rounded-lg">
+                <div className="flex justify-center p-3 bg-blue-50 rounded-lg">
                     <Active_event_control_panel nation={nation} />
                 </div>
-                <div className="flex justify-center p-3 bg-gray-100 rounded-lg">
+                <div className="flex justify-center p-3 bg-blue-50 rounded-lg">
                     <Events nation={nation} />
                 </div>
             </div>

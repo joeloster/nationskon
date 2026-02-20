@@ -15,9 +15,19 @@ function Nation_info({ nation, type, wrapper_style }) {
     const address = nation.address.split(",");
 
     useEffect(() => {
-        load_data({ nation_id: nation.id, getter: get_latest_queue_range, setter: set_queue_ranges });
-        load_data({ nation_id: nation.id, getter: get_one_in_one_out, setter: set_one_in_one_out });
-    }, []);
+        load_data({
+            nation_id: nation.id,
+            event_id: type && type.id,
+            getter: get_latest_queue_range,
+            setter: set_queue_ranges,
+        });
+        load_data({
+            nation_id: nation.id,
+            event_id: type && type.id,
+            getter: get_one_in_one_out,
+            setter: set_one_in_one_out,
+        });
+    }, [type]);
 
     if (type) {
         return (

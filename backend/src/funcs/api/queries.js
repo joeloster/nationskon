@@ -1,49 +1,61 @@
 import db from "../../db.js";
 
-export function insert_queue_range(nation_id, queue_range) {
-    if (!nation_id || !queue_range) throw new Error();
+export function insert_queue_range(nation_id, event_id, queue_range) {
+    if (!nation_id || !event_id || !queue_range) throw new Error();
 
-    db.prepare("INSERT INTO queue_updates (id, nation_id, queue_range) VALUES (?, ?, ?)").run(
+    db.prepare("INSERT INTO queue_updates (id, nation_id, nation_type_id, queue_range) VALUES (?, ?, ?, ?)").run(
         crypto.randomUUID(),
         nation_id,
+        event_id,
         queue_range,
     );
 }
 
-export function select_latest_queue_range(nation_id) {
-    if (!nation_id) throw new Error();
+export function select_latest_queue_range(nation_id, event_id) {
+    if (!nation_id || !event_id) throw new Error();
 
     const data = db
         .prepare(
-            "SELECT *, datetime(updated_at, '+1 hour') as updated_at FROM queue_updates WHERE nation_id = ? AND updated_at >= datetime('now', '-12 hours') ORDER BY updated_at DESC LIMIT 3",
+            `
+            SELECT *, datetime(updated_at, '+1 hour') as updated_at 
+            FROM queue_updates 
+            WHERE nation_id = ? 
+            AND nation_type_id = ? 
+            AND updated_at >= datetime('now', '-12 hours') 
+            ORDER BY updated_at DESC LIMIT 3`,
         )
-        .all(nation_id);
+        .all(nation_id, event_id);
 
     return data;
 }
 
-export function insert_one_in_one_out(nation_id, one_in_one_out) {
-    if (!nation_id || one_in_one_out === undefined) throw new Error();
+export function insert_one_in_one_out(nation_id, event_id, one_in_one_out) {
+    if (!nation_id || !event_id || one_in_one_out === undefined) throw new Error();
 
     db.prepare(
         `
-        INSERT INTO nation_status (nation_id, one_in_one_out, updated_at)
-        VALUES (?, ?, CURRENT_TIMESTAMP)
-        ON CONFLICT(nation_id) DO UPDATE SET
+        INSERT INTO nation_status (id, nation_id, nation_type_id, one_in_one_out, updated_at)
+        VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
+        ON CONFLICT(nation_id, nation_type_id) DO UPDATE SET
             one_in_one_out = excluded.one_in_one_out,
             updated_at = CURRENT_TIMESTAMP  
     `,
-    ).run(nation_id, one_in_one_out ? 1 : 0);
+    ).run(crypto.randomUUID(), nation_id, event_id, one_in_one_out ? 1 : 0);
 }
 
-export function select_one_in_one_out(nation_id) {
-    if (!nation_id) throw new Error();
+export function select_one_in_one_out(nation_id, event_id) {
+    if (!nation_id || !event_id) throw new Error();
 
     const data = db
         .prepare(
-            "SELECT one_in_one_out FROM nation_status WHERE nation_id = ? AND updated_at >= datetime('now', '-12 hours')",
+            `
+            SELECT one_in_one_out FROM nation_status
+            WHERE nation_id = ? 
+            AND nation_type_id = ? 
+            AND updated_at >= datetime('now', '-12 hours')
+            `,
         )
-        .get(nation_id);
+        .get(nation_id, event_id);
 
     return data ? Boolean(data.one_in_one_out) : false;
 }

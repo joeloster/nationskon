@@ -16,7 +16,7 @@ CREATE TABLE nations (
 
 CREATE TABLE admins (
     id TEXT PRIMARY KEY,
-    username TEXT NOT NULL,
+    username TEXT NOT NULL UNIQUE,
     password TEXT NOT NULL,
     nation_id TEXT NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -26,16 +26,22 @@ CREATE TABLE admins (
 CREATE TABLE queue_updates (
     id TEXT PRIMARY KEY,
     nation_id TEXT NOT NULL,
+    nation_type_id TEXT NOT NULL,
     queue_range TEXT NOT NULL,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (nation_id) REFERENCES nations(id)
+    FOREIGN KEY (nation_id) REFERENCES nations(id),
+    FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
 );
 
 CREATE TABLE nation_status (
-    nation_id TEXT PRIMARY KEY,
+    id TEXT PRIMARY KEY,
+    nation_id TEXT NOT NULL,
+    nation_type_id TEXT NOT NULL,
     one_in_one_out BOOLEAN DEFAULT 0,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (nation_id) REFERENCES nations(id)
+    UNIQUE (nation_id, nation_type_id),
+    FOREIGN KEY (nation_id) REFERENCES nations(id),
+    FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
 );
 
 CREATE TABLE nation_types (
@@ -47,7 +53,8 @@ CREATE TABLE nation_types (
     active BOOLEAN DEFAULT 0,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (nation_id) REFERENCES nations(id)    
+    FOREIGN KEY (nation_id) REFERENCES nations(id),
+    UNIQUE (nation_id, name)    
 );
 
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1', 'Lunds Nation', 'Agardhsgatan 1,22351,Lund', 55.703495, 13.199800, '/lunds_nation.png');
@@ -64,4 +71,4 @@ INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('8de87773-a
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('337eac8d-1300-4876-8825-41c48c59502b', 'Wermlands Nation', 'Stora Tvärgatan 13,22353,Lund', 55.699414, 13.193838, '/wermlands_nation.png');
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('a1bbc384-4f05-40a3-ac88-29805a40d7c4', 'Östgöta Nation', 'Adelgatan 4,22350,Lund', 55.704543, 13.198001, '/östgöta_nation.png');
 
-CREATE INDEX idx_queue_club_range ON queue_updates(nation_id, updated_at DESC);
+-- CREATE INDEX idx_queue_club_range ON queue_updates(nation_id, updated_at DESC);

@@ -28,8 +28,8 @@ function Event_type({ event, callback }) {
             setTimeout(() => {
                 set_activate_button_content("aktivera");
                 set_active_event(event);
-            }, 1000);
-        }, 1000);
+            }, 600);
+        }, 600);
     }
 
     async function deactivate_event() {
@@ -43,8 +43,8 @@ function Event_type({ event, callback }) {
             setTimeout(() => {
                 set_deactivate_button_content("aktivera");
                 set_active_event({});
-            }, 1000);
-        }, 1000);
+            }, 600);
+        }, 600);
     }
 
     async function delete_event() {
@@ -58,8 +58,8 @@ function Event_type({ event, callback }) {
             setTimeout(() => {
                 set_delete_button_content(<Delete_icon size="20" />);
                 callback((prev) => !prev);
-            }, 1000);
-        }, 1000);
+            }, 600);
+        }, 600);
     }
 
     if (event.name)
