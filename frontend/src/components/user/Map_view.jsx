@@ -6,7 +6,14 @@ import Nation_marker from "./Nation_marker.jsx";
 
 function Map_view({ nations }) {
     const [locked_nation, set_locked_nation] = useState(null);
+
+    const lund_bounds = [
+        [55.65, 13.15],
+        [55.75, 13.25],
+    ];
+
     const map_ref = useRef(null);
+
     let map = map_ref.current;
 
     function lock_to_marker(nation) {
@@ -50,6 +57,8 @@ function Map_view({ nations }) {
                 }}
                 center={[55.7029, 13.2047]}
                 zoom={14}
+                maxBounds={lund_bounds}
+                maxBoundsViscosity={0.5}
                 scrollWheelZoom={true}
                 zoomControl={false}
                 attributionControl={false}

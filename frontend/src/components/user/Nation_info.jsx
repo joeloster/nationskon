@@ -34,13 +34,20 @@ function Nation_info({ nation, type, wrapper_style }) {
             <div className={wrapper_style}>
                 <div className="flex gap-6 items-center">
                     <img src={nation.logo_url} alt="" style={{ width: 70 }} />
-                    <div className="flex flex-col">
-                        <p className="text-2xl font-semibold">{nation.name}</p>
-                        <div className="flex gap-2">
+                    <div className="flex flex-col w-full">
+                        <div className="flex justify-between items-center">
+                            <p className="text-2xl font-semibold">{nation.name}</p>
+
+                            <div className="rounded-full bg-green-50 border border-gray-100 py-0.5 px-3 text-green-500 text-sm">
+                                aktiv
+                            </div>
+                        </div>
+
+                        <div className="flex gap-2 text-gray-600">
                             <p>{type.name}</p>
                             <p>{type.open_hours}</p>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 text-gray-600">
                             <span>{address[0]}</span>
                             <span>{address[2]}</span>
                         </div>
@@ -49,7 +56,7 @@ function Nation_info({ nation, type, wrapper_style }) {
 
                 <div className="flex flex-col gap-4 p-4">
                     {one_in_one_out && (
-                        <div className="flex gap-4 items-center text-red-600">
+                        <div className="flex gap-4 items-center rounded-full bg-red-50 border border-gray-100 py-0.5 px-3 text-red-500 text-sm w-fit">
                             <One_in_one_out_icon />
                             <p className="text-lg">En in en ut</p>
                         </div>
@@ -62,6 +69,7 @@ function Nation_info({ nation, type, wrapper_style }) {
                                 <Time_table_item order={2} queue_ranges={queue_ranges} />
                             </div>
                         ) : (
+                            // nått bättre meddelande?
                             <p className="text-lg">Ingen registrerad längd på kön</p>
                         )}
                     </div>

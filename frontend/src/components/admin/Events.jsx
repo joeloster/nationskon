@@ -35,7 +35,7 @@ function Events({ nation }) {
     return (
         <div className="flex flex-col gap-4 w-full">
             <div className="flex items-center justify-between h-16">
-                <p className="text-lg">Event på {nation.name}</p>
+                {nation.name ? <p className="text-lg">Event på {nation.name}</p> : <Loader color="#2563eb" size={20} />}
 
                 <button
                     onClick={() => set_active_create((prev) => !prev)}

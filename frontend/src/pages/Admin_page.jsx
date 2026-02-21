@@ -22,14 +22,19 @@ function Admin_page() {
         );
 
     return (
-        <div className="p-6 flex flex-col gap-6 h-full w-full">
-            <div className="flex items-center gap-4">
-                <img src={nation.logo_url} alt="" style={{ width: 80 }} />
-                <div className="flex flex-col">
-                    <p className="text-2xl">{nation.name}</p>
-                    <p>{"Inloggad som: < placeholder >"}</p>
+        <div className="p-6 flex flex-col gap-6 h-full w-full bg-white">
+            {nation.name ? (
+                <div className="flex items-center gap-4">
+                    <img src={nation.logo_url} alt="" style={{ width: 80 }} />
+                    <div className="flex flex-col">
+                        <p className="text-2xl">{nation.name}</p>
+                        <p>{"Inloggad som: < placeholder >"}</p>
+                    </div>
                 </div>
-            </div>
+            ) : (
+                <Loader color="#2563eb" size={20} />
+            )}
+
             <div className="grid md:grid-cols-2 gap-4 h-full w-full">
                 <div className="flex justify-center p-3 bg-blue-50 rounded-lg">
                     <Active_event_control_panel nation={nation} />

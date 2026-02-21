@@ -90,12 +90,12 @@ function Active_event_control_panel({ nation }) {
         );
     });
 
-    if (is_loading_event)
-        return (
-            <div className="flex h-full justify-center items-center">
-                <Loader color="#2563eb" size={40} />
-            </div>
-        );
+    // if (is_loading_event)
+    //     return (
+    //         <div className="flex h-full justify-center items-center">
+    //             <Loader color="#2563eb" size={40} />
+    //         </div>
+    //     );
 
     if (!active_event.name)
         return (
