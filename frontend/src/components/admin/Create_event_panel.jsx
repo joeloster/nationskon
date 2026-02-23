@@ -56,7 +56,7 @@ function Create_event_panel({ callback }) {
                 onChange={(e) => set_event_name(e.target.value)}
                 placeholder="namn"
                 type="text"
-                className="border border-gray-300 rounded-lg text-sm p-2 bg-gray-50 outline-none focus:outline-none focus:border-gray-400"
+                className="border border-gray-300 rounded-lg text-sm p-2 bg-gray-50 outline-none focus:outline-none focus:border-gray-300"
             />
 
             <div className="flex flex-col md:flex-row md:justify-between md:px-8 gap-6">
