@@ -90,12 +90,12 @@ function Active_event_control_panel({ nation }) {
         );
     });
 
-    // if (is_loading_event)
-    //     return (
-    //         <div className="flex h-full justify-center items-center">
-    //             <Loader color="#2563eb" size={40} />
-    //         </div>
-    //     );
+    if (is_loading_event)
+        return (
+            <div className="flex h-full justify-center items-center">
+                <Loader color="#2563eb" size={40} />
+            </div>
+        );
 
     if (!active_event.name)
         return (
@@ -126,7 +126,7 @@ function Active_event_control_panel({ nation }) {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <p>Uppskatta kölängden</p>
+                        <p>Uppskatta personer i kön</p>
                         <div className="flex flex-wrap gap-1">{ranges}</div>
                     </div>
 

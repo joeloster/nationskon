@@ -1,1 +1,1 @@
-export const base_url = "http://localhost:3029";
+export const BA = "http://localhost:3029";

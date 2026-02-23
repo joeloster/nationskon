@@ -21,7 +21,7 @@ export function select_latest_queue_range(nation_id, event_id) {
             FROM queue_updates 
             WHERE nation_id = ? 
             AND nation_type_id = ? 
-            AND updated_at >= datetime('now', '-1 hour') 
+            AND updated_at >= datetime('now', '-12 hours') 
             ORDER BY updated_at DESC LIMIT 3`,
         )
         .all(nation_id, event_id);
@@ -52,7 +52,7 @@ export function select_one_in_one_out(nation_id, event_id) {
             SELECT one_in_one_out FROM nation_status
             WHERE nation_id = ? 
             AND nation_type_id = ? 
-            AND updated_at >= datetime('now', '-1 hour')
+            AND updated_at >= datetime('now', '-12 hours')
             `,
         )
         .get(nation_id, event_id);
@@ -68,7 +68,7 @@ export function select_all_nations_sorted() {
             LEFT JOIN nation_types
             ON nations.id = nation_types.nation_id
             AND nation_types.active = 1
-            AND nation_types.updated_at >= datetime('now', '-1 hour')
+            AND nation_types.updated_at >= datetime('now', '-12 hours')
             ORDER BY (nation_types.nation_id IS NOT NULL) DESC, nations.name ASC
         `,
         )
@@ -99,7 +99,7 @@ export function select_active_nation_type(nation_id) {
 
     const data = db
         .prepare(
-            "SELECT * FROM nation_types WHERE nation_id = ? AND active = 1 AND updated_at >= datetime('now', '-1 hour')",
+            "SELECT * FROM nation_types WHERE nation_id = ? AND active = 1 AND updated_at >= datetime('now', '-12 hours')",
         )
         .get(nation_id);
 

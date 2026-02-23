@@ -3,6 +3,7 @@ import { MapContainer, TileLayer } from "react-leaflet";
 import { useState, useEffect, useRef } from "react";
 
 import Nation_marker from "./Nation_marker.jsx";
+import { MAP_KEY } from "../../misc/consts.js";
 
 function Map_view({ nations }) {
     const [locked_nation, set_locked_nation] = useState(null);
@@ -72,7 +73,7 @@ function Map_view({ nations }) {
             >
                 <TileLayer
                     attribution='&copy; <a href="http://jawg.io">Jawg</a>'
-                    url="https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=REDACTED_JAWG_KEY"
+                    url={`https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=${MAP_KEY}`}
                 />
                 {nations.map((n) => {
                     return (

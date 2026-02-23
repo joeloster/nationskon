@@ -143,3 +143,5 @@ db.db
 *.db
 
 .DS_Store
+
+consts.js
