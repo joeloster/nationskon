@@ -2,7 +2,8 @@ import { insert_nation_type } from "./queries.js";
 
 function post_nation_type(req, res) {
     try {
-        const nation_id = req.cookies.nation_id;
+        const nation_id = req.admin.nation_id;
+
         const { type, name, open_hours } = req.body;
 
         insert_nation_type(nation_id, type, name, open_hours);

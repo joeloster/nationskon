@@ -2,7 +2,8 @@ import { insert_queue_range } from "./queries.js";
 
 function post_queue_range(req, res) {
     try {
-        const nation_id = req.cookies.nation_id;
+        const nation_id = req.admin.nation_id;
+
         const { queue_range, event_id } = req.body;
 
         insert_queue_range(nation_id, event_id, queue_range);

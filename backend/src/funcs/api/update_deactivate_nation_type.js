@@ -2,7 +2,8 @@ import { deactivate_nation_type } from "./queries.js";
 
 function update_deactivate_nation_type(req, res) {
     try {
-        const nation_id = req.cookies.nation_id;
+        const nation_id = req.admin.nation_id;
+
         const { event_id } = req.body;
 
         deactivate_nation_type(nation_id, event_id);

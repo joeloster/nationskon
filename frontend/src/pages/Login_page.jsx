@@ -1,14 +1,36 @@
 import { useState } from "react";
-import Check_icon from "../icons/Check_icon";
-import X_icon from "../icons/X_icon";
+import { useNavigate } from "react-router-dom";
+
+import post_login from "../api/posts/post_login.js";
+import Loader from "../components/Loader.jsx";
+import Check_icon from "../icons/Check_icon.jsx";
+import X_icon from "../icons/X_icon.jsx";
 
 function Login_page() {
+    const navigate = useNavigate();
     const [password, set_password] = useState("");
     const [username, set_username] = useState("");
     const [button_content, set_button_content] = useState("Logga in");
 
-    function handle_login() {
-        // login func
+    async function handle_login() {
+        set_button_content(<Loader color={"#FFFFFF"} size={20} />);
+
+        const success = await post_login({ username: username, password: password });
+
+        const message = success ? <Check_icon /> : <X_icon />;
+
+        setTimeout(() => {
+            set_button_content(message);
+            setTimeout(() => {
+                if (success) {
+                    navigate("/admin");
+                } else {
+                    set_button_content("Logga in");
+                    set_username("");
+                    set_password("");
+                }
+            }, 300);
+        }, 600);
     }
 
     return (
@@ -35,7 +57,7 @@ function Login_page() {
                     />
                     <button
                         onClick={handle_login}
-                        className="bg-blue-600 text-white rounded-lg p-2 border border-gray-200 w-2/3 md:w-1/2"
+                        className="bg-blue-600 text-white rounded-lg p-2 border border-gray-200 w-2/3 md:w-1/2 flex justify-center h-10"
                     >
                         {button_content}
                     </button>

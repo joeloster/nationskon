@@ -2,7 +2,8 @@ import { remove_nation_type } from "./queries.js";
 
 function delete_nation_type(req, res) {
     try {
-        const nation_id = req.cookies.nation_id;
+        const nation_id = req.admin.nation_id;
+
         const { event_id } = req.params;
 
         remove_nation_type(nation_id, event_id);

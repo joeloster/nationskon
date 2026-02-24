@@ -28,11 +28,11 @@ function Router() {
                 <Route
                     path="/admin"
                     element={
-                        // <Protected_routes>
-                        <Admin_page_context_provider>
-                            <Admin_layout header={<Admin_header />} main={<Admin_page />} />
-                        </Admin_page_context_provider>
-                        // </Protected_routes>
+                        <Protected_routes>
+                            <Admin_page_context_provider>
+                                <Admin_layout header={<Admin_header />} main={<Admin_page />} />
+                            </Admin_page_context_provider>
+                        </Protected_routes>
                     }
                 />
                 <Route path="*" element={<Not_found_page />} />

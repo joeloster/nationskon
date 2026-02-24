@@ -57,6 +57,9 @@ CREATE TABLE nation_types (
     UNIQUE (nation_id, name)    
 );
 
+-- fake admin for dev
+INSERT INTO admins (id, username, password_hash, nation_id) VALUES ('55d87b4c-6469-46d2-a725-abe3684fad54', 'joel', 'REDACTED_BCRYPT_HASH', 'ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1');
+
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1', 'Lunds Nation', 'Agardhsgatan 1,22351,Lund', 55.703495, 13.199800, '/lunds_nation.png');
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('8b2337c8-8b2c-45fc-b58b-057242a882cc', 'Blekingska Nationen', 'Ole Römers väg 14d,22363,Lund', 55.712805, 13.213409, '/blekingska_nationen.png');
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('e1b2b03b-f8ee-4392-a833-30c6c086a97b', 'Göteborgs Nation', 'Kajplats 15 Ö:a Mårtensgatan,22361,Lund', 55.701384, 13.199818, '/göteborgs_nation.png');

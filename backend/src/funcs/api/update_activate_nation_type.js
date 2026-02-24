@@ -2,7 +2,8 @@ import { set_active_nation_type } from "./queries.js";
 
 function update_activate_nation_type(req, res) {
     try {
-        const nation_id = req.cookies.nation_id;
+        const nation_id = req.admin.nation_id;
+
         const { event_id } = req.body;
 
         set_active_nation_type(nation_id, event_id);

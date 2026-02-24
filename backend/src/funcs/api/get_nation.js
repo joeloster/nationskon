@@ -2,7 +2,7 @@ import { select_nation } from "./queries.js";
 
 function get_nation(req, res) {
     try {
-        const nation_id = req.cookies.nation_id;
+        const nation_id = req.admin.nation_id;
 
         const data = select_nation(nation_id);
 

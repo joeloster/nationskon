@@ -145,3 +145,11 @@ export function select_all_nation_types(nation_id) {
 
     return data;
 }
+
+export function select_admin(username) {
+    if (!username) throw new Error();
+
+    const data = db.prepare("SELECT * FROM admins WHERE username = ?").get(username);
+
+    return data;
+}
