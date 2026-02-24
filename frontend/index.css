@@ -4,11 +4,16 @@ button {
     cursor: pointer;
 }
 
+html, body {
+    font-family: fonten;
+}
+
 .popup .leaflet-popup-content-wrapper {
     width: 98svw;
     max-width: 650px;
     padding: 16px;
     margin: 0;
+    font-family: fonten;
 }
 
 .popup .leaflet-popup-content {
@@ -28,4 +33,9 @@ button {
 
 .leaflet-popup-tip-container {
     display: none;
+}
+
+@font-face {
+    font-family: "fonten";
+    src: url("/fonten.ttf");
 }

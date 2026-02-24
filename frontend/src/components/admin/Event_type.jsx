@@ -15,7 +15,8 @@ function Event_type({ event, callback }) {
 
     const [activate_button_content, set_activate_button_content] = useState("aktivera");
     const [deactivate_button_content, set_deactivate_button_content] = useState("avaktivera");
-    const [delete_button_content, set_delete_button_content] = useState(<Delete_icon size="20" />);
+    const [delete_button_content, set_delete_button_content] = useState("Säker ?");
+    const [delete_step, set_delete_step] = useState(false);
 
     async function activate_event() {
         set_activate_button_content(<Loader color="#2563eb" size={16} />);
@@ -47,8 +48,15 @@ function Event_type({ event, callback }) {
         }, 600);
     }
 
+    function next_step() {
+        set_delete_step(true);
+        setTimeout(() => {
+            set_delete_step(false);
+        }, 3000);
+    }
+
     async function delete_event() {
-        set_delete_button_content(<Loader color="#6a7282" size={16} />);
+        set_delete_button_content(<Loader color="#e7000b" size={16} />);
         const success = await delete_nation_type(event.id);
 
         const message = success ? <Check_icon size="20" /> : <X_icon size="20" />;
@@ -56,7 +64,7 @@ function Event_type({ event, callback }) {
         setTimeout(() => {
             set_delete_button_content(message);
             setTimeout(() => {
-                set_delete_button_content(<Delete_icon size="20" />);
+                set_delete_button_content("");
                 callback((prev) => !prev);
             }, 600);
         }, 600);
@@ -89,9 +97,18 @@ function Event_type({ event, callback }) {
                 </div>
                 {event.name !== active_event.name ? (
                     <div className="flex justify-end">
-                        <button onClick={() => delete_event()} className="flex justify-center w-20 h-6 text-gray-500">
-                            {delete_button_content}
-                        </button>
+                        {!delete_step ? (
+                            <button onClick={next_step} className="flex justify-center w-20 h-6 text-gray-500">
+                                <Delete_icon size="20" />
+                            </button>
+                        ) : (
+                            <button
+                                onClick={() => delete_event()}
+                                className="flex justify-center w-20 h-6 text-red-600"
+                            >
+                                {delete_button_content}
+                            </button>
+                        )}
                     </div>
                 ) : (
                     <div className="h-6"></div>
