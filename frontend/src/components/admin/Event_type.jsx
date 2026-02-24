@@ -73,19 +73,19 @@ function Event_type({ event, callback }) {
     if (event.name)
         return (
             <div className="flex flex-col gap-2 rounded-lg shadow border border-gray-100 bg-gray-50 h-auto w-full p-4">
-                <div className="flex items-center justify-between">
-                    <p className="text-lg text-blue-600">{event.name}</p>
+                <div className="flex items-start justify-between gap-4">
+                    <p className="text-lg text-blue-600 break-all">{event.name}</p>
                     {event.name === active_event.name ? (
                         <button
                             onClick={() => deactivate_event()}
-                            className="flex justify-center w-20 text-red-600 hover:scale-105"
+                            className="flex justify-center min-w-20 text-red-600 hover:scale-105 pt-1"
                         >
                             {deactivate_button_content}
                         </button>
                     ) : (
                         <button
                             onClick={() => activate_event()}
-                            className="flex justify-center w-20 text-blue-600 hover:scale-105"
+                            className="flex justify-center min-w-20 text-blue-600 hover:scale-105 pt-1"
                         >
                             {activate_button_content}
                         </button>
@@ -93,26 +93,27 @@ function Event_type({ event, callback }) {
                 </div>
                 <div className="flex flex-col gap-1">
                     <p>{"Typ: " + capitalize(event.type)}</p>
-                    <p>{"Öppettider: " + event.open_hours}</p>
-                </div>
-                {event.name !== active_event.name ? (
-                    <div className="flex justify-end">
-                        {!delete_step ? (
-                            <button onClick={next_step} className="flex justify-center w-20 h-6 text-gray-500">
-                                <Delete_icon size="20" />
-                            </button>
-                        ) : (
-                            <button
-                                onClick={() => delete_event()}
-                                className="flex justify-center w-20 h-6 text-red-600"
-                            >
-                                {delete_button_content}
-                            </button>
+                    <div className="flex justify-between items-center">
+                        <p>{"Öppettider: " + event.open_hours}</p>
+
+                        {event.name !== active_event.name && (
+                            <div className="flex justify-end">
+                                {!delete_step ? (
+                                    <button onClick={next_step} className="flex justify-center w-20 h-6 text-gray-500">
+                                        <Delete_icon size="20" />
+                                    </button>
+                                ) : (
+                                    <button
+                                        onClick={() => delete_event()}
+                                        className="flex justify-center w-20 h-6 text-red-600"
+                                    >
+                                        {delete_button_content}
+                                    </button>
+                                )}
+                            </div>
                         )}
                     </div>
-                ) : (
-                    <div className="h-6"></div>
-                )}
+                </div>
             </div>
         );
 }

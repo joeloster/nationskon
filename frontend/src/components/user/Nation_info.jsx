@@ -32,21 +32,20 @@ function Nation_info({ nation, type, wrapper_style }) {
     if (type) {
         return (
             <div className={wrapper_style}>
-                <div className="flex gap-6 items-center">
-                    <img src={nation.logo_url} alt="" style={{ width: 70 }} />
-                    <div className="flex flex-col w-full">
-                        <div className="flex justify-between items-center">
-                            <p className="text-2xl font-semibold">{nation.name}</p>
+                <div className="flex gap-6 items-start">
+                    <img src={nation.logo_url} alt="" style={{ width: 60 }} />
+                    <div className="flex flex-col gap-1 w-full">
+                        <div className="flex justify-between items-start">
+                            <p className="text-xl font-semibold">{nation.name}</p>
 
                             <div className="rounded-full bg-green-50 border border-gray-100 py-0.5 px-3 text-green-500 text-sm">
                                 aktiv
                             </div>
                         </div>
 
-                        <div className="flex gap-2 text-gray-600">
-                            <p>{type.name}</p>
-                            <p>{type.open_hours}</p>
-                        </div>
+                        <p className="text-gray-600 break-all">{type.name}</p>
+                        <p className="text-gray-600">{type.open_hours}</p>
+
                         <div className="flex gap-2 text-gray-600">
                             <span>{address[0]}</span>
                             <span>{address[2]}</span>
@@ -83,7 +82,7 @@ function Nation_info({ nation, type, wrapper_style }) {
             <div className="flex gap-6 items-center">
                 <img src={nation.logo_url} alt="" style={{ width: 70 }} />
                 <div className="flex flex-col">
-                    <p className="text-2xl font-semibold">{nation.name}</p>
+                    <p className="text-xl font-semibold">{nation.name}</p>
                     <div className="flex gap-2">
                         <span>{address[0]}</span>
                         <span>{address[2]}</span>
