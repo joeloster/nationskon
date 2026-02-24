@@ -22,11 +22,27 @@ export default function Toggle({ size = 44, iconA, iconB, defaultOn = false, set
             onClick={handle}
             aria-pressed={on}
             animate={{
-                backgroundColor: hasIcons ? "#d1d5dc" : on ? "#155dfc" : "#d1d5dc",
+                backgroundColor: hasIcons
+                    ? on
+                        ? "rgba(255,255,255,0.2)"
+                        : "rgba(255,255,255,0.12)"
+                    : on
+                      ? "#155dfc"
+                      : "#d1d5dc",
             }}
             transition={{ duration: 0.35 }}
             className="relative inline-flex shrink-0 items-center border-none cursor-pointer p-0 outline-none overflow-hidden"
-            style={{ width: trackW, height: size, borderRadius: size / 2 }}
+            style={{
+                width: trackW,
+                height: size,
+                borderRadius: size / 2,
+                ...(hasIcons && {
+                    backdropFilter: "blur(10px)",
+                    WebkitBackdropFilter: "blur(10px)",
+                    border: "1px solid rgba(255,255,255,0.25)",
+                    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.3), 0 2px 8px rgba(0,0,0,0.15)",
+                }),
+            }}
         >
             {trackIcon && (
                 <span

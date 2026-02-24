@@ -19,7 +19,7 @@ function Admin_header() {
     }
 
     async function handle_logout() {
-        set_button_content(<Loader color={"#e7000b"} size={16} />);
+        set_button_content(<Loader color={"#9f0712"} size={16} />);
 
         const success = await post_logout();
 
@@ -47,7 +47,7 @@ function Admin_header() {
                     Logga ut
                 </button>
             ) : (
-                <button onClick={handle_logout} className="text-red-600 flex justify-center w-20">
+                <button onClick={handle_logout} className="text-red-800 flex justify-center w-20">
                     {button_content}
                 </button>
             )}

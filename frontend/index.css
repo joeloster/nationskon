@@ -11,6 +11,7 @@ html, body {
 .popup .leaflet-popup-content-wrapper {
     width: 98svw;
     max-width: 650px;
+    height: auto !important;
     padding: 16px;
     margin: 0;
     font-family: fonten;
@@ -18,7 +19,7 @@ html, body {
 
 .popup .leaflet-popup-content {
     width: 100% !important;
-    height: 100%;
+    height: auto !important;
     margin: 0 !important;
     padding: 0;
     display: flex;

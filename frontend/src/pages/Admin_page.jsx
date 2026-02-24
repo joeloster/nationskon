@@ -24,12 +24,9 @@ function Admin_page() {
     return (
         <div className="p-6 flex flex-col gap-6 h-full w-full bg-white">
             {nation.name ? (
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-6">
                     <img src={nation.logo_url} alt="" style={{ width: 80 }} />
-                    <div className="flex flex-col">
-                        <p className="text-2xl">{nation.name}</p>
-                        <p>{"Inloggad som: < placeholder >"}</p>
-                    </div>
+                    <p className="text-2xl">{nation.name}</p>
                 </div>
             ) : (
                 <Loader color="#2563eb" size={20} />

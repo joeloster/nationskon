@@ -22,7 +22,7 @@ export function select_latest_queue_range(nation_id, event_id) {
             WHERE nation_id = ? 
             AND nation_type_id = ? 
             AND updated_at >= datetime('now', '-12 hours') 
-            ORDER BY updated_at DESC LIMIT 3`,
+            ORDER BY updated_at DESC LIMIT 2`,
         )
         .all(nation_id, event_id);
 

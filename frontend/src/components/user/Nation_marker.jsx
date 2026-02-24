@@ -34,12 +34,12 @@ function Nation_marker({ nation, lock_to_marker, unlock_map }) {
                 popupclose: () => unlock_map(),
             }}
         >
-            <Popup className="popup" offset={[0, 350]} closeButton={false}>
+            <Popup className="popup" offset={[0, 446]} closeButton={false}>
                 <div className="flex flex-col h-full gap-2">
                     <Nation_info
                         nation={nation}
                         type={nation_type.type ? nation_type : undefined}
-                        wrapper_style="flex flex-col gap-2 h-60"
+                        wrapper_style="flex flex-col gap-2 h-85"
                     />
                 </div>
             </Popup>

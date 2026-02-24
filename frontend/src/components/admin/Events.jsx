@@ -39,7 +39,7 @@ function Events({ nation }) {
 
                 <button
                     onClick={() => set_active_create((prev) => !prev)}
-                    className={`text-center p-2 rounded-lg hover:scale-105 ${active_create ? "bg-transparent text-black" : "bg-blue-600 text-white"}`}
+                    className={`text-center p-2 rounded-lg ${active_create ? "bg-transparent text-black" : "bg-blue-600 text-white"}`}
                 >
                     {active_create ? <X_icon /> : <Add_icon />}
                 </button>
