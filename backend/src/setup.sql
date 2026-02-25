@@ -3,6 +3,8 @@ DROP TABLE IF EXISTS admins;
 DROP TABLE IF EXISTS queue_updates;
 DROP TABLE IF EXISTS nation_status;
 DROP TABLE IF EXISTS nation_types;
+DROP TABLE IF EXISTS active_event_comments;
+
 
 CREATE TABLE nations (
     id TEXT PRIMARY KEY,
@@ -44,6 +46,17 @@ CREATE TABLE nation_status (
     FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
 );
 
+CREATE TABLE active_event_comments (
+    id TEXT PRIMARY KEY,
+    nation_id TEXT NOT NULL,
+    nation_type_id TEXT NOT NULL,
+    comment TEXT NOT NULL,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(nation_id, nation_type_id),
+    FOREIGN KEY (nation_id) REFERENCES nations(id),
+    FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
+);
+
 CREATE TABLE nation_types (
     id TEXT PRIMARY KEY,
     nation_id TEXT NOT NULL,
@@ -54,7 +67,7 @@ CREATE TABLE nation_types (
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (nation_id) REFERENCES nations(id),
-    UNIQUE (nation_id, name)    
+    UNIQUE (nation_id, name)
 );
 
 -- fake admin for dev

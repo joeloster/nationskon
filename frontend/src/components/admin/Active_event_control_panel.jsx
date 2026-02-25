@@ -1,10 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import load_data from "../../misc/load_data.js";
 import get_active_nation_type from "../../api/gets/get_active_nation_type.js";
 import get_one_in_one_out from "../../api/gets/get_one_in_one_out.js";
+import get_active_event_comment from "../../api/gets/get_active_event_comment.js";
 import post_one_in_one_out from "../../api/posts/post_one_in_one_out.js";
 import post_queue_range from "../../api/posts/post_queue_range.js";
+import update_active_event_comment from "../../api/patches/update_active_event_comment.js";
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import Event_type from "./Event_type.jsx";
 import Toggle from "../Toggle.jsx";
@@ -14,14 +16,16 @@ import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";
 
 function Active_event_control_panel({ nation }) {
+    const comment_ref = useRef(null);
     const { active_event, set_active_event } = use_admin_page_context();
     const [updated_range, set_updated_range] = useState("");
     const [updated_oioo, set_updated_oioo] = useState(false);
+    const [updated_comment, set_updated_comment] = useState({});
     const [values_updated, set_values_updated] = useState(false);
     const [button_content, set_button_content] = useState("Uppdatera");
-
     const [is_loading_ooio, set_is_loading_ooio] = useState(true);
     const [is_loading_event, set_is_loading_event] = useState(true);
+    const [is_loading_comment, set_is_loading_comment] = useState(true);
 
     useEffect(() => {
         if (!nation?.id) return;
@@ -44,6 +48,13 @@ function Active_event_control_panel({ nation }) {
             setter: set_updated_oioo,
             loader: set_is_loading_ooio,
         });
+        load_data({
+            nation_id: nation.id,
+            event_id: active_event.id,
+            getter: get_active_event_comment,
+            setter: set_updated_comment,
+            loader: set_is_loading_comment,
+        });
     }, [nation?.id, active_event?.id]);
 
     function handle_one_in_one_out() {
@@ -56,15 +67,29 @@ function Active_event_control_panel({ nation }) {
         set_values_updated(true);
     }
 
+    function handle_comment(comment) {
+        set_updated_comment((prev) => ({
+            ...prev,
+            comment: comment,
+        }));
+        set_values_updated(true);
+    }
+
     async function handle_update() {
         set_button_content(<Loader color={"#FFFFFF"} size={20} />);
         const res_one = await post_one_in_one_out({ one_in_one_out: updated_oioo, event_id: active_event.id });
-        let res_two = true;
+
+        const res_two = await update_active_event_comment({
+            comment: updated_comment.comment,
+            event_id: active_event.id,
+        });
+
+        let res_three = true;
         if (updated_range !== "") {
-            res_two = await post_queue_range({ queue_range: updated_range, event_id: active_event.id });
+            res_three = await post_queue_range({ queue_range: updated_range, event_id: active_event.id });
         }
 
-        const success = res_one && res_two;
+        const success = res_one && res_two && res_three;
         const message = success ? <Check_icon /> : <X_icon />;
 
         setTimeout(() => {
@@ -85,7 +110,7 @@ function Active_event_control_panel({ nation }) {
                 key={`${nation.id}-${i}`}
                 callback={handle_queue_range}
                 value={updated_range}
-                range={`${lower}-${higher}`}
+                range={`${lower} - ${higher}`}
             />
         );
     });
@@ -129,6 +154,27 @@ function Active_event_control_panel({ nation }) {
                         <p>Uppskatta personer i kön</p>
                         <div className="flex flex-wrap gap-1">{ranges}</div>
                     </div>
+
+                    {is_loading_comment ? (
+                        <Loader color="#2563eb" size={20} />
+                    ) : (
+                        <div className="flex flex-col gap-2">
+                            <p>Lägg till en kommentar om det aktuella läget</p>
+                            <input
+                                ref={comment_ref}
+                                type="text"
+                                placeholder="lägg till en kommetar"
+                                value={updated_comment.comment}
+                                onChange={(e) => handle_comment(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        comment_ref.current.blur();
+                                    }
+                                }}
+                                className="w-full p-2 rounded-lg bg-gray-100 border border-gray-200 outline-none focus:outline-none focus:border-gray-300 text-sm text-gray-500"
+                            />
+                        </div>
+                    )}
 
                     <button
                         disabled={!values_updated}

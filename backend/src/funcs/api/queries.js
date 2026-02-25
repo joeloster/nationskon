@@ -22,11 +22,11 @@ export function select_latest_queue_range(nation_id, event_id) {
             WHERE nation_id = ? 
             AND nation_type_id = ? 
             AND updated_at >= datetime('now', '-12 hours') 
-            ORDER BY updated_at DESC LIMIT 2`,
+            ORDER BY updated_at DESC LIMIT 1`,
         )
-        .all(nation_id, event_id);
+        .get(nation_id, event_id);
 
-    return data;
+    return data ?? {};
 }
 
 export function insert_one_in_one_out(nation_id, event_id, one_in_one_out) {
@@ -34,8 +34,8 @@ export function insert_one_in_one_out(nation_id, event_id, one_in_one_out) {
 
     db.prepare(
         `
-        INSERT INTO nation_status (id, nation_id, nation_type_id, one_in_one_out, updated_at)
-        VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
+        INSERT INTO nation_status (id, nation_id, nation_type_id, one_in_one_out)
+        VALUES (?, ?, ?, ?)
         ON CONFLICT(nation_id, nation_type_id) DO UPDATE SET
             one_in_one_out = excluded.one_in_one_out,
             updated_at = CURRENT_TIMESTAMP  
@@ -144,6 +144,38 @@ export function select_all_nation_types(nation_id) {
     const data = db.prepare("SELECT * FROM nation_types WHERE nation_id = ?").all(nation_id);
 
     return data;
+}
+
+export function update_active_event_comment(nation_id, event_id, comment) {
+    if (!nation_id || !event_id) throw new Error();
+
+    db.prepare(
+        `
+        INSERT INTO active_event_comments (id, nation_id, nation_type_id, comment)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT (nation_id, nation_type_id) DO UPDATE SET
+            comment = excluded.comment,
+            updated_at = CURRENT_TIMESTAMP
+        `,
+    ).run(crypto.randomUUID(), nation_id, event_id, comment);
+}
+
+export function select_active_event_comment(nation_id, event_id) {
+    if (!nation_id || !event_id) throw new Error();
+
+    const data = db
+        .prepare(
+            `
+        SELECT comment, datetime(updated_at, '+1 hour') as updated_at
+        FROM active_event_comments
+        WHERE nation_id = ?
+        AND nation_type_id = ?    
+        AND updated_at >= datetime('now', '-12 hours')
+    `,
+        )
+        .get(nation_id, event_id);
+
+    return data ?? { comment: "", updated_at: "" };
 }
 
 export function select_admin(username) {
