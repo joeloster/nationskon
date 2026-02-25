@@ -151,7 +151,15 @@ function Active_event_control_panel({ nation }) {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <p>Uppskatta personer i kön</p>
+                        <div className="flex justify-between">
+                            <p>Uppskatta personer i kön</p>
+                            {updated_range !== "" && (
+                                <button onClick={() => set_updated_range("")} className="pr-3 text-sm text-red-800">
+                                    Avbryt
+                                </button>
+                            )}
+                        </div>
+
                         <div className="flex flex-wrap gap-1">{ranges}</div>
                     </div>
 
@@ -159,7 +167,7 @@ function Active_event_control_panel({ nation }) {
                         <Loader color="#2563eb" size={20} />
                     ) : (
                         <div className="flex flex-col gap-2">
-                            <p>Lägg till en kommentar om det aktuella läget</p>
+                            <p>Kommentera läget</p>
                             <input
                                 ref={comment_ref}
                                 type="text"

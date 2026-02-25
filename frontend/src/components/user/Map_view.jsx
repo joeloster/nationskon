@@ -56,8 +56,8 @@ function Map_view({ nations }) {
                 whenReady={(e) => {
                     map = e.target;
                 }}
-                center={[55.7029, 13.2047]}
-                zoom={14}
+                center={[55.708038, 13.205829]}
+                zoom={15}
                 maxBounds={lund_bounds}
                 maxBoundsViscosity={0.5}
                 scrollWheelZoom={true}

@@ -96,18 +96,23 @@ function Nation_info({ nation, type, wrapper_style }) {
                         {queue_range.queue_range ? (
                             <Time_table_item queue_range={queue_range} />
                         ) : (
-                            <p className="text-lg text-gray-700">Ingen registrerad längd på kön</p>
+                            <p className="text-lg text-gray-600">Ingen registrerad längd på kön</p>
                         )}
                         {comment.comment !== "" && (
-                            <div className="flex items-start gap-4">
-                                <div className="text-gray-500 pt-0.5">
+                            <div className="flex items-start gap-4 text-gray-600">
+                                <div className="pt-0.5">
                                     <Comment_icon size="24" />
                                 </div>
 
-                                <p className="text-lg text-gray-500 break-all font-semibold">{comment.comment}</p>
+                                <p className="text-lg break-all">{comment.comment}</p>
                             </div>
                         )}
-                        {last_update && <div className="text-sm text-gray-500">Uppdaterad {last_update}</div>}
+                        {last_update && (
+                            <div className="flex gap-3 text-sm text-gray-500">
+                                <p>Uppdaterad</p>
+                                {last_update}
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>
