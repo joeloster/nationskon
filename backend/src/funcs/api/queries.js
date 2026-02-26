@@ -1,7 +1,7 @@
 import db from "../../db.js";
 
 export function insert_queue_range(nation_id, event_id, queue_range) {
-    if (!nation_id || !event_id || !queue_range) throw new Error();
+    if (!nation_id || !event_id || !queue_range) throw new Error("Invalid arguments");
 
     db.prepare("INSERT INTO queue_updates (id, nation_id, nation_type_id, queue_range) VALUES (?, ?, ?, ?)").run(
         crypto.randomUUID(),
@@ -12,7 +12,7 @@ export function insert_queue_range(nation_id, event_id, queue_range) {
 }
 
 export function select_latest_queue_range(nation_id, event_id) {
-    if (!nation_id || !event_id) throw new Error();
+    if (!nation_id || !event_id) throw new Error("Invalid arguments");
 
     const data = db
         .prepare(
@@ -30,7 +30,7 @@ export function select_latest_queue_range(nation_id, event_id) {
 }
 
 export function insert_one_in_one_out(nation_id, event_id, one_in_one_out) {
-    if (!nation_id || !event_id || one_in_one_out === undefined) throw new Error();
+    if (!nation_id || !event_id || one_in_one_out === undefined) throw new Error("Invalid arguments");
 
     db.prepare(
         `
@@ -44,7 +44,7 @@ export function insert_one_in_one_out(nation_id, event_id, one_in_one_out) {
 }
 
 export function select_one_in_one_out(nation_id, event_id) {
-    if (!nation_id || !event_id) throw new Error();
+    if (!nation_id || !event_id) throw new Error("Invalid arguments");
 
     const data = db
         .prepare(
@@ -78,7 +78,7 @@ export function select_all_nations_sorted() {
 }
 
 export function select_nation(nation_id) {
-    if (!nation_id) throw new Error();
+    if (!nation_id) throw new Error("Invalid arguments");
 
     const data = db.prepare("SELECT * FROM nations WHERE id = ?").get(nation_id);
 
@@ -86,7 +86,7 @@ export function select_nation(nation_id) {
 }
 
 export function deactivate_nation_type(nation_id, event_id) {
-    if (!nation_id || !event_id) throw new Error();
+    if (!nation_id || !event_id) throw new Error("Invalid arguments");
 
     db.prepare("UPDATE nation_types SET active = 0, updated_at = CURRENT_TIMESTAMP WHERE nation_id = ? AND id = ?").run(
         nation_id,
@@ -95,7 +95,7 @@ export function deactivate_nation_type(nation_id, event_id) {
 }
 
 export function select_active_nation_type(nation_id) {
-    if (!nation_id) throw new Error();
+    if (!nation_id) throw new Error("Invalid arguments");
 
     const data = db
         .prepare(
@@ -107,7 +107,7 @@ export function select_active_nation_type(nation_id) {
 }
 
 export function set_active_nation_type(nation_id, event_id) {
-    if (!nation_id || !event_id) throw new Error();
+    if (!nation_id || !event_id) throw new Error("Invalid arguments");
 
     db.prepare("UPDATE nation_types SET active = 0 WHERE nation_id = ?").run(nation_id);
     db.prepare("UPDATE nation_types SET active = 1, updated_at = CURRENT_TIMESTAMP WHERE nation_id = ? AND id = ?").run(
@@ -117,11 +117,11 @@ export function set_active_nation_type(nation_id, event_id) {
 }
 
 export function insert_nation_type(nation_id, type, name, open_hours) {
-    if (!nation_id || !type || !name || !open_hours) throw new Error();
+    if (!nation_id || !type || !name || !open_hours) throw new Error("Invalid arguments");
 
     const valid_types = ["club", "pub"];
 
-    if (!valid_types.includes(type)) throw new Error();
+    if (!valid_types.includes(type)) throw new Error("Invalid arguments");
 
     db.prepare("INSERT INTO nation_types (id, nation_id, type, name, open_hours) VALUES (?, ?, ?, ?, ?)").run(
         crypto.randomUUID(),
@@ -133,13 +133,13 @@ export function insert_nation_type(nation_id, type, name, open_hours) {
 }
 
 export function remove_nation_type(nation_id, event_id) {
-    if (!nation_id || !event_id) throw new Error();
+    if (!nation_id || !event_id) throw new Error("Invalid arguments");
 
     db.prepare("DELETE FROM nation_types WHERE nation_id = ? AND id = ?").run(nation_id, event_id);
 }
 
 export function select_all_nation_types(nation_id) {
-    if (!nation_id) throw new Error();
+    if (!nation_id) throw new Error("Invalid arguments");
 
     const data = db.prepare("SELECT * FROM nation_types WHERE nation_id = ?").all(nation_id);
 
@@ -147,7 +147,7 @@ export function select_all_nation_types(nation_id) {
 }
 
 export function update_active_event_comment(nation_id, event_id, comment) {
-    if (!nation_id || !event_id) throw new Error();
+    if (!nation_id || !event_id) throw new Error("Invalid arguments");
 
     db.prepare(
         `
@@ -161,7 +161,7 @@ export function update_active_event_comment(nation_id, event_id, comment) {
 }
 
 export function select_active_event_comment(nation_id, event_id) {
-    if (!nation_id || !event_id) throw new Error();
+    if (!nation_id || !event_id) throw new Error("Invalid arguments");
 
     const data = db
         .prepare(
@@ -179,7 +179,7 @@ export function select_active_event_comment(nation_id, event_id) {
 }
 
 export function select_admin(username) {
-    if (!username) throw new Error();
+    if (!username) throw new Error("Invalid arguments");
 
     const data = db.prepare("SELECT * FROM admins WHERE username = ?").get(username);
 

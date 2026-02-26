@@ -10,12 +10,12 @@ async function login(req, res) {
 
         const admin = select_admin(username);
 
-        if (!password || !admin) throw new Error();
+        if (!password || !admin) throw new Error("Missing credentials");
 
         const is_match = await compare_passwords(password, admin.password_hash);
 
         if (!is_match) {
-            return res.status(400).json({ message: "Login failed" });
+            return res.status(401).json({ message: "Login failed" });
         }
 
         const payload = {

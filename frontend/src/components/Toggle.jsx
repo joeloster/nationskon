@@ -31,7 +31,7 @@ export default function Toggle({ size = 44, iconA, iconB, defaultOn = false, set
                       : "#d1d5dc",
             }}
             transition={{ duration: 0.35 }}
-            className="relative inline-flex shrink-0 items-center border-none cursor-pointer p-0 outline-none overflow-hidden"
+            className="relative inline-flex shrink-0 items-center border-none cursor-pointer p-0 outline-none overflow-hidden pointer-events-auto"
             style={{
                 width: trackW,
                 height: size,

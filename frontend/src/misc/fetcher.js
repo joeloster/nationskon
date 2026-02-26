@@ -14,7 +14,7 @@ async function fetcher(endpoint, method = "GET", body) {
 
         const res = await fetch(endpoint, settings);
 
-        if (!res.ok) throw new Error();
+        if (!res.ok) throw new Error("Request failed");
 
         const data = await res.json();
 

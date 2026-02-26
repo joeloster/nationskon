@@ -17,7 +17,7 @@ function Nav() {
         set_view("list");
     }, [bool]);
     return (
-        <div className="fixed bottom-4 z-10 bg-transparent flex justify-center w-full">
+        <div className="fixed bottom-4 z-10 bg-transparent flex justify-center w-full pointer-events-none">
             <Toggle size={70} setter={() => set_bool((prev) => !prev)} iconA={<List_icon />} iconB={<Map_icon />} />
         </div>
     );

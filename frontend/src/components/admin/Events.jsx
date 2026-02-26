@@ -33,13 +33,13 @@ function Events({ nation }) {
         );
 
     return (
-        <div className="flex flex-col gap-4 w-full">
+        <div className="flex flex-col gap-4 w-full text-gray-700">
             <div className="flex items-center justify-between h-16">
                 {nation.name ? <p className="text-lg">Event på {nation.name}</p> : <Loader color="#2563eb" size={20} />}
 
                 <button
                     onClick={() => set_active_create((prev) => !prev)}
-                    className={`text-center p-2 rounded-lg ${active_create ? "bg-transparent text-black" : "bg-blue-600 text-white"}`}
+                    className={`text-center p-2 rounded-lg ${active_create ? "bg-transparent" : "bg-blue-600 text-white"}`}
                 >
                     {active_create ? <X_icon /> : <Add_icon />}
                 </button>
@@ -57,7 +57,7 @@ function Events({ nation }) {
             ) : (
                 <div
                     onClick={() => set_active_create((prev) => !prev)}
-                    className="grow flex flex-col gap-2 justify-center items-center hover:cursor-pointer"
+                    className={`grow flex flex-col gap-2 justify-center items-center hover:cursor-pointer ${active_create && "hidden"}`}
                 >
                     <img src="/empty_box.png" alt="" style={{ width: 50 }} />
                     <p className="text-gray-400 text-sm">Lägg till ett event</p>

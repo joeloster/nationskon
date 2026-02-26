@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 
+import post_nation_type from "../../api/posts/post_nation_type.js";
 import Loader from "../Loader.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";
-import post_nation_type from "../../api/posts/post_nation_type.js";
-
+import Pub_icon from "../../icons/Pub_icon.jsx";
+import Club_icon from "../../icons/Club_icon.jsx";
 import Time_range_picker from "./Time_range_picker.jsx";
 
 function Create_event_panel({ callback }) {
@@ -42,70 +43,52 @@ function Create_event_panel({ callback }) {
     const is_disabled = event_name === "" || event_type === "" || event_open_hours === "";
 
     useEffect(() => {
-        console.log(event_type);
-    }, [event_type]);
-
-    useEffect(() => {
         set_event_open_hours(`${start_hour}.${start_min} - ${end_hour}.${end_min}`);
     }, [start_hour, start_min, end_hour, end_min]);
 
+    function Type_alt({ type, type_img }) {
+        return (
+            <button
+                onClick={() => set_event_type(type)}
+                className={`flex gap-2 items-center justify-center w-full p-2 rounded-lg border text-sm grow ${event_type === type ? "bg-gray-100 border-gray-300" : "bg-gray-50 border-gray-200"}`}
+            >
+                {type_img}
+                {type === "pub" ? "Pub" : "Klubb"}
+            </button>
+        );
+    }
+
     return (
-        <div className="flex flex-col gap-6 p-2 text-gray-600">
-            <input
-                value={event_name}
-                onChange={(e) => set_event_name(e.target.value)}
-                placeholder="namn"
-                type="text"
-                className="border border-gray-300 rounded-lg text-sm p-2 bg-gray-50 outline-none focus:outline-none focus:border-gray-300"
-            />
-
-            <div className="flex flex-col md:flex-row md:justify-between md:px-8 gap-6">
-                <div className="flex flex-col gap-3 justify-center">
-                    <p className="text-sm uppercase">Välj typ</p>
-                    <div className="flex flex-row md:flex-col gap-3">
-                        <div className="flex gap-2 items-center">
-                            <input
-                                name="type"
-                                type="radio"
-                                id="pub"
-                                value="pub"
-                                checked={event_type === "pub"}
-                                onChange={(e) => set_event_type(e.target.value)}
-                                className="w-5 h-5 accent-blue-500 cursor-pointer"
-                            />
-                            <label className="text-sm cursor-pointer" htmlFor="pub">
-                                Pub
-                            </label>
-                        </div>
-
-                        <div className="flex gap-2 items-center">
-                            <input
-                                name="type"
-                                type="radio"
-                                id="club"
-                                value="club"
-                                checked={event_type === "club"}
-                                onChange={(e) => set_event_type(e.target.value)}
-                                className="w-5 h-5 accent-blue-500 cursor-pointer"
-                            />
-                            <label className="text-sm cursor-pointer" htmlFor="club">
-                                Klubb
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <Time_range_picker
-                    start_hour={start_hour}
-                    start_min={start_min}
-                    end_hour={end_hour}
-                    end_min={end_min}
-                    set_start_hour={set_start_hour}
-                    set_start_min={set_start_min}
-                    set_end_hour={set_end_hour}
-                    set_end_min={set_end_min}
+        <div className="flex flex-col gap-6 p-2 text-gray-700">
+            <div className="w-full flex flex-col gap-1">
+                <p className="text-xs uppercase pl-1">Eventnamn</p>
+                <input
+                    value={event_name}
+                    onChange={(e) => set_event_name(e.target.value)}
+                    placeholder="namn"
+                    type="text"
+                    className="border border-gray-200 rounded-lg text-sm p-2 bg-gray-50 text-gray-500 outline-none focus:outline-none focus:border-gray-300 placeholder:text-xs w-full"
                 />
             </div>
+
+            <div className="flex flex-col gap-1">
+                <p className="text-xs uppercase pl-1">Välj typ</p>
+                <div className="flex gap-4">
+                    <Type_alt type={"pub"} type_img={<Pub_icon size="16" />} />
+                    <Type_alt type={"club"} type_img={<Club_icon size="16" />} />
+                </div>
+            </div>
+
+            <Time_range_picker
+                start_hour={start_hour}
+                start_min={start_min}
+                end_hour={end_hour}
+                end_min={end_min}
+                set_start_hour={set_start_hour}
+                set_start_min={set_start_min}
+                set_end_hour={set_end_hour}
+                set_end_min={set_end_min}
+            />
 
             <button
                 disabled={is_disabled}

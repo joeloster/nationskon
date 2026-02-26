@@ -22,10 +22,10 @@ function Admin_page() {
         );
 
     return (
-        <div className="p-6 flex flex-col gap-3 h-full w-full bg-white">
+        <div className="p-6 flex flex-col gap-4 h-full w-full bg-white">
             {nation.name ? (
                 <div className="flex items-center gap-6">
-                    <img src={nation.logo_url} alt="" style={{ width: 80 }} />
+                    <img src={nation.logo_url} alt="" style={{ width: 70 }} />
                     <p className="text-2xl">{nation.name}</p>
                 </div>
             ) : (

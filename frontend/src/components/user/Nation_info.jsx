@@ -53,7 +53,7 @@ function Nation_info({ nation, type, wrapper_style }) {
                             <img src={nation.logo_url} alt="" style={{ width: 70, height: 70 }} />
                             <div className="flex flex-col w-full">
                                 <div className="flex justify-between items-center">
-                                    <p className="text-2xl font-semibold">{nation.name}</p>
+                                    <p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
 
                                     <div className="rounded-full bg-green-50 border border-gray-100 py-0.5 px-3 text-green-600 text-sm">
                                         aktiv
@@ -124,7 +124,7 @@ function Nation_info({ nation, type, wrapper_style }) {
             <div className="flex gap-6 items-center">
                 <img src={nation.logo_url} alt="" style={{ width: 70 }} />
                 <div className="flex flex-col gap-2">
-                    <p className="text-2xl font-semibold">{nation.name}</p>
+                    <p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
                     <div className="flex items-center gap-3 text-green-600">
                         <Map_icon size="20" />
                         <div className="flex gap-2 text-gray-600">

@@ -14,6 +14,7 @@ import Queue_range_alt from "./Queue_range_alt.jsx";
 import Loader from "../Loader.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";
+import Back_icon from "../../icons/Back_icon.jsx";
 
 function Active_event_control_panel({ nation }) {
     const comment_ref = useRef(null);
@@ -134,28 +135,28 @@ function Active_event_control_panel({ nation }) {
         );
 
     return (
-        <div className="flex flex-col gap-4 w-full">
+        <div className="flex flex-col gap-4 w-full text-gray-700">
             <p className="flex items-center text-lg h-16">Aktivt event</p>
             <div className="grow flex flex-col gap-2">
                 <Event_type event={active_event} />
 
-                <div className="grow flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-4">
+                <div className="grow flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-6">
                     <div className="flex items-center gap-4">
-                        <p>En in en ut</p>
+                        <p className="uppercase text-xs">En in en ut</p>
 
                         {is_loading_ooio ? (
                             <Loader color="#2563eb" size={20} />
                         ) : (
-                            <Toggle size={35} setter={handle_one_in_one_out} defaultOn={updated_oioo} />
+                            <Toggle size={32} setter={handle_one_in_one_out} defaultOn={updated_oioo} />
                         )}
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <div className="flex justify-between">
-                            <p>Uppskatta personer i kön</p>
+                        <div className="flex items-center justify-between">
+                            <p className="uppercase text-xs">Uppskatta personer i kön</p>
                             {updated_range !== "" && (
                                 <button onClick={() => set_updated_range("")} className="pr-3 text-sm text-red-800">
-                                    Avbryt
+                                    <Back_icon size="16" />
                                 </button>
                             )}
                         </div>
@@ -167,7 +168,7 @@ function Active_event_control_panel({ nation }) {
                         <Loader color="#2563eb" size={20} />
                     ) : (
                         <div className="flex flex-col gap-2">
-                            <p>Kommentera läget</p>
+                            <p className="uppercase text-xs">Kommentera läget</p>
                             <input
                                 ref={comment_ref}
                                 type="text"
@@ -179,7 +180,7 @@ function Active_event_control_panel({ nation }) {
                                         comment_ref.current.blur();
                                     }
                                 }}
-                                className="w-full p-2 rounded-lg bg-gray-100 border border-gray-200 outline-none focus:outline-none focus:border-gray-300 text-sm text-gray-500"
+                                className="w-full p-2 rounded-lg bg-gray-100 border border-gray-200 outline-none focus:outline-none focus:border-gray-300 placeholder:text-xs text-sm text-gray-500"
                             />
                         </div>
                     )}

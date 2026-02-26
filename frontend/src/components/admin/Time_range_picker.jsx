@@ -1,103 +1,108 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 
-const THEME = {
-    bg: "bg-white/60",
-    border: "border border-gray-300",
-    selectedText: "text-indigo-600",
-    dimText: "text-gray-400",
-    labelText: "text-gray-600",
-    separatorText: "text-gray-300",
-    fadeFrom: "from-white/90",
-    highlight: "bg-gray-200/40",
-};
-
 const ITEM_H = 32;
 const VISIBLE = 3;
-const PAD = ITEM_H;
 
 const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
-const minutes = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0"));
+const minutes = ["00", "15", "30", "45"];
 
-function DrumPicker({ items, value, onChange }) {
+function InfiniteDrumPicker({ items, value, onChange }) {
     const ref = useRef(null);
     const snapTimer = useRef(null);
-    const committedIdx = items.indexOf(value);
-    const [centeredIdx, setCenteredIdx] = useState(committedIdx);
+    const lastChangeRef = useRef(value);
+
+    const repeats = 5;
+    const infiniteItems = Array(repeats).fill(items).flat();
+    const centerOffset = items.length * Math.floor(repeats / 2);
+
+    const [centeredIdx, setCenteredIdx] = useState(items.indexOf(value) + centerOffset);
 
     const scrollTo = useCallback((i, smooth = true) => {
-        ref.current?.scrollTo({ top: i * ITEM_H, behavior: smooth ? "smooth" : "auto" });
+        if (!ref.current) return;
+        ref.current.scrollTo({
+            top: i * ITEM_H,
+            behavior: smooth ? "smooth" : "auto",
+        });
     }, []);
 
     useEffect(() => {
-        scrollTo(committedIdx, false);
+        const initialIdx = items.indexOf(value) + centerOffset;
+        scrollTo(initialIdx, false);
     }, []);
 
     const handleScroll = useCallback(() => {
         const el = ref.current;
         if (!el) return;
 
-        const i = Math.round(el.scrollTop / ITEM_H);
-        const clamped = Math.max(0, Math.min(i, items.length - 1));
-        setCenteredIdx(clamped);
+        const scrollTop = el.scrollTop;
+        const currentIdx = Math.round(scrollTop / ITEM_H);
+
+        setCenteredIdx(currentIdx);
+
+        const distanceFromCenter = Math.abs(currentIdx - centerOffset);
+        if (distanceFromCenter > items.length) {
+            const actualValue = items[currentIdx % items.length];
+            const newIdx = items.indexOf(actualValue) + centerOffset;
+            requestAnimationFrame(() => {
+                scrollTo(newIdx, false);
+                setCenteredIdx(newIdx);
+            });
+            return;
+        }
 
         clearTimeout(snapTimer.current);
         snapTimer.current = setTimeout(() => {
-            const j = Math.round(el.scrollTop / ITEM_H);
-            const snapped = Math.max(0, Math.min(j, items.length - 1));
-            scrollTo(snapped);
-            setCenteredIdx(snapped);
-            onChange(items[snapped]);
-        }, 120);
-    }, [items, onChange, scrollTo]);
+            const finalIdx = Math.round(el.scrollTop / ITEM_H);
+            const actualIdx = finalIdx % items.length;
+            const newValue = items[actualIdx];
+
+            scrollTo(finalIdx, true);
+
+            if (newValue !== lastChangeRef.current) {
+                lastChangeRef.current = newValue;
+                onChange(newValue);
+            }
+        }, 200);
+    }, [items, onChange, scrollTo, centerOffset]);
 
     return (
-        <div className="relative" style={{ width: 40, height: ITEM_H * VISIBLE }}>
+        <div className="relative flex-1" style={{ height: ITEM_H * VISIBLE }}>
             <div
-                className={`absolute left-0 right-0 pointer-events-none z-10 rounded-md ${THEME.highlight}`}
+                className="absolute left-0 right-0 pointer-events-none z-0 bg-gray-100 rounded-lg"
                 style={{ top: ITEM_H, height: ITEM_H }}
-            />
-
-            <div
-                className={`absolute top-0 left-0 right-0 pointer-events-none z-20 bg-linear-to-b ${THEME.fadeFrom} to-transparent`}
-                style={{ height: ITEM_H * 0.85 }}
-            />
-
-            <div
-                className={`absolute bottom-0 left-0 right-0 pointer-events-none z-20 bg-linear-to-t ${THEME.fadeFrom} to-transparent`}
-                style={{ height: ITEM_H * 0.85 }}
             />
 
             <div
                 ref={ref}
                 onScroll={handleScroll}
-                className="overflow-y-scroll h-full"
-                style={{ scrollSnapType: "y mandatory", scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
+                className="overflow-y-scroll h-full relative z-10"
+                style={{
+                    scrollbarWidth: "none",
+                    msOverflowStyle: "none",
+                    WebkitOverflowScrolling: "touch",
+                }}
             >
-                <div style={{ height: PAD }} />
-                {items.map((item, i) => {
+                <div style={{ height: ITEM_H }} />
+                {infiniteItems.map((item, i) => {
                     const isCentered = i === centeredIdx;
                     return (
                         <div
-                            key={item}
+                            key={`${item}-${i}`}
                             onClick={() => {
                                 scrollTo(i);
                                 setCenteredIdx(i);
-                                onChange(item);
+                                const actualIdx = i % items.length;
+                                onChange(items[actualIdx]);
                             }}
-                            className={`flex items-center justify-center cursor-pointer select-none
-                transition-all duration-150
-                ${
-                    isCentered
-                        ? `${THEME.selectedText} font-semibold text-[15px]`
-                        : `${THEME.dimText} font-normal text-[13px]`
-                }`}
-                            style={{ height: ITEM_H, scrollSnapAlign: "center" }}
+                            className={`flex items-center justify-center cursor-pointer select-none transition-all duration-150
+                                ${isCentered ? "text-gray-700" : "text-gray-300 text-xs"}`}
+                            style={{ height: ITEM_H }}
                         >
                             {item}
                         </div>
                     );
                 })}
-                <div style={{ height: PAD }} />
+                <div style={{ height: ITEM_H }} />
             </div>
         </div>
     );
@@ -105,40 +110,40 @@ function DrumPicker({ items, value, onChange }) {
 
 function TimePicker({ hour, minute, onHourChange, onMinuteChange }) {
     return (
-        <div className="flex items-center gap-0.5">
-            <DrumPicker items={hours} value={hour} onChange={onHourChange} />
-            <span className={`text-sm font-light ${THEME.separatorText} leading-none`}>:</span>
-            <DrumPicker items={minutes} value={minute} onChange={onMinuteChange} />
+        <div className="flex items-center gap-1">
+            <InfiniteDrumPicker items={hours} value={hour} onChange={onHourChange} />
+            <span className="text-xl text-gray-700 leading-none">:</span>
+            <InfiniteDrumPicker items={minutes} value={minute} onChange={onMinuteChange} />
         </div>
     );
 }
 
 export default function Time_range_picker(props) {
     return (
-        <div
-            className={`flex items-center gap-3 px-4 py-2 rounded-2xl ${THEME.bg} ${THEME.border}`}
-            style={{ width: "fit-content" }}
-        >
-            <div className="flex flex-col items-center gap-1">
-                <span className={`text-[9px] uppercase tracking-widest ${THEME.labelText}`}>från</span>
-                <TimePicker
-                    hour={props.start_hour}
-                    minute={props.start_min}
-                    onHourChange={props.set_start_hour}
-                    onMinuteChange={props.set_start_min}
-                />
-            </div>
+        <div className="flex flex-col gap-1 w-full">
+            <p className="text-xs uppercase pl-1">Öppettider</p>
+            <div className="bg-gray-50 rounded-xl p-3 border border-gray-200 text-gray-700">
+                <div className="grid grid-cols-2 gap-3">
+                    <div>
+                        <p className="text-xs uppercase tracking-wide mb-1 text-center">Från</p>
+                        <TimePicker
+                            hour={props.start_hour}
+                            minute={props.start_min}
+                            onHourChange={props.set_start_hour}
+                            onMinuteChange={props.set_start_min}
+                        />
+                    </div>
 
-            <span className={`text-base font-thin ${THEME.separatorText} mt-3`}>–</span>
-
-            <div className="flex flex-col items-center gap-1">
-                <span className={`text-[9px] uppercase tracking-widest ${THEME.labelText}`}>till</span>
-                <TimePicker
-                    hour={props.end_hour}
-                    minute={props.end_min}
-                    onHourChange={props.set_end_hour}
-                    onMinuteChange={props.set_end_min}
-                />
+                    <div>
+                        <p className="text-xs uppercase mb-1 text-center">Till</p>
+                        <TimePicker
+                            hour={props.end_hour}
+                            minute={props.end_min}
+                            onHourChange={props.set_end_hour}
+                            onMinuteChange={props.set_end_min}
+                        />
+                    </div>
+                </div>
             </div>
         </div>
     );

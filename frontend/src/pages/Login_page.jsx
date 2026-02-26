@@ -5,12 +5,15 @@ import post_login from "../api/posts/post_login.js";
 import Loader from "../components/Loader.jsx";
 import Check_icon from "../icons/Check_icon.jsx";
 import X_icon from "../icons/X_icon.jsx";
+import Show_password_icon from "../icons/Show_password_icon.jsx";
+import Hide_password_icon from "../icons/Hide_password_icon.jsx";
 
 function Login_page() {
     const navigate = useNavigate();
     const [password, set_password] = useState("");
     const [username, set_username] = useState("");
     const [button_content, set_button_content] = useState("Logga in");
+    const [show_password, set_show_password] = useState(false);
 
     const input_ref_one = useRef(null);
     const input_ref_two = useRef(null);
@@ -60,21 +63,30 @@ function Login_page() {
                             }
                         }}
                     />
-                    <input
-                        ref={input_ref_two}
-                        type="text"
-                        placeholder="lösenord"
-                        value={password}
-                        onChange={(e) => set_password(e.target.value)}
-                        className="bg-blue-50 rounded-lg p-2 border border-gray-200 w-2/3 md:w-1/2 outline-none focus:outline-none focus:border-gray-300 text-gray-500"
-                        onKeyDown={(e) => {
-                            if (e.key === "Enter" && input_ref_one.current.value.length > 0) {
-                                handle_login();
-                            } else if (e.key === "Enter") {
-                                input_ref_one.current.focus();
-                            }
-                        }}
-                    />
+                    <div className="flex justify-center w-2/3 md:w-1/2 relative text-gray-500">
+                        <input
+                            ref={input_ref_two}
+                            type={show_password ? "text" : "password"}
+                            placeholder="lösenord"
+                            value={password}
+                            onChange={(e) => set_password(e.target.value)}
+                            className="bg-blue-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300"
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" && input_ref_one.current.value.length > 0) {
+                                    handle_login();
+                                } else if (e.key === "Enter") {
+                                    input_ref_one.current.focus();
+                                }
+                            }}
+                        />
+                        <button
+                            className="absolute right-4 top-1/2 -translate-y-1/2"
+                            onClick={() => set_show_password((prev) => !prev)}
+                        >
+                            {show_password ? <Hide_password_icon size="20" /> : <Show_password_icon size="20" />}
+                        </button>
+                    </div>
+
                     <button
                         onClick={handle_login}
                         className="bg-blue-600 text-white rounded-lg p-2 border border-gray-200 w-2/3 md:w-1/2 flex justify-center h-10"
