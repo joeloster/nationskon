@@ -27,15 +27,12 @@ router.post("/logout", logout);
 router.post("/post_queue_range", authenticate_admin, post_queue_range);
 router.post("/post_one_in_one_out", authenticate_admin, post_one_in_one_out);
 router.post("/post_nation_type", authenticate_admin, post_nation_type);
-
 router.get("/get_all_nations", limit_per_minute, limit_per_hour, get_all_nations);
 router.get("/get_nation", authenticate_admin, get_nation);
 router.get("/get_all_nation_types/:nation_id", authenticate_admin, get_all_nation_types);
 router.get("/get_active_nation_type/:nation_id", limit_per_minute, limit_per_hour, get_active_nation_type);
 router.get("/get_event_info/:nation_id/:event_id", limit_per_minute, limit_per_hour, get_event_info);
-
 router.delete("/delete_nation_type/:event_id", authenticate_admin, delete_nation_type);
-
 router.patch("/activate_nation_type", authenticate_admin, update_activate_nation_type);
 router.patch("/deactivate_nation_type", authenticate_admin, update_deactivate_nation_type);
 router.patch("/update_event_comment", authenticate_admin, update_nation_type_comment);
