@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
-export default function Toggle({ size = 44, iconA, iconB, defaultOn = false, setter }) {
-    const [on, setOn] = useState(defaultOn);
+export default function Toggle({ size = 44, iconA, iconB, value, setter }) {
+    const [on, setOn] = useState(value);
     const hasIcons = !!(iconA || iconB);
     const thumb = size * 0.75;
     const gap = (size - thumb) / 2;
@@ -11,6 +11,10 @@ export default function Toggle({ size = 44, iconA, iconB, defaultOn = false, set
 
     const thumbIcon = on ? iconB : iconA;
     const trackIcon = on ? iconA : iconB;
+
+    useEffect(() => {
+        setOn(value);
+    }, [value]);
 
     const handle = () => {
         setOn(!on);

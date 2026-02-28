@@ -23,8 +23,6 @@ function Nation_info({ nation, type, wrapper_style }) {
         async function load_event_info() {
             if (!nation?.id || !type?.id) return;
 
-            console.log("xxxx load xxxx");
-
             const res = await get_event_info(nation.id, type && type.id);
 
             if (res.ok) {

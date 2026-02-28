@@ -44,8 +44,6 @@ function Active_event_control_panel({ nation }) {
 
             const res = await get_event_info(nation.id, active_event.id);
 
-            console.log(res);
-
             if (res.ok) {
                 const { one_in_one_out, comment } = res.data;
                 set_updated_oioo(one_in_one_out ?? false);
@@ -147,7 +145,7 @@ function Active_event_control_panel({ nation }) {
                         {is_loading_ooio ? (
                             <Loader color="#2563eb" size={20} />
                         ) : (
-                            <Toggle size={32} setter={handle_one_in_one_out} defaultOn={updated_oioo} />
+                            <Toggle size={32} setter={handle_one_in_one_out} value={updated_oioo} />
                         )}
                     </div>
 
