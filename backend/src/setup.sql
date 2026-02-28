@@ -5,7 +5,6 @@ DROP TABLE IF EXISTS nation_status;
 DROP TABLE IF EXISTS nation_types;
 DROP TABLE IF EXISTS active_event_comments;
 
-
 CREATE TABLE nations (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,

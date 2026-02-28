@@ -1,4 +1,4 @@
-import { select_all_nations_sorted } from "./queries.js";
+import { select_all_nations_sorted } from "../queries.js";
 
 function get_all_nations(req, res) {
     try {

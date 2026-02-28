@@ -1,10 +1,6 @@
 import { useState, useEffect } from "react";
 
-import get_latest_queue_range from "../../api/gets/get_latest_queue_range.js";
-import get_one_in_one_out from "../../api/gets/get_one_in_one_out.js";
-import get_active_event_comment from "../../api/gets/get_active_event_comment.js";
-import load_data from "../../misc/load_data.js";
-
+import get_event_info from "../../api/gets/get_event_info.js";
 import One_in_one_out_icon from "../../icons/One_in_one_out_icon.jsx";
 import Time_table_item from "./Time_table_item.jsx";
 import No_event_icon from "../../icons/No_event_icon.jsx";
@@ -24,25 +20,23 @@ function Nation_info({ nation, type, wrapper_style }) {
     const last_update = comment?.updated_at.slice(-8).slice(0, 5) || queue_range?.updated_at?.slice(-8).slice(0, 5);
 
     useEffect(() => {
-        load_data({
-            nation_id: nation.id,
-            event_id: type && type.id,
-            getter: get_latest_queue_range,
-            setter: set_queue_range,
-        });
-        load_data({
-            nation_id: nation.id,
-            event_id: type && type.id,
-            getter: get_one_in_one_out,
-            setter: set_one_in_one_out,
-        });
-        load_data({
-            nation_id: nation.id,
-            event_id: type && type.id,
-            getter: get_active_event_comment,
-            setter: set_comment,
-        });
-    }, [type]);
+        async function load_event_info() {
+            if (!nation?.id || !type?.id) return;
+
+            console.log("xxxx load xxxx");
+
+            const res = await get_event_info(nation.id, type && type.id);
+
+            if (res.ok) {
+                const { one_in_one_out, queue_range, comment } = res.data;
+                set_one_in_one_out(one_in_one_out ?? false);
+                set_queue_range(queue_range ?? {});
+                set_comment(comment ?? { comment: "", updated_at: "" });
+            }
+        }
+
+        load_event_info();
+    }, [nation?.id, type?.id]);
 
     if (type) {
         return (
@@ -92,14 +86,14 @@ function Nation_info({ nation, type, wrapper_style }) {
                             <p className="text-lg">En in en ut</p>
                         </div>
                     )}
-                    <div className="flex flex-col px-3 gap-3">
+                    <div className="flex flex-col px-3 gap-3 text-gray-600">
                         {queue_range.queue_range ? (
                             <Time_table_item queue_range={queue_range} />
                         ) : (
-                            <p className="text-lg text-gray-600">Ingen registrerad längd på kön</p>
+                            <p className="text-lg">Ingen registrerad längd på kön</p>
                         )}
                         {comment.comment !== "" && (
-                            <div className="flex items-start gap-4 text-gray-600">
+                            <div className="flex items-start gap-4">
                                 <div className="pt-0.5">
                                     <Comment_icon size="24" />
                                 </div>
@@ -127,15 +121,15 @@ function Nation_info({ nation, type, wrapper_style }) {
                     <p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
                     <div className="flex items-center gap-3 text-green-600">
                         <Map_icon size="20" />
-                        <div className="flex gap-2 text-gray-600">
+                        <div className="flex gap-2 text-gray-500">
                             <span>{address[0]}</span>
                             <span>{address[2]}</span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div className="grow flex flex-col gap-2 items-center justify-center text-gray-600 pt-6">
-                <No_event_icon size="40" />
+            <div className="grow flex flex-col gap-1 items-center justify-center pt-6">
+                <No_event_icon size="30" />
                 <p>Inget aktivt event</p>
             </div>
         </div>

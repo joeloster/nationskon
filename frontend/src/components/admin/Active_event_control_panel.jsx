@@ -2,8 +2,7 @@ import { useState, useEffect, useRef } from "react";
 
 import load_data from "../../misc/load_data.js";
 import get_active_nation_type from "../../api/gets/get_active_nation_type.js";
-import get_one_in_one_out from "../../api/gets/get_one_in_one_out.js";
-import get_active_event_comment from "../../api/gets/get_active_event_comment.js";
+import get_event_info from "../../api/gets/get_event_info.js";
 import post_one_in_one_out from "../../api/posts/post_one_in_one_out.js";
 import post_queue_range from "../../api/posts/post_queue_range.js";
 import update_active_event_comment from "../../api/patches/update_active_event_comment.js";
@@ -40,22 +39,23 @@ function Active_event_control_panel({ nation }) {
     }, [nation?.id]);
 
     useEffect(() => {
-        if (!nation?.id || !active_event?.id) return;
+        async function load_event_info() {
+            if (!nation?.id || !active_event?.id) return;
 
-        load_data({
-            nation_id: nation.id,
-            event_id: active_event.id,
-            getter: get_one_in_one_out,
-            setter: set_updated_oioo,
-            loader: set_is_loading_ooio,
-        });
-        load_data({
-            nation_id: nation.id,
-            event_id: active_event.id,
-            getter: get_active_event_comment,
-            setter: set_updated_comment,
-            loader: set_is_loading_comment,
-        });
+            const res = await get_event_info(nation.id, active_event.id);
+
+            console.log(res);
+
+            if (res.ok) {
+                const { one_in_one_out, comment } = res.data;
+                set_updated_oioo(one_in_one_out ?? false);
+                set_updated_comment(comment ?? { comment: "", updated_at: "" });
+                set_is_loading_ooio(false);
+                set_is_loading_comment(false);
+            }
+        }
+
+        load_event_info();
     }, [nation?.id, active_event?.id]);
 
     function handle_one_in_one_out() {

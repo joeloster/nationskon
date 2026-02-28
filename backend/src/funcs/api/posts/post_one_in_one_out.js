@@ -1,4 +1,4 @@
-import { insert_one_in_one_out } from "./queries.js";
+import { insert_one_in_one_out } from "../queries.js";
 
 function post_one_in_one_out(req, res) {
     try {

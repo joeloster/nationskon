@@ -39,7 +39,7 @@ function Nation_marker({ nation, lock_to_marker, unlock_map }) {
                     <Nation_info
                         nation={nation}
                         type={nation_type.type ? nation_type : undefined}
-                        wrapper_style="flex flex-col gap-2 min-h-85 h-full"
+                        wrapper_style="flex flex-col gap-2 min-h-85 h-full text-gray-700"
                     />
                 </div>
             </Popup>

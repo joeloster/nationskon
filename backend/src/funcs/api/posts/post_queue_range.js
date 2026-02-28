@@ -1,12 +1,12 @@
-import { set_active_nation_type } from "./queries.js";
+import { insert_queue_range } from "../queries.js";
 
-function update_activate_nation_type(req, res) {
+function post_queue_range(req, res) {
     try {
         const nation_id = req.admin.nation_id;
 
-        const { event_id } = req.body;
+        const { queue_range, event_id } = req.body;
 
-        set_active_nation_type(nation_id, event_id);
+        insert_queue_range(nation_id, event_id, queue_range);
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {
@@ -15,4 +15,4 @@ function update_activate_nation_type(req, res) {
     }
 }
 
-export default update_activate_nation_type;
+export default post_queue_range;

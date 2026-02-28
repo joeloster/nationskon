@@ -1,4 +1,4 @@
-import { update_active_event_comment } from "./queries.js";
+import { update_active_event_comment } from "../queries.js";
 
 function update_nation_type_comment(req, res) {
     try {

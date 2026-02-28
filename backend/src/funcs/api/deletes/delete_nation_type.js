@@ -1,12 +1,12 @@
-import { insert_nation_type } from "./queries.js";
+import { remove_nation_type } from "../queries.js";
 
-function post_nation_type(req, res) {
+function delete_nation_type(req, res) {
     try {
         const nation_id = req.admin.nation_id;
 
-        const { type, name, open_hours } = req.body;
+        const { event_id } = req.params;
 
-        insert_nation_type(nation_id, type, name, open_hours);
+        remove_nation_type(nation_id, event_id);
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {
@@ -15,4 +15,4 @@ function post_nation_type(req, res) {
     }
 }
 
-export default post_nation_type;
+export default delete_nation_type;

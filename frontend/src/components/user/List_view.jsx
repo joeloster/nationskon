@@ -16,7 +16,7 @@ function List_view({ nations }) {
                     <Nation_item
                         key={n.id}
                         nation={n}
-                        wrapper_style={"rounded-lg shadow h-auto w-full md:w-2/3 p-3 bg-white"}
+                        wrapper_style={"rounded-lg shadow h-auto w-full md:w-2/3 p-3 bg-white text-gray-700"}
                     />
                 );
             })}

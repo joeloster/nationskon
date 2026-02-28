@@ -1,4 +1,4 @@
-import { select_active_nation_type } from "./queries.js";
+import { select_active_nation_type } from "../queries.js";
 
 function get_active_nation_type(req, res) {
     try {

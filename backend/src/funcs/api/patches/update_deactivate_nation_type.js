@@ -1,12 +1,12 @@
-import { remove_nation_type } from "./queries.js";
+import { deactivate_nation_type } from "../queries.js";
 
-function delete_nation_type(req, res) {
+function update_deactivate_nation_type(req, res) {
     try {
         const nation_id = req.admin.nation_id;
 
-        const { event_id } = req.params;
+        const { event_id } = req.body;
 
-        remove_nation_type(nation_id, event_id);
+        deactivate_nation_type(nation_id, event_id);
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {
@@ -15,4 +15,4 @@ function delete_nation_type(req, res) {
     }
 }
 
-export default delete_nation_type;
+export default update_deactivate_nation_type;

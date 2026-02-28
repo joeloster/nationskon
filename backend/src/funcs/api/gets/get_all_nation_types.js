@@ -1,4 +1,4 @@
-import { select_all_nation_types } from "./queries.js";
+import { select_all_nation_types } from "../queries.js";
 
 function get_all_nation_types(req, res) {
     try {
