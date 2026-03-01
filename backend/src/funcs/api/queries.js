@@ -17,7 +17,7 @@ export function select_latest_queue_range(nation_id, event_id) {
     const data = db
         .prepare(
             `
-            SELECT *, datetime(updated_at, '+1 hour') as updated_at 
+            SELECT * 
             FROM queue_updates 
             WHERE nation_id = ? 
             AND nation_type_id = ? 
@@ -49,7 +49,7 @@ export function select_one_in_one_out(nation_id, event_id) {
     const data = db
         .prepare(
             `
-            SELECT one_in_one_out FROM nation_status
+            SELECT one_in_one_out, updated_at FROM nation_status
             WHERE nation_id = ? 
             AND nation_type_id = ? 
             AND updated_at >= datetime('now', '-12 hours')
@@ -57,7 +57,9 @@ export function select_one_in_one_out(nation_id, event_id) {
         )
         .get(nation_id, event_id);
 
-    return data ? Boolean(data.one_in_one_out) : false;
+    return data
+        ? { one_in_one_out: Boolean(data.one_in_one_out), updated_at: data.updated_at }
+        : { one_in_one_out: false, updated_at: "" };
 }
 
 export function select_all_nations_sorted() {
@@ -166,7 +168,7 @@ export function select_active_event_comment(nation_id, event_id) {
     const data = db
         .prepare(
             `
-        SELECT comment, datetime(updated_at, '+1 hour') as updated_at
+        SELECT comment, updated_at
         FROM active_event_comments
         WHERE nation_id = ?
         AND nation_type_id = ?    

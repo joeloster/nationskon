@@ -17,9 +17,11 @@ CREATE TABLE nations (
 
 CREATE TABLE admins (
     id TEXT PRIMARY KEY,
+    email TEXT NOT NULL UNIQUE,
     username TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     nation_id TEXT NOT NULL,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (nation_id) REFERENCES nations(id)
 );
@@ -69,13 +71,13 @@ CREATE TABLE nation_types (
     UNIQUE (nation_id, name)
 );
 
--- fake admin for dev
-INSERT INTO admins (id, username, password_hash, nation_id) VALUES ('55d87b4c-6469-46d2-a725-abe3684fad54', 'joel', 'REDACTED_BCRYPT_HASH', 'ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1');
-INSERT INTO admins (id, username, password_hash, nation_id) VALUES ('08cea724-ace0-4cd1-8c9f-5e0ec21eb9e7', 'jakob', 'REDACTED_BCRYPT_HASH', '80c017d4-48bc-4a2d-a860-c26561bb9eaa');
-INSERT INTO admins (id, username, password_hash, nation_id) VALUES ('ccd6007f-a8a7-417c-a966-d0810cc806dd', 'clara', 'REDACTED_BCRYPT_HASH', '8b2337c8-8b2c-45fc-b58b-057242a882cc');
-INSERT INTO admins (id, username, password_hash, nation_id) VALUES ('8cb1c070-ea57-40b7-a653-56b79efb4c5f', 'elsa', 'REDACTED_BCRYPT_HASH', '8de87773-a502-4ff7-96e9-efddd06c6f5d');
+-- -- fake admin for dev
+-- INSERT INTO admins (id, email, username, password_hash, nation_id) VALUES ('55d87b4c-6469-46d2-a725-abe3684fad54', 'a', 'joel', 'REDACTED_BCRYPT_HASH', 'ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1');
+-- INSERT INTO admins (id, email, username, password_hash, nation_id) VALUES ('08cea724-ace0-4cd1-8c9f-5e0ec21eb9e7', 'b', 'jakob', 'REDACTED_BCRYPT_HASH', '80c017d4-48bc-4a2d-a860-c26561bb9eaa');
+-- INSERT INTO admins (id, email, username, password_hash, nation_id) VALUES ('ccd6007f-a8a7-417c-a966-d0810cc806dd', 'c', 'clara', 'REDACTED_BCRYPT_HASH', '8b2337c8-8b2c-45fc-b58b-057242a882cc');
+-- INSERT INTO admins (id, email, username, password_hash, nation_id) VALUES ('8cb1c070-ea57-40b7-a653-56b79efb4c5f', 'd', 'elsa', 'REDACTED_BCRYPT_HASH', '8de87773-a502-4ff7-96e9-efddd06c6f5d');
 
-INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1', 'Lunds Nation', 'Agardhsgatan 1,22351,Lund', 55.703495, 13.199800, '/lunds_nation.png');
+-- INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1', 'Lunds Nation', 'Agardhsgatan 1,22351,Lund', 55.703495, 13.199800, '/lunds_nation.png');
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('8b2337c8-8b2c-45fc-b58b-057242a882cc', 'Blekingska Nationen', 'Ole Römers väg 14d,22363,Lund', 55.712805, 13.213409, '/blekingska_nationen.png');
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('e1b2b03b-f8ee-4392-a833-30c6c086a97b', 'Göteborgs Nation', 'Kajplats 15,22361,Lund', 55.701384, 13.199818, '/goteborgs_nation.png');
 INSERT INTO nations (id, name, address, lat, long, logo_url) VALUES ('eaba11d9-9a3c-4bbb-be16-119eda491741', 'Hallands Nation', 'Thomanders väg 1,22465,Lund', 55.705405, 13.211135, '/hallands_nation.png');

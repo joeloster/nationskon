@@ -45,7 +45,7 @@ function Login_page() {
             <div className="flex flex-col items-center gap-12 w-full">
                 <h1 className="flex flex-col items-center">
                     <p className="text-lg">Välkommen till</p>
-                    <p className="text-blue-600 text-3xl">Nationskön.se</p>
+                    <p className="text-blue-600 text-3xl">Nationskön</p>
                 </h1>
                 <div className="flex flex-col items-center gap-2 w-full">
                     <input
@@ -54,7 +54,7 @@ function Login_page() {
                         placeholder="användarnamn"
                         value={username}
                         onChange={(e) => set_username(e.target.value)}
-                        className="bg-blue-50 rounded-lg p-2 border border-gray-200 w-2/3 md:w-1/2 outline-none focus:outline-none focus:border-gray-300 text-gray-500"
+                        className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-2/3 md:w-1/2 outline-none focus:outline-none focus:border-gray-300 text-gray-500"
                         onKeyDown={(e) => {
                             if (e.key === "Enter" && input_ref_two.current.value.length > 0) {
                                 handle_login();
@@ -70,7 +70,7 @@ function Login_page() {
                             placeholder="lösenord"
                             value={password}
                             onChange={(e) => set_password(e.target.value)}
-                            className="bg-blue-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300"
+                            className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300"
                             onKeyDown={(e) => {
                                 if (e.key === "Enter" && input_ref_one.current.value.length > 0) {
                                     handle_login();

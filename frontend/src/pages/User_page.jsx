@@ -20,7 +20,7 @@ function User_page() {
     return (
         <div className="h-full w-full">
             <Nav />
-            {view == "list" ? <List_view nations={nations} /> : <Map_view nations={nations} />}
+            {view === "list" ? <List_view nations={nations} /> : <Map_view nations={nations} />}
         </div>
     );
 }

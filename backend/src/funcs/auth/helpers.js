@@ -22,4 +22,4 @@ async function generate_admin(username, password, nation_id) {
 }
 
 // fake admin
-generate_admin("elsa", "elsa123", "");
+// generate_admin("elsa", "elsa123", "");

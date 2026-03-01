@@ -12,12 +12,24 @@ import Club_icon from "../../icons/Club_icon.jsx";
 
 function Nation_info({ nation, type, wrapper_style }) {
     const [queue_range, set_queue_range] = useState({});
-    const [one_in_one_out, set_one_in_one_out] = useState(false);
+    const [one_in_one_out, set_one_in_one_out] = useState({ one_in_one_out: false, updated_at: "" });
     const [comment, set_comment] = useState({ comment: "", updated_at: "" });
 
     const address = nation.address.split(",");
 
-    const last_update = comment?.updated_at.slice(-8).slice(0, 5) || queue_range?.updated_at?.slice(-8).slice(0, 5);
+    const times = [queue_range?.updated_at, comment?.updated_at, one_in_one_out?.updated_at]
+        .filter(Boolean)
+        .map((t) => new Date(t + "Z"));
+
+    const activated_event_time = new Date(type?.updated_at + "Z");
+
+    const latest_time = new Date(Math.max(...times, activated_event_time));
+
+    const local_time = latest_time.toLocaleString("sv-SE", {
+        timeZone: "Europe/Stockholm",
+    });
+
+    const update = local_time.slice(-8).slice(0, 5);
 
     useEffect(() => {
         async function load_event_info() {
@@ -27,7 +39,8 @@ function Nation_info({ nation, type, wrapper_style }) {
 
             if (res.ok) {
                 const { one_in_one_out, queue_range, comment } = res.data;
-                set_one_in_one_out(one_in_one_out ?? false);
+
+                set_one_in_one_out(one_in_one_out ?? { one_in_one_out: false, updated_at: "" });
                 set_queue_range(queue_range ?? {});
                 set_comment(comment ?? { comment: "", updated_at: "" });
             }
@@ -78,7 +91,7 @@ function Nation_info({ nation, type, wrapper_style }) {
                 <hr className="border-t border-gray-300 my-2 mx-4"></hr>
 
                 <div className="flex flex-col gap-5 p-4">
-                    {one_in_one_out && (
+                    {one_in_one_out.one_in_one_out && (
                         <div className="flex gap-4 items-center rounded-full bg-red-50 border border-gray-100 py-0.5 px-3 text-red-500 text-sm w-fit">
                             <One_in_one_out_icon />
                             <p className="text-lg">En in en ut</p>
@@ -99,10 +112,10 @@ function Nation_info({ nation, type, wrapper_style }) {
                                 <p className="text-lg break-all">{comment.comment}</p>
                             </div>
                         )}
-                        {last_update && (
+                        {update && (
                             <div className="flex gap-3 text-sm text-gray-500">
                                 <p>Uppdaterad</p>
-                                {last_update}
+                                {update}
                             </div>
                         )}
                     </div>

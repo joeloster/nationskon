@@ -18,14 +18,21 @@ import Back_icon from "../../icons/Back_icon.jsx";
 function Active_event_control_panel({ nation }) {
     const comment_ref = useRef(null);
     const { active_event, set_active_event } = use_admin_page_context();
-    const [updated_range, set_updated_range] = useState("");
-    const [updated_oioo, set_updated_oioo] = useState(false);
-    const [updated_comment, set_updated_comment] = useState({});
-    const [values_updated, set_values_updated] = useState(false);
     const [button_content, set_button_content] = useState("Uppdatera");
+
+    const [queue_range, set_queue_range] = useState("");
+    const [oioo, set_oioo] = useState({ one_in_one_out: false, updated_at: "" });
+    const [comment, set_comment] = useState({});
+
+    const [queue_range_updated, set_queue_range_updated] = useState(false);
+    const [oioo_updated, set_oioo_updated] = useState(false);
+    const [comment_updated, set_comment_updated] = useState(false);
+
     const [is_loading_ooio, set_is_loading_ooio] = useState(true);
     const [is_loading_event, set_is_loading_event] = useState(true);
     const [is_loading_comment, set_is_loading_comment] = useState(true);
+
+    const values_updated = queue_range_updated || oioo_updated || comment_updated;
 
     useEffect(() => {
         if (!nation?.id) return;
@@ -45,9 +52,10 @@ function Active_event_control_panel({ nation }) {
             const res = await get_event_info(nation.id, active_event.id);
 
             if (res.ok) {
-                const { one_in_one_out, comment } = res.data;
-                set_updated_oioo(one_in_one_out ?? false);
-                set_updated_comment(comment ?? { comment: "", updated_at: "" });
+                const { one_in_one_out, queue_range, comment } = res.data;
+                set_oioo(one_in_one_out ?? { one_in_one_out: false, updated_at: "" });
+                set_queue_range(queue_range.queue_range);
+                set_comment(comment ?? { comment: "", updated_at: "" });
                 set_is_loading_ooio(false);
                 set_is_loading_comment(false);
             }
@@ -57,35 +65,45 @@ function Active_event_control_panel({ nation }) {
     }, [nation?.id, active_event?.id]);
 
     function handle_one_in_one_out() {
-        set_updated_oioo((prev) => !prev);
-        set_values_updated(true);
+        set_oioo((prev) => ({
+            ...prev,
+            one_in_one_out: !prev.one_in_one_out,
+        }));
+        set_oioo_updated(true);
     }
 
     function handle_queue_range(range) {
-        set_updated_range(range);
-        set_values_updated(true);
+        set_queue_range(range);
+        set_queue_range_updated(true);
     }
 
     function handle_comment(comment) {
-        set_updated_comment((prev) => ({
+        set_comment((prev) => ({
             ...prev,
             comment: comment,
         }));
-        set_values_updated(true);
+        set_comment_updated(true);
     }
 
     async function handle_update() {
         set_button_content(<Loader color={"#FFFFFF"} size={20} />);
-        const res_one = await post_one_in_one_out({ one_in_one_out: updated_oioo, event_id: active_event.id });
 
-        const res_two = await update_active_event_comment({
-            comment: updated_comment.comment,
-            event_id: active_event.id,
-        });
+        let res_one = true;
+        if (oioo_updated) {
+            res_one = await post_one_in_one_out({ one_in_one_out: oioo.one_in_one_out, event_id: active_event.id });
+        }
+
+        let res_two = true;
+        if (comment_updated) {
+            res_two = await update_active_event_comment({
+                comment: comment.comment,
+                event_id: active_event.id,
+            });
+        }
 
         let res_three = true;
-        if (updated_range !== "") {
-            res_three = await post_queue_range({ queue_range: updated_range, event_id: active_event.id });
+        if (queue_range_updated) {
+            res_three = await post_queue_range({ queue_range: queue_range, event_id: active_event.id });
         }
 
         const success = res_one && res_two && res_three;
@@ -95,8 +113,9 @@ function Active_event_control_panel({ nation }) {
             set_button_content(message);
             setTimeout(() => {
                 set_button_content("Uppdatera");
-                set_updated_range("");
-                set_values_updated(false);
+                set_oioo_updated(false);
+                set_queue_range_updated(false);
+                set_comment_updated(false);
             }, 600);
         }, 600);
     }
@@ -108,7 +127,8 @@ function Active_event_control_panel({ nation }) {
             <Queue_range_alt
                 key={`${nation.id}-${i}`}
                 callback={handle_queue_range}
-                value={updated_range}
+                updated={queue_range_updated}
+                value={queue_range}
                 range={`${lower} - ${higher}`}
             />
         );
@@ -145,15 +165,18 @@ function Active_event_control_panel({ nation }) {
                         {is_loading_ooio ? (
                             <Loader color="#2563eb" size={20} />
                         ) : (
-                            <Toggle size={32} setter={handle_one_in_one_out} value={updated_oioo} />
+                            <Toggle size={32} setter={handle_one_in_one_out} value={oioo.one_in_one_out} />
                         )}
                     </div>
 
                     <div className="flex flex-col gap-2">
                         <div className="flex items-center justify-between">
                             <p className="uppercase text-xs">Uppskatta personer i kön</p>
-                            {updated_range !== "" && (
-                                <button onClick={() => set_updated_range("")} className="pr-3 text-sm text-red-800">
+                            {queue_range_updated && (
+                                <button
+                                    onClick={() => set_queue_range_updated(false)}
+                                    className="pr-3 text-sm text-red-800"
+                                >
                                     <Back_icon size="16" />
                                 </button>
                             )}
@@ -171,7 +194,7 @@ function Active_event_control_panel({ nation }) {
                                 ref={comment_ref}
                                 type="text"
                                 placeholder="lägg till en kommetar"
-                                value={updated_comment.comment}
+                                value={comment.comment}
                                 onChange={(e) => handle_comment(e.target.value)}
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter") {

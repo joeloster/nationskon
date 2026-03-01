@@ -15,6 +15,7 @@ import login from "./funcs/auth/login.js";
 import logout from "./funcs/auth/logout.js";
 import authenticate_admin from "./middleware/authenticate_admin.js";
 import rate_limit_public from "./middleware/rate_limit.js";
+import super_admin_router from "./super_admin_router.js";
 
 const router = express.Router();
 
@@ -35,5 +36,7 @@ router.delete("/delete_nation_type/:event_id", authenticate_admin, delete_nation
 router.patch("/activate_nation_type", authenticate_admin, update_activate_nation_type);
 router.patch("/deactivate_nation_type", authenticate_admin, update_deactivate_nation_type);
 router.patch("/update_event_comment", authenticate_admin, update_nation_type_comment);
+
+router.use("/admin", super_admin_router);
 
 export default router;
