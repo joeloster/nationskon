@@ -40,8 +40,6 @@ async function update_passwords(req, res) {
             `,
             ).run(hashed_password, admin.id);
 
-            console.log(admin.username + ": " + new_password);
-
             results.push({
                 username: admin.username,
                 email: admin.email,
