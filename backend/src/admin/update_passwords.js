@@ -1,7 +1,7 @@
 import db from "../db.js";
 import crypto from "crypto";
 import bcrypt from "bcrypt";
-import { Resend } from "resend";
+import resend from "../resend.js";
 
 async function update_passwords(req, res) {
     try {
@@ -9,10 +9,26 @@ async function update_passwords(req, res) {
 
         const results = [];
 
-        const resend = new Resend(process.env.RESEND_KEY);
-
         for (const admin of admins) {
             const new_password = crypto.randomBytes(12).toString("base64");
+
+            const response = await resend.emails.send({
+                from: process.env.EMAIL,
+                to: admin.email,
+                subject: "Veckans nya lösenord",
+                html: `<p>Tjena! Här kommer ert nya lösenord för veckan: <strong>${new_password}</strong></p>`,
+            });
+
+            if (response.error) {
+                results.push({
+                    username: admin.username,
+                    email: admin.email,
+                    status: false,
+                    note: "password not set, requires manual fix",
+                });
+                continue;
+            }
+
             const hashed_password = await bcrypt.hash(new_password, 10);
 
             db.prepare(
@@ -29,22 +45,16 @@ async function update_passwords(req, res) {
             results.push({
                 username: admin.username,
                 email: admin.email,
-                status: "password set",
+                status: true,
+                note: "new password set and customer notified",
             });
-
-            const { error } = await resend.emails.send({
-                from: process.env.EMAIL,
-                to: admin.email,
-                subject: "Veckans nya lösenord",
-                html: `<p>Tjena! Här kommer ert nya lösenord för veckan: <strong>${new_password}</strong></p>`,
-            });
-
-            if (error) console.log(error);
         }
 
+        const succes_count = results.filter((r) => r.status).length;
+
         return res.status(200).json({
-            message: "All passwords set",
-            count: results.length,
+            message: "Operation done, check for any unsuccessful changes",
+            success_count: succes_count,
             results,
         });
     } catch (error) {

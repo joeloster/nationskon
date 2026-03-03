@@ -12,6 +12,6 @@ async function hash_password(password) {
     return await bcrypt.hash(pass, 10);
 }
 
-const hash = await hash_password("lunds123");
+const hash = await hash_password("");
 
 console.log("This is the hashed password: " + hash);

@@ -2,13 +2,7 @@ import db from "../db.js";
 
 function get_event_logs(req, res) {
     try {
-        const { props } = req.query;
-
-        if (!props) {
-            return res.status(400).json({ message: "Missing props" });
-        }
-
-        const { table, nation_id, event_id, from, to } = JSON.parse(props);
+        const { table, nation_id, event_id, from, to } = req.query;
 
         if (!table || !nation_id || !event_id) {
             return res.status(400).json({ message: "Invalid arguments" });
