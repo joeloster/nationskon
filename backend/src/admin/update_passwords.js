@@ -1,7 +1,7 @@
-import db from "../db.js";
-import crypto from "crypto";
 import bcrypt from "bcrypt";
 import resend from "../resend.js";
+import db from "../db.js";
+import generate_password from "./scripts/generate_password.js";
 
 async function update_passwords(req, res) {
     try {
@@ -10,7 +10,7 @@ async function update_passwords(req, res) {
         const results = [];
 
         for (const admin of admins) {
-            const new_password = crypto.randomBytes(12).toString("base64");
+            const new_password = generate_password(5);
 
             const response = await resend.emails.send({
                 from: process.env.EMAIL,
@@ -21,6 +21,7 @@ async function update_passwords(req, res) {
 
             if (response.error) {
                 results.push({
+                    id: admin.id,
                     username: admin.username,
                     email: admin.email,
                     status: false,
@@ -41,6 +42,7 @@ async function update_passwords(req, res) {
             ).run(hashed_password, admin.id);
 
             results.push({
+                id: admin.id,
                 username: admin.username,
                 email: admin.email,
                 status: true,

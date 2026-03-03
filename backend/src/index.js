@@ -2,7 +2,7 @@ import "./config.js";
 import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import router from "./router.js";
+import router from "./routing/router.js";
 
 const app = express();
 

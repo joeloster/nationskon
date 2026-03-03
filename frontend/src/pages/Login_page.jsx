@@ -7,6 +7,7 @@ import Check_icon from "../icons/Check_icon.jsx";
 import X_icon from "../icons/X_icon.jsx";
 import Show_password_icon from "../icons/Show_password_icon.jsx";
 import Hide_password_icon from "../icons/Hide_password_icon.jsx";
+import { BRAND } from "../misc/consts.js";
 
 function Login_page() {
     const navigate = useNavigate();
@@ -45,7 +46,7 @@ function Login_page() {
             <div className="flex flex-col items-center gap-12 w-full">
                 <h1 className="flex flex-col items-center">
                     <p className="text-lg">Välkommen till</p>
-                    <p className="text-blue-600 text-3xl">Nationskön</p>
+                    <p className="text-blue-600 text-3xl">{BRAND}</p>
                 </h1>
                 <div className="flex flex-col items-center gap-2 w-full">
                     <input

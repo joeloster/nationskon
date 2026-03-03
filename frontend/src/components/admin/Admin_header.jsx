@@ -5,6 +5,7 @@ import post_logout from "../../api/posts/post_logout.js";
 import Check_icon from "../../icons/Check_icon.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Loader from "../Loader.jsx";
+import { BRAND } from "../../misc/consts.js";
 
 function Admin_header() {
     const navigate = useNavigate();
@@ -40,7 +41,7 @@ function Admin_header() {
     return (
         <div className="sticky top-0 z-10 flex items-baseline justify-between p-4 text-blue-600 bg-white">
             <p className="text-3xl font-bold">
-                Nationskön <span className="text-xl font-light">- admin</span>
+                {BRAND} <span className="text-xl font-light">- admin</span>
             </p>
             {!logout_step ? (
                 <button onClick={next_step} className="text-gray-600 flex justify-center w-20">
