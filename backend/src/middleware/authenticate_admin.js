@@ -1,5 +1,6 @@
 import "dotenv/config";
 import jwt from "jsonwebtoken";
+import { JWT_SECRET } from "../consts.js";
 
 function authenticate_admin(req, res, next) {
     try {
@@ -9,7 +10,7 @@ function authenticate_admin(req, res, next) {
             return res.status(401).json({ message: "Unauthorized" });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, JWT_SECRET);
 
         req.admin = decoded;
 

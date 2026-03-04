@@ -2,6 +2,7 @@ import "dotenv/config";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import { select_admin } from "../api/queries.js";
+import { JWT_SECRET } from "../../consts.js";
 
 async function login(req, res) {
     try {
@@ -28,7 +29,7 @@ async function login(req, res) {
             nation_id: admin.nation_id,
         };
 
-        const token = jwt.sign(payload, process.env.JWT_SECRET, {
+        const token = jwt.sign(payload, JWT_SECRET, {
             expiresIn: "1d",
         });
 
