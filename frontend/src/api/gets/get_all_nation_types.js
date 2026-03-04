@@ -3,7 +3,7 @@ import { BASE_URL } from "../../misc/consts.js";
 
 async function get_all_nation_types(nation_id) {
     try {
-        const data = await fetcher(`${BASE_URL}/api/get_all_nation_types/${nation_id}`, "GET");
+        const data = await fetcher(`/api/get_all_nation_types/${nation_id}`, "GET");
 
         return data;
     } catch (error) {
