@@ -32,20 +32,19 @@ async function login(req, res) {
             expiresIn: "1d",
         });
 
-        res.cookie("admin_token", token, {
-            httpOnly: true,
-            secure: false,
-            sameSite: "lax",
-            maxAge: 24 * 60 * 60 * 1000,
-        });
-
-        // production
         // res.cookie("admin_token", token, {
         //     httpOnly: true,
-        //     secure: true,
-        //     sameSite: "strict",
+        //     secure: false,
+        //     sameSite: "lax",
         //     maxAge: 24 * 60 * 60 * 1000,
         // });
+
+        res.cookie("admin_token", token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+            maxAge: 24 * 60 * 60 * 1000,
+        });
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {
