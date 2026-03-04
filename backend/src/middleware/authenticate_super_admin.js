@@ -1,7 +1,7 @@
 import { SUPER_ADMIN_TOKEN } from "../consts.js";
 
 function authenticate_super_admin(req, res, next) {
-    const token = req.headers["super_admin_token"];
+    const token = req.headers["super-admin-token"];
 
     console.log("token:     " + token);
 

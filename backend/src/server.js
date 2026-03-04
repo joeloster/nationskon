@@ -2,7 +2,7 @@
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
-// import helmet from "helmet";
+import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import router from "./routing/router.js";
 
@@ -14,7 +14,16 @@ const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
-// app.use(helmet());
+app.use(
+    helmet({
+        contentSecurityPolicy: {
+            directives: {
+                ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+                "img-src": ["'self'", "tile.jawg.io"],
+            },
+        },
+    }),
+);
 
 app.set("trust proxy", 1);
 
