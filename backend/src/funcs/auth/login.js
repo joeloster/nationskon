@@ -1,18 +1,23 @@
 import "dotenv/config";
 import jwt from "jsonwebtoken";
-
+import bcrypt from "bcrypt";
 import { select_admin } from "../api/queries.js";
-import { compare_passwords } from "./helpers.js";
 
 async function login(req, res) {
     try {
         const { username, password } = req.body;
 
+        if (!username || !password) {
+            return res.status(400).json({ message: "Missing credentials" });
+        }
+
         const admin = select_admin(username);
 
-        if (!password || !admin) throw new Error("Missing credentials");
+        if (!admin) {
+            return res.status(401).json({ message: "Missing credentials" });
+        }
 
-        const is_match = await compare_passwords(password, admin.password_hash);
+        const is_match = await bcrypt.compare(password, admin.password_hash);
 
         if (!is_match) {
             return res.status(401).json({ message: "Login failed" });
@@ -33,6 +38,14 @@ async function login(req, res) {
             sameSite: "lax",
             maxAge: 24 * 60 * 60 * 1000,
         });
+
+        // production
+        // res.cookie("admin_token", token, {
+        //     httpOnly: true,
+        //     secure: true,
+        //     sameSite: "strict",
+        //     maxAge: 24 * 60 * 60 * 1000,
+        // });
 
         return res.status(200).json({ message: "Ok" });
     } catch (error) {
