@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 
 import get_all_nations from "../api/gets/get_all_nations.js";
 import load_data from "../misc/load_data.js";
-
 import { use_user_page_context } from "../contexts/User_page_context.jsx";
 import Nav from "../components/user/Nav.jsx";
 import Map_view from "../components/user/Map_view.jsx";

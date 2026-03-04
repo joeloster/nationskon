@@ -1,8 +1,7 @@
 import fetcher from "../../misc/fetcher.js";
-import { BASE_URL } from "../../misc/consts.js";
 
 async function delete_nation_type(event_id) {
-    const res = await fetcher(`/api/delete_nation_type/${event_id}`, "DELETE");
+    const res = await fetcher(`delete_nation_type/${event_id}`, "DELETE");
     return res.ok;
 }
 

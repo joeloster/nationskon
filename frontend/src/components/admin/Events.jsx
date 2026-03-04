@@ -1,13 +1,12 @@
 import { useState, useEffect } from "react";
 
+import get_all_nation_types from "../../api/gets/get_all_nation_types.js";
+import load_data from "../../misc/load_data.js";
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import Add_icon from "../../icons/Add_icon.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Event_type from "./Event_type.jsx";
 import Create_event_panel from "./Create_event_panel.jsx";
-
-import get_all_nation_types from "../../api/gets/get_all_nation_types.js";
-import load_data from "../../misc/load_data.js";
 import Loader from "../Loader.jsx";
 
 function Events({ nation }) {

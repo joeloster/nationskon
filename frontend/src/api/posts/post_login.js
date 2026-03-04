@@ -1,8 +1,7 @@
 import fetcher from "../../misc/fetcher.js";
-import { BASE_URL } from "../../misc/consts.js";
 
 async function post_login(body) {
-    const res = await fetcher(`/api/login`, "POST", body);
+    const res = await fetcher(`login`, "POST", body);
 
     return res.ok;
 }

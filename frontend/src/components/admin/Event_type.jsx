@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import activate_nation_type from "../../api/patches/activate_nation_type.js";
 import deactivate_nation_type from "../../api/patches/deactivate_nation_type.js";
 import delete_nation_type from "../../api/deletes/delete_nation_type.js";
-
+import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import Loader from "../Loader.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";

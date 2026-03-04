@@ -2,10 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import post_logout from "../../api/posts/post_logout.js";
+import { BRAND } from "../../misc/consts.js";
 import Check_icon from "../../icons/Check_icon.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Loader from "../Loader.jsx";
-import { BRAND } from "../../misc/consts.js";
 
 function Admin_header() {
     const navigate = useNavigate();

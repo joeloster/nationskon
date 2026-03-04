@@ -1,8 +1,7 @@
 import fetcher from "../../misc/fetcher.js";
-import { BASE_URL } from "../../misc/consts.js";
 
 async function activate_nation_type(body) {
-    const res = await fetcher(`/api/activate_nation_type`, "PATCH", body);
+    const res = await fetcher(`activate_nation_type`, "PATCH", body);
 
     return res.ok;
 }

@@ -12,7 +12,7 @@ async function fetcher(endpoint, method = "GET", body) {
             settings.body = JSON.stringify(body);
         }
 
-        const res = await fetch(endpoint, settings);
+        const res = await fetch(`/api/${endpoint}`, settings);
 
         if (!res.ok) throw new Error("Request failed");
 

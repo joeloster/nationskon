@@ -2,12 +2,12 @@ import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import post_login from "../api/posts/post_login.js";
+import { BRAND } from "../misc/consts.js";
 import Loader from "../components/Loader.jsx";
 import Check_icon from "../icons/Check_icon.jsx";
 import X_icon from "../icons/X_icon.jsx";
 import Show_password_icon from "../icons/Show_password_icon.jsx";
 import Hide_password_icon from "../icons/Hide_password_icon.jsx";
-import { BRAND } from "../misc/consts.js";
 
 function Login_page() {
     const navigate = useNavigate();

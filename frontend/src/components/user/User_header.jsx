@@ -1,5 +1,5 @@
-import { use_user_page_context } from "../../contexts/User_page_context.jsx";
 import { BRAND } from "../../misc/consts.js";
+import { use_user_page_context } from "../../contexts/User_page_context.jsx";
 
 function User_header() {
     const { view } = use_user_page_context();

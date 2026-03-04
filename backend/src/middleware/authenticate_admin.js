@@ -1,4 +1,3 @@
-import "dotenv/config";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../consts.js";
 

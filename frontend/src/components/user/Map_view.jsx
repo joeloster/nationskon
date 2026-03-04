@@ -2,8 +2,8 @@ import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer } from "react-leaflet";
 import { useState, useEffect, useRef } from "react";
 
-import Nation_marker from "./Nation_marker.jsx";
 import { MAP_KEY } from "../../misc/consts.js";
+import Nation_marker from "./Nation_marker.jsx";
 
 function Map_view({ nations }) {
     const [locked_nation, set_locked_nation] = useState(null);

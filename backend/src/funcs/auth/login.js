@@ -1,4 +1,3 @@
-import "dotenv/config";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import { select_admin } from "../api/queries.js";
@@ -32,13 +31,6 @@ async function login(req, res) {
         const token = jwt.sign(payload, JWT_SECRET, {
             expiresIn: "1d",
         });
-
-        // res.cookie("admin_token", token, {
-        //     httpOnly: true,
-        //     secure: false,
-        //     sameSite: "lax",
-        //     maxAge: 24 * 60 * 60 * 1000,
-        // });
 
         res.cookie("admin_token", token, {
             httpOnly: true,
