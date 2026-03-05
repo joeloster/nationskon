@@ -1,3 +1,6 @@
+import { DEV } from "./consts.js";
+import { DEV_BASE_URL } from "./consts.js";
+
 async function fetcher(endpoint, method = "GET", body) {
     try {
         const settings = {
@@ -12,7 +15,7 @@ async function fetcher(endpoint, method = "GET", body) {
             settings.body = JSON.stringify(body);
         }
 
-        const res = await fetch(`/api/${endpoint}`, settings);
+        const res = await fetch(DEV ? `${DEV_BASE_URL}/api/${endpoint}` : `/api/${endpoint}`, settings);
 
         if (!res.ok) throw new Error("Request failed");
 
