@@ -120,7 +120,7 @@ function Nation_info({ nation, type, wrapper_style }) {
 
 	return (
 		<div className={wrapper_style}>
-			<div className="flex gap-6 items-center">
+			<div className="flex gap-6 p-4 items-center">
 				<img src={nation.logo_url} alt="" style={{ width: 50, height: 50 }} />
 				<div className="flex flex-col gap-2">
 					<p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
