@@ -4,86 +4,105 @@ import { useState, useEffect, useRef } from "react";
 
 import { DEV_MAP_KEY } from "../../misc/consts.js";
 import Nation_marker from "./Nation_marker.jsx";
+import Droppy from "./dropdown/Droppy.jsx";
 
 function Map_view({ nations }) {
-    const [locked_nation, set_locked_nation] = useState(null);
+	const [locked_nation, set_locked_nation] = useState(null);
 
-    const lund_bounds = [
-        [55.65, 13.15],
-        [55.75, 13.25],
-    ];
+	console.log(locked_nation);
 
-    const map_ref = useRef(null);
+	const lund_bounds = [
+		[55.65, 13.15],
+		[55.75, 13.25],
+	];
 
-    let map = map_ref.current;
+	const map_ref = useRef(null);
 
-    function lock_to_marker(nation) {
-        if (!map || !nation) return;
+	let map = map_ref.current;
 
-        set_locked_nation(nation);
+	function lock_to_marker(nation) {
+		if (!map || !nation) return;
 
-        map.setView([nation.lat, nation.long], map.getZoom());
-        map.dragging.disable();
-    }
+		set_locked_nation(nation);
 
-    function unlock_map() {
-        if (!map) return;
+		map.setView([nation.lat, nation.long], map.getZoom());
+		map.dragging.disable();
+	}
 
-        map.dragging.enable();
-        set_locked_nation(null);
-    }
+	function unlock_map() {
+		if (!map) return;
 
-    useEffect(() => {
-        if (!map || !locked_nation) return;
+		map.dragging.enable();
+		set_locked_nation(null);
+	}
 
-        map.setView([locked_nation.lat, locked_nation.long], map.getZoom());
+	useEffect(() => {
+		if (!map || !locked_nation) return;
 
-        const handle_zoom = () => {
-            map.setView([locked_nation.lat, locked_nation.long], map.getZoom());
-        };
+		map.setView([locked_nation.lat, locked_nation.long], map.getZoom());
 
-        map.on("zoom", handle_zoom);
+		const handle_zoom = () => {
+			map.setView([locked_nation.lat, locked_nation.long], map.getZoom());
+		};
 
-        return () => {
-            map.off("zoom", handle_zoom);
-        };
-    }, [locked_nation]);
+		map.on("zoom", handle_zoom);
 
-    return (
-        <div className="h-full w-full">
-            <MapContainer
-                ref={map_ref}
-                whenReady={(e) => {
-                    map = e.target;
-                }}
-                center={[55.708038, 13.205829]}
-                maxBounds={lund_bounds}
-                maxBoundsViscosity={0.5}
-                zoom={15}
-                minZoom={12}
-                scrollWheelZoom={true}
-                zoomControl={false}
-                attributionControl={false}
-                style={{
-                    height: "100%",
-                    width: "100%",
-                    zIndex: 2,
-                    borderRadius: "6px",
-                    backgroundColor: "#f1ede8",
-                }}
-            >
-                <TileLayer
-                    attribution='&copy; <a href="http://jawg.io">Jawg</a>'
-                    url={`https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=${DEV_MAP_KEY}`}
-                />
-                {nations.map((n) => {
-                    return (
-                        <Nation_marker key={n.id} nation={n} lock_to_marker={lock_to_marker} unlock_map={unlock_map} />
-                    );
-                })}
-            </MapContainer>
-        </div>
-    );
+		return () => {
+			map.off("zoom", handle_zoom);
+		};
+	}, [locked_nation]);
+
+	return (
+		<div className="h-full w-full">
+			<MapContainer
+				ref={map_ref}
+				whenReady={(e) => {
+					map = e.target;
+				}}
+				center={[55.708038, 13.205829]}
+				maxBounds={lund_bounds}
+				maxBoundsViscosity={0.5}
+				zoom={15}
+				minZoom={12}
+				scrollWheelZoom={true}
+				zoomControl={false}
+				attributionControl={false}
+				style={{
+					height: "100%",
+					width: "100%",
+					zIndex: 2,
+					borderRadius: "6px",
+					backgroundColor: "#f1ede8",
+				}}
+			>
+				<TileLayer
+					attribution='&copy; <a href="http://jawg.io">Jawg</a>'
+					url={`https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=${DEV_MAP_KEY}`}
+				/>
+				{nations.map((n) => {
+					return (
+						<Nation_marker
+							key={n.id}
+							nation={n}
+							onclick={(nation) => {
+								lock_to_marker(nation);
+							}}
+							unlock_map={unlock_map}
+						/>
+					);
+				})}
+			</MapContainer>
+			{locked_nation && (
+				<Droppy
+					nation={locked_nation}
+					setter={(nation) => {
+						set_locked_nation(nation);
+						unlock_map();
+					}}
+				/>
+			)}
+		</div>
+	);
 }
 
 export default Map_view;
