@@ -1,12 +1,12 @@
 import Queue_icon from "../../icons/Queue_icon.jsx";
 
 function Time_table_item({ queue_range }) {
-    return (
-        <div className="flex gap-4 text-gray-600 text-lg items-center min-w-30">
-            <Queue_icon />
-            <p className="flex justify-start tracking-wider">{queue_range.queue_range}</p>
-        </div>
-    );
+	return (
+		<div className="flex gap-4 py-0.5 px-3 items-center w-fit bg-green-50 text-green-500 rounded-full">
+			<Queue_icon size="22" />
+			<p className="text-lg">{queue_range.queue_range}</p>
+		</div>
+	);
 }
 
 export default Time_table_item;
