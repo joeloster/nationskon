@@ -51,54 +51,61 @@ function Login_page() {
 
             <div className="flex flex-col items-center gap-12 w-full">
                 <h1 className="flex flex-col items-center">
-                    <p className="text-lg">Välkommen till</p>
+                    <p className="text-lg text-gray-600">Välkommen till</p>
                     <a href="/" className="text-blue-600 text-3xl">
                         {BRAND}
                     </a>
                 </h1>
-                <div className="flex flex-col items-center gap-2 w-4/5 md:w-1/2">
-                    <input
-                        ref={input_ref_one}
-                        type="text"
-                        placeholder="användarnamn"
-                        value={username}
-                        onChange={(e) => set_username(e.target.value)}
-                        className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300 text-gray-500"
-                        onKeyDown={(e) => {
-                            if (e.key === "Enter" && input_ref_two.current.value.length > 0) {
-                                handle_login();
-                            } else if (e.key === "Enter") {
-                                input_ref_two.current.focus();
-                            }
-                        }}
-                    />
-                    <div className="flex justify-center w-full relative text-gray-500">
+                <div className="flex flex-col items-center gap-6 w-4/5 md:w-1/2">
+                    <div className="w-full flex flex-col gap-1">
+                        <p className="text-gray-600">Användarnamn</p>
                         <input
-                            ref={input_ref_two}
-                            type={show_password ? "text" : "password"}
-                            placeholder="lösenord"
-                            value={password}
-                            onChange={(e) => set_password(e.target.value)}
-                            className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300"
+                            ref={input_ref_one}
+                            type="text"
+                            placeholder="t.ex. lunds-nation"
+                            value={username}
+                            onChange={(e) => set_username(e.target.value)}
+                            className="bg-gray-50 rounded-lg p-2 border border-gray-200 outline-none focus:outline-none focus:border-gray-300 text-gray-500"
                             onKeyDown={(e) => {
-                                if (e.key === "Enter" && input_ref_one.current.value.length > 0) {
+                                if (e.key === "Enter" && input_ref_two.current.value.length > 0) {
                                     handle_login();
                                 } else if (e.key === "Enter") {
-                                    input_ref_one.current.focus();
+                                    input_ref_two.current.focus();
                                 }
                             }}
                         />
-                        <button
-                            className="absolute right-0 top-1/2 -translate-y-1/2 w-14 h-full flex items-center justify-center"
-                            onClick={() => set_show_password((prev) => !prev)}
-                        >
-                            {show_password ? <Hide_password_icon size="20" /> : <Show_password_icon size="20" />}
-                        </button>
+                    </div>
+
+                    <div className="w-full flex flex-col gap-1">
+                        <p className="text-gray-600">Lösenord</p>
+                        <div className="flex justify-center relative text-gray-500">
+                            <input
+                                ref={input_ref_two}
+                                type={show_password ? "text" : "password"}
+                                placeholder="t.ex. 02745"
+                                value={password}
+                                onChange={(e) => set_password(e.target.value)}
+                                className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300"
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" && input_ref_one.current.value.length > 0) {
+                                        handle_login();
+                                    } else if (e.key === "Enter") {
+                                        input_ref_one.current.focus();
+                                    }
+                                }}
+                            />
+                            <button
+                                className="absolute right-0 top-1/2 -translate-y-1/2 w-14 h-full flex items-center justify-center"
+                                onClick={() => set_show_password((prev) => !prev)}
+                            >
+                                {show_password ? <Hide_password_icon size="20" /> : <Show_password_icon size="20" />}
+                            </button>
+                        </div>
                     </div>
 
                     <button
                         onClick={handle_login}
-                        className="bg-blue-600 text-white rounded-lg p-2 border border-gray-200 w-full flex justify-center h-10"
+                        className="bg-blue-600 text-white rounded-lg p-2 border border-gray-200 w-full flex justify-center h-11"
                     >
                         {button_content}
                     </button>

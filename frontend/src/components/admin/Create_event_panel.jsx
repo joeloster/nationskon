@@ -50,7 +50,7 @@ function Create_event_panel({ callback }) {
         return (
             <button
                 onClick={() => set_event_type(type)}
-                className={`flex gap-2 items-center justify-center w-full p-2 rounded-lg border text-sm grow ${event_type === type ? "bg-gray-100 border-gray-300" : "bg-gray-50 border-gray-200"}`}
+                className={`flex gap-2 items-center justify-center w-full p-2 rounded-lg border text-sm grow ${event_type === type ? "bg-gray-200 border-gray-300" : "bg-gray-50 border-gray-200"}`}
             >
                 {type_img}
                 {type === "pub" ? "Pub" : "Klubb"}

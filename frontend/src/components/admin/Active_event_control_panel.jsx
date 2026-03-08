@@ -145,7 +145,7 @@ function Active_event_control_panel({ nation }) {
             <div className="flex flex-col w-full gap-4">
                 <div className="md:h-19"></div>
                 <div className="flex flex-col gap-2 items-center justify-center h-full">
-                    <img src="/exclamation_mark.png" alt="" style={{ width: 50 }} />
+                    <img src="/exclamation_mark.png" alt="inget aktivt event" style={{ width: 50 }} />
                     <p className="text-gray-400 text-sm">Så fort du aktiverar ett event uppdateras vyn</p>
                 </div>
             </div>
@@ -172,7 +172,9 @@ function Active_event_control_panel({ nation }) {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-4 uppercase text-xs">
                                 <p>Uppskatta personer i kön</p>
-                                <p className="text-green-700 text-sm">{`${queue_range[0]}-${queue_range[1]}`}</p>
+                                <div className="bg-gray-100 py-1 px-3 w-22 rounded-full text-center border border-gray-200">
+                                    <p className="text-green-700 text-sm">{`${queue_range[0]} - ${queue_range[1]}`}</p>
+                                </div>
                             </div>
 
                             {queue_range_updated && (
@@ -208,7 +210,7 @@ function Active_event_control_panel({ nation }) {
                             <input
                                 ref={comment_ref}
                                 type="text"
-                                placeholder="t.ex. kön flyter på bra"
+                                placeholder="t.ex. kön flyter på snabbt"
                                 value={comment}
                                 onChange={(e) => handle_comment(e.target.value)}
                                 onKeyDown={(e) => {
