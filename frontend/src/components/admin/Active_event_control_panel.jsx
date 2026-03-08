@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
 import Slider from "@mui/material/Slider";
-
 import load_data from "../../misc/load_data.js";
 import get_active_nation_type from "../../api/gets/get_active_nation_type.js";
 import get_event_info from "../../api/gets/get_event_info.js";
@@ -23,8 +22,8 @@ function Active_event_control_panel({ nation }) {
 
     const [initial_queue_range, set_initial_queue_range] = useState([0, 0]);
     const [queue_range, set_queue_range] = useState([0, 0]);
-    const [oioo, set_oioo] = useState({ one_in_one_out: false, updated_at: "" });
-    const [comment, set_comment] = useState({});
+    const [oioo, set_oioo] = useState(false);
+    const [comment, set_comment] = useState("");
 
     const [queue_range_updated, set_queue_range_updated] = useState(false);
     const [oioo_updated, set_oioo_updated] = useState(false);
@@ -51,18 +50,28 @@ function Active_event_control_panel({ nation }) {
         async function load_event_info() {
             if (!nation?.id || !active_event?.id) return;
 
-            const res = await get_event_info(nation.id, active_event.id);
+            try {
+                const res = await get_event_info(nation.id, active_event.id);
 
-            if (res.ok) {
-                const { one_in_one_out, queue_range, comment } = res.data;
+                if (res.ok) {
+                    const { one_in_one_out, queue_range, comment } = res.data;
 
-                const queue_range_formatted = queue_range.queue_range.replace(/\s*-\s*/g, "-");
-                const queue_range_array = queue_range_formatted.split("-").map(Number);
+                    let queue_range_formatted;
+                    let queue_range_array;
 
-                set_initial_queue_range(queue_range_array);
-                set_queue_range(queue_range_array);
-                set_oioo(one_in_one_out ?? { one_in_one_out: false, updated_at: "" });
-                set_comment(comment ?? { comment: "", updated_at: "" });
+                    if (queue_range.queue_range) {
+                        queue_range_formatted = queue_range.queue_range.replace(/\s*-\s*/g, "-");
+                        queue_range_array = queue_range_formatted.split("-").map(Number);
+                    }
+
+                    set_initial_queue_range(queue_range_array ?? [0, 0]);
+                    set_queue_range(queue_range_array ?? [0, 0]);
+                    set_oioo(one_in_one_out.one_in_one_out ?? false);
+                    set_comment(comment.comment ?? "");
+                }
+            } catch (error) {
+                console.log(error);
+            } finally {
                 set_is_loading_ooio(false);
                 set_is_loading_comment(false);
             }
@@ -72,10 +81,7 @@ function Active_event_control_panel({ nation }) {
     }, [nation?.id, active_event?.id]);
 
     function handle_one_in_one_out() {
-        set_oioo((prev) => ({
-            ...prev,
-            one_in_one_out: !prev.one_in_one_out,
-        }));
+        set_oioo((prev) => !prev);
         set_oioo_updated(true);
     }
 
@@ -85,10 +91,7 @@ function Active_event_control_panel({ nation }) {
     }
 
     function handle_comment(comment) {
-        set_comment((prev) => ({
-            ...prev,
-            comment: comment,
-        }));
+        set_comment(comment);
         set_comment_updated(true);
     }
 
@@ -98,13 +101,13 @@ function Active_event_control_panel({ nation }) {
 
         let res_one = true;
         if (oioo_updated) {
-            res_one = await post_one_in_one_out({ one_in_one_out: oioo.one_in_one_out, event_id: active_event.id });
+            res_one = await post_one_in_one_out({ one_in_one_out: oioo, event_id: active_event.id });
         }
 
         let res_two = true;
         if (comment_updated) {
             res_two = await update_active_event_comment({
-                comment: comment.comment,
+                comment: comment,
                 event_id: active_event.id,
             });
         }
@@ -141,7 +144,7 @@ function Active_event_control_panel({ nation }) {
         return (
             <div className="flex flex-col w-full gap-4">
                 <div className="md:h-19"></div>
-                <div className="flex flex-col gap-2 items-center justify-center">
+                <div className="flex flex-col gap-2 items-center justify-center h-full">
                     <img src="/exclamation_mark.png" alt="" style={{ width: 50 }} />
                     <p className="text-gray-400 text-sm">Så fort du aktiverar ett event uppdateras vyn</p>
                 </div>
@@ -161,7 +164,7 @@ function Active_event_control_panel({ nation }) {
                         {is_loading_ooio ? (
                             <Loader color="#2563eb" size={20} />
                         ) : (
-                            <Toggle size={32} setter={handle_one_in_one_out} value={oioo.one_in_one_out} />
+                            <Toggle size={32} setter={handle_one_in_one_out} value={oioo} />
                         )}
                     </div>
 
@@ -205,8 +208,8 @@ function Active_event_control_panel({ nation }) {
                             <input
                                 ref={comment_ref}
                                 type="text"
-                                placeholder="kön flyter på bra..."
-                                value={comment.comment}
+                                placeholder="t.ex. kön flyter på bra"
+                                value={comment}
                                 onChange={(e) => handle_comment(e.target.value)}
                                 onKeyDown={(e) => {
                                     if (e.key === "Enter") {
