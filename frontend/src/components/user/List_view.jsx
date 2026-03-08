@@ -10,7 +10,7 @@ function List_view({ nations }) {
         );
 
     return (
-        <div className="relative top-18 flex flex-col items-center gap-4 p-4 pb-20 bg-blue-50">
+        <div className="relative top-18 flex flex-col items-center gap-4 p-2 pb-20 bg-blue-50">
             {nations.map((n) => {
                 return (
                     <Nation_item
