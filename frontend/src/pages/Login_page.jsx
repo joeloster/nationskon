@@ -8,6 +8,7 @@ import Check_icon from "../icons/Check_icon.jsx";
 import X_icon from "../icons/X_icon.jsx";
 import Show_password_icon from "../icons/Show_password_icon.jsx";
 import Hide_password_icon from "../icons/Hide_password_icon.jsx";
+import Arrow_left_icon from "../icons/Arrow_left_icon.jsx";
 
 function Login_page() {
     const navigate = useNavigate();
@@ -42,20 +43,27 @@ function Login_page() {
     }
 
     return (
-        <div className="flex flex-col items-center justify-center h-svh">
+        <div className="relative flex flex-col items-center justify-center h-svh">
+            <a href="/" className="absolute top-6 left-6 flex gap-2 text-gray-600">
+                <Arrow_left_icon />
+                <p>Startsidan</p>
+            </a>
+
             <div className="flex flex-col items-center gap-12 w-full">
                 <h1 className="flex flex-col items-center">
                     <p className="text-lg">Välkommen till</p>
-                    <p className="text-blue-600 text-3xl">{BRAND}</p>
+                    <a href="/" className="text-blue-600 text-3xl">
+                        {BRAND}
+                    </a>
                 </h1>
-                <div className="flex flex-col items-center gap-2 w-full">
+                <div className="flex flex-col items-center gap-2 w-4/5 md:w-1/2">
                     <input
                         ref={input_ref_one}
                         type="text"
                         placeholder="användarnamn"
                         value={username}
                         onChange={(e) => set_username(e.target.value)}
-                        className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-2/3 md:w-1/2 outline-none focus:outline-none focus:border-gray-300 text-gray-500"
+                        className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300 text-gray-500"
                         onKeyDown={(e) => {
                             if (e.key === "Enter" && input_ref_two.current.value.length > 0) {
                                 handle_login();
@@ -64,7 +72,7 @@ function Login_page() {
                             }
                         }}
                     />
-                    <div className="flex justify-center w-2/3 md:w-1/2 relative text-gray-500">
+                    <div className="flex justify-center w-full relative text-gray-500">
                         <input
                             ref={input_ref_two}
                             type={show_password ? "text" : "password"}
@@ -81,7 +89,7 @@ function Login_page() {
                             }}
                         />
                         <button
-                            className="absolute right-4 top-1/2 -translate-y-1/2"
+                            className="absolute right-0 top-1/2 -translate-y-1/2 w-14 h-full flex items-center justify-center"
                             onClick={() => set_show_password((prev) => !prev)}
                         >
                             {show_password ? <Hide_password_icon size="20" /> : <Show_password_icon size="20" />}
@@ -90,7 +98,7 @@ function Login_page() {
 
                     <button
                         onClick={handle_login}
-                        className="bg-blue-600 text-white rounded-lg p-2 border border-gray-200 w-2/3 md:w-1/2 flex justify-center h-10"
+                        className="bg-blue-600 text-white rounded-lg p-2 border border-gray-200 w-full flex justify-center h-10"
                     >
                         {button_content}
                     </button>

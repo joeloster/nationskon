@@ -18,7 +18,7 @@ app.use(
         contentSecurityPolicy: {
             directives: {
                 ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-                "img-src": ["'self'", "tile.jawg.io"],
+                "img-src": ["'self'", "tile.jawg.io", "*.jawg.io", "data:"],
             },
         },
     }),

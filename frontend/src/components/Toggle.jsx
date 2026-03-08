@@ -52,8 +52,8 @@ export default function Toggle({ size = 44, iconA, iconB, value, setter }) {
                 <span
                     className="absolute flex items-center justify-center pointer-events-none"
                     style={{
-                        left: on ? gap + (thumb - iconSz) / 2 : trackW - thumb + gap + (thumb - iconSz) / 2 - gap,
-                        right: on ? "auto" : gap + (thumb - iconSz) / 2,
+                        left: on ? gap + (thumb - iconSz) / 2 : undefined,
+                        right: !on ? gap + (thumb - iconSz) / 2 : undefined,
                         width: iconSz,
                         height: iconSz,
                         color: "#000",

@@ -15,8 +15,6 @@ function Nation_info({ nation, type, wrapper_style }) {
     const [one_in_one_out, set_one_in_one_out] = useState({ one_in_one_out: false, updated_at: "" });
     const [comment, set_comment] = useState({ comment: "", updated_at: "" });
 
-    const address = nation.address.split(",");
-
     const times = [queue_range?.updated_at, comment?.updated_at, one_in_one_out?.updated_at]
         .filter(Boolean)
         .map((t) => new Date(t + "Z"));
@@ -80,10 +78,7 @@ function Nation_info({ nation, type, wrapper_style }) {
 
                         <div className="flex items-center gap-3 text-green-600">
                             <Map_icon size="20" />
-                            <div className="flex gap-2 text-gray-600">
-                                <span>{address[0]}</span>
-                                <span>{address[2]}</span>
-                            </div>
+                            <p className="text-gray-500">{nation.address}</p>
                         </div>
                     </div>
                 </div>
@@ -132,10 +127,7 @@ function Nation_info({ nation, type, wrapper_style }) {
                     <p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
                     <div className="flex items-center gap-3 text-green-600">
                         <Map_icon size="20" />
-                        <div className="flex gap-2 text-gray-500">
-                            <span>{address[0]}</span>
-                            <span>{address[2]}</span>
-                        </div>
+                        <p className="text-gray-500">{nation.address}</p>
                     </div>
                 </div>
             </div>

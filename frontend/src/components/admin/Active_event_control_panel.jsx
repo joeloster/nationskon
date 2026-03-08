@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 
+import Slider from "@mui/material/Slider";
+
 import load_data from "../../misc/load_data.js";
 import get_active_nation_type from "../../api/gets/get_active_nation_type.js";
 import get_event_info from "../../api/gets/get_event_info.js";
@@ -9,7 +11,6 @@ import update_active_event_comment from "../../api/patches/update_active_event_c
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
 import Event_type from "./Event_type.jsx";
 import Toggle from "../Toggle.jsx";
-import Queue_range_alt from "./Queue_range_alt.jsx";
 import Loader from "../Loader.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";
@@ -20,7 +21,8 @@ function Active_event_control_panel({ nation }) {
     const { active_event, set_active_event } = use_admin_page_context();
     const [button_content, set_button_content] = useState("Uppdatera");
 
-    const [queue_range, set_queue_range] = useState("");
+    const [initial_queue_range, set_initial_queue_range] = useState([0, 0]);
+    const [queue_range, set_queue_range] = useState([0, 0]);
     const [oioo, set_oioo] = useState({ one_in_one_out: false, updated_at: "" });
     const [comment, set_comment] = useState({});
 
@@ -53,8 +55,13 @@ function Active_event_control_panel({ nation }) {
 
             if (res.ok) {
                 const { one_in_one_out, queue_range, comment } = res.data;
+
+                const queue_range_formatted = queue_range.queue_range.replace(/\s*-\s*/g, "-");
+                const queue_range_array = queue_range_formatted.split("-").map(Number);
+
+                set_initial_queue_range(queue_range_array);
+                set_queue_range(queue_range_array);
                 set_oioo(one_in_one_out ?? { one_in_one_out: false, updated_at: "" });
-                set_queue_range(queue_range.queue_range);
                 set_comment(comment ?? { comment: "", updated_at: "" });
                 set_is_loading_ooio(false);
                 set_is_loading_comment(false);
@@ -72,8 +79,8 @@ function Active_event_control_panel({ nation }) {
         set_oioo_updated(true);
     }
 
-    function handle_queue_range(range) {
-        set_queue_range(range);
+    function handle_queue_range(event, new_value) {
+        set_queue_range(new_value);
         set_queue_range_updated(true);
     }
 
@@ -87,6 +94,7 @@ function Active_event_control_panel({ nation }) {
 
     async function handle_update() {
         set_button_content(<Loader color={"#FFFFFF"} size={20} />);
+        set_initial_queue_range(queue_range);
 
         let res_one = true;
         if (oioo_updated) {
@@ -103,7 +111,9 @@ function Active_event_control_panel({ nation }) {
 
         let res_three = true;
         if (queue_range_updated) {
-            res_three = await post_queue_range({ queue_range: queue_range, event_id: active_event.id });
+            const string_to_post = `${queue_range[0]} - ${queue_range[1]}`;
+
+            res_three = await post_queue_range({ queue_range: string_to_post, event_id: active_event.id });
         }
 
         const success = res_one && res_two && res_three;
@@ -120,20 +130,6 @@ function Active_event_control_panel({ nation }) {
         }, 600);
     }
 
-    const ranges = Array.from({ length: 8 }, (_, i) => {
-        const lower = i === 0 ? 0 : i * 20 - 10;
-        const higher = lower === 0 ? 10 : lower + 20;
-        return (
-            <Queue_range_alt
-                key={`${nation.id}-${i}`}
-                callback={handle_queue_range}
-                updated={queue_range_updated}
-                value={queue_range}
-                range={`${lower} - ${higher}`}
-            />
-        );
-    });
-
     if (is_loading_event)
         return (
             <div className="flex h-full justify-center items-center">
@@ -145,7 +141,7 @@ function Active_event_control_panel({ nation }) {
         return (
             <div className="flex flex-col w-full gap-4">
                 <div className="md:h-19"></div>
-                <div className="grow flex flex-col gap-2 items-center justify-center">
+                <div className="flex flex-col gap-2 items-center justify-center">
                     <img src="/exclamation_mark.png" alt="" style={{ width: 50 }} />
                     <p className="text-gray-400 text-sm">Så fort du aktiverar ett event uppdateras vyn</p>
                 </div>
@@ -155,10 +151,10 @@ function Active_event_control_panel({ nation }) {
     return (
         <div className="flex flex-col gap-4 w-full text-gray-700">
             <p className="flex items-center text-lg h-16">Aktivt event</p>
-            <div className="grow flex flex-col gap-2">
+            <div className="flex flex-col gap-2">
                 <Event_type event={active_event} />
 
-                <div className="grow flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-6">
+                <div className="flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-6">
                     <div className="flex items-center gap-4">
                         <p className="uppercase text-xs">En in en ut</p>
 
@@ -171,18 +167,34 @@ function Active_event_control_panel({ nation }) {
 
                     <div className="flex flex-col gap-2">
                         <div className="flex items-center justify-between">
-                            <p className="uppercase text-xs">Uppskatta personer i kön</p>
+                            <div className="flex items-center gap-4 uppercase text-xs">
+                                <p>Uppskatta personer i kön</p>
+                                <p className="text-green-700 text-sm">{`${queue_range[0]}-${queue_range[1]}`}</p>
+                            </div>
+
                             {queue_range_updated && (
                                 <button
-                                    onClick={() => set_queue_range_updated(false)}
+                                    onClick={() => {
+                                        set_queue_range_updated(false);
+                                        set_queue_range(initial_queue_range);
+                                    }}
                                     className="pr-3 text-sm text-red-800"
                                 >
                                     <Back_icon size="16" />
                                 </button>
                             )}
                         </div>
-
-                        <div className="flex flex-wrap gap-1">{ranges}</div>
+                        <div className="px-4">
+                            <Slider
+                                getAriaLabel={() => "Queue-range"}
+                                value={queue_range}
+                                onChange={handle_queue_range}
+                                min={0}
+                                max={150}
+                                sx={{ color: "#155dfc" }}
+                                step={5}
+                            />
+                        </div>
                     </div>
 
                     {is_loading_comment ? (
@@ -193,7 +205,7 @@ function Active_event_control_panel({ nation }) {
                             <input
                                 ref={comment_ref}
                                 type="text"
-                                placeholder="lägg till en kommetar"
+                                placeholder="kön flyter på bra..."
                                 value={comment.comment}
                                 onChange={(e) => handle_comment(e.target.value)}
                                 onKeyDown={(e) => {
