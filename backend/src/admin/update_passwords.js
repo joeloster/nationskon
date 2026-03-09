@@ -2,6 +2,7 @@ import bcrypt from "bcrypt";
 import resend from "../resend.js";
 import db from "../db.js";
 import generate_password from "./scripts/generate_password.js";
+import { EMAIL } from "../consts.js";
 import { DEV_EMAIL } from "../consts.js";
 
 async function update_passwords(req, res) {
