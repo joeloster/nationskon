@@ -53,7 +53,7 @@ function Nation_info({ nation, type, wrapper_style }) {
 				<div className="flex flex-col gap-6 p-4 items-start">
 					<div className="flex flex-col gap-4 w-full">
 						<div className="flex gap-6 w-full">
-							<img src={nation.logo_url} alt="" style={{ width: 70, height: 70 }} />
+							<img src={nation.logo_url} alt="" style={{ width: 50, height: 50 }} />
 							<div className="flex flex-col w-full">
 								<div className="flex justify-between items-center">
 									<p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
