@@ -11,131 +11,131 @@ import Pub_icon from "../../icons/Pub_icon.jsx";
 import Club_icon from "../../icons/Club_icon.jsx";
 
 function Nation_info({ nation, type, wrapper_style }) {
-    const [queue_range, set_queue_range] = useState({});
-    const [one_in_one_out, set_one_in_one_out] = useState({ one_in_one_out: false, updated_at: "" });
-    const [comment, set_comment] = useState({ comment: "", updated_at: "" });
+	const [queue_range, set_queue_range] = useState({});
+	const [one_in_one_out, set_one_in_one_out] = useState({ one_in_one_out: false, updated_at: "" });
+	const [comment, set_comment] = useState({ comment: "", updated_at: "" });
 
-    const times = [queue_range?.updated_at, comment?.updated_at, one_in_one_out?.updated_at]
-        .filter(Boolean)
-        .map((t) => new Date(t + "Z"));
+	const times = [queue_range?.updated_at, comment?.updated_at, one_in_one_out?.updated_at]
+		.filter(Boolean)
+		.map((t) => new Date(t + "Z"));
 
-    const activated_event_time = new Date(type?.updated_at + "Z");
+	const activated_event_time = new Date(type?.updated_at + "Z");
 
-    const latest_time = new Date(Math.max(...times, activated_event_time));
+	const latest_time = new Date(Math.max(...times, activated_event_time));
 
-    const local_time = latest_time.toLocaleString("sv-SE", {
-        timeZone: "Europe/Stockholm",
-    });
+	const local_time = latest_time.toLocaleString("sv-SE", {
+		timeZone: "Europe/Stockholm",
+	});
 
-    const update = local_time.slice(-8).slice(0, 5);
+	const update = local_time.slice(-8).slice(0, 5);
 
-    useEffect(() => {
-        async function load_event_info() {
-            if (!nation?.id || !type?.id) return;
+	useEffect(() => {
+		async function load_event_info() {
+			if (!nation?.id || !type?.id) return;
 
-            const res = await get_event_info(nation.id, type && type.id);
+			const res = await get_event_info(nation.id, type && type.id);
 
-            if (res.ok) {
-                const { one_in_one_out, queue_range, comment } = res.data;
+			if (res.ok) {
+				const { one_in_one_out, queue_range, comment } = res.data;
 
-                set_one_in_one_out(one_in_one_out ?? { one_in_one_out: false, updated_at: "" });
-                set_queue_range(queue_range ?? {});
-                set_comment(comment ?? { comment: "", updated_at: "" });
-            }
-        }
+				set_one_in_one_out(one_in_one_out ?? { one_in_one_out: false, updated_at: "" });
+				set_queue_range(queue_range ?? {});
+				set_comment(comment ?? { comment: "", updated_at: "" });
+			}
+		}
 
-        load_event_info();
-    }, [nation?.id, type?.id]);
+		load_event_info();
+	}, [nation?.id, type?.id]);
 
-    if (type) {
-        return (
-            <div className={wrapper_style + " overflow-y-auto"}>
-                <div className="flex flex-col gap-6 p-4 items-start">
-                    <div className="flex flex-col gap-4 w-full">
-                        <div className="flex gap-6 w-full">
-                            <img src={nation.logo_url} alt="" style={{ width: 70, height: 70 }} />
-                            <div className="flex flex-col w-full">
-                                <div className="flex justify-between items-center">
-                                    <p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
+	if (type) {
+		return (
+			<div className={wrapper_style + " overflow-y-auto"}>
+				<div className="flex flex-col gap-6 p-4 items-start">
+					<div className="flex flex-col gap-4 w-full">
+						<div className="flex gap-6 w-full">
+							<img src={nation.logo_url} alt="" style={{ width: 70, height: 70 }} />
+							<div className="flex flex-col w-full">
+								<div className="flex justify-between items-center">
+									<p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
 
-                                    <div className="rounded-full bg-green-50 border border-gray-100 py-0.5 px-3 text-green-600 text-sm">
-                                        aktiv
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-2 text-gray-600">
-                                    {type.type === "pub" ? <Pub_icon size="18" /> : <Club_icon size="18" />}
-                                    <p className="break-all">{type.name}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+									<div className="rounded-full bg-green-50 border border-gray-100 py-0.5 px-3 text-green-600 text-sm">
+										aktiv
+									</div>
+								</div>
+								<div className="flex items-center gap-2 text-gray-600">
+									{type.type === "pub" ? <Pub_icon size="18" /> : <Club_icon size="18" />}
+									<p className="break-all">{type.name}</p>
+								</div>
+							</div>
+						</div>
+					</div>
 
-                    <div className="flex flex-col gap-1 w-full">
-                        <div className="flex items-center gap-3 text-green-600">
-                            <Clock_icon size="20" />
-                            <p className="text-gray-600">{type.open_hours}</p>
-                        </div>
+					<div className="flex flex-col gap-1 w-full">
+						<div className="flex items-center gap-3 text-green-600">
+							<Clock_icon size="20" />
+							<p className="text-gray-500">{type.open_hours}</p>
+						</div>
 
-                        <div className="flex items-center gap-3 text-green-600">
-                            <Map_icon size="20" />
-                            <p className="text-gray-500">{nation.address}</p>
-                        </div>
-                    </div>
-                </div>
+						<div className="flex items-center gap-3 text-green-600">
+							<Map_icon size="20" />
+							<p className="text-gray-500">{nation.address}</p>
+						</div>
+					</div>
+				</div>
 
-                <div className="flex flex-col gap-4 p-4">
-                    <div className="flex items-center gap-2">
-                        {queue_range.queue_range ? (
-                            <Time_table_item queue_range={queue_range} />
-                        ) : (
-                            <p className="text-lg">Ingen registrerad längd på kön</p>
-                        )}
-                        {one_in_one_out.one_in_one_out && (
-                            <div className="flex gap-4 items-center rounded-full bg-red-50 py-0.5 px-3 text-red-500 w-fit">
-                                <One_in_one_out_icon size="22" />
-                                <p className="text-lg">En in en ut</p>
-                            </div>
-                        )}
-                    </div>
+				<div className="flex flex-col gap-4 p-4">
+					<div className="flex items-center gap-2">
+						{queue_range.queue_range ? (
+							<Time_table_item queue_range={queue_range} />
+						) : (
+							<p className="text-lg">Ingen registrerad längd på kön</p>
+						)}
+						{one_in_one_out.one_in_one_out && (
+							<div className="flex gap-4 items-center rounded-full bg-red-50 py-0.5 px-3 text-red-500 w-fit">
+								<One_in_one_out_icon size="22" />
+								<p className="text-lg">En in en ut</p>
+							</div>
+						)}
+					</div>
 
-                    {comment.comment !== "" && (
-                        <div className="flex items-start gap-4 px-2">
-                            <div className="pt-0.5">
-                                <Comment_icon size="24" />
-                            </div>
+					{comment.comment !== "" && (
+						<div className="flex items-start gap-4 px-2">
+							<div className="pt-0.5">
+								<Comment_icon size="24" />
+							</div>
 
-                            <p className="text-lg break-all">{comment.comment}</p>
-                        </div>
-                    )}
-                    {update && (
-                        <div className="flex gap-3 text-sm text-gray-500 px-2">
-                            <p>Uppdaterad</p>
-                            {update}
-                        </div>
-                    )}
-                </div>
-            </div>
-        );
-    }
+							<p className="text-lg break-all">{comment.comment}</p>
+						</div>
+					)}
+					{update && (
+						<div className="flex gap-3 text-sm text-gray-500 px-2">
+							<p>Uppdaterad</p>
+							{update}
+						</div>
+					)}
+				</div>
+			</div>
+		);
+	}
 
-    return (
-        <div className={wrapper_style}>
-            <div className="flex gap-6 p-4 items-center">
-                <img src={nation.logo_url} alt="" style={{ width: 50, height: 50 }} />
-                <div className="flex flex-col gap-2">
-                    <p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
-                    <div className="flex items-center gap-3 text-green-600">
-                        <Map_icon size="20" />
-                        <p className="text-gray-500">{nation.address}</p>
-                    </div>
-                </div>
-            </div>
-            <div className="grow flex flex-col gap-1 items-center justify-center pt-6">
-                <No_event_icon size="30" />
-                <p>Inget aktivt event</p>
-            </div>
-        </div>
-    );
+	return (
+		<div className={wrapper_style}>
+			<div className="flex gap-6 p-4 items-center">
+				<img src={nation.logo_url} alt="" style={{ width: 50, height: 50 }} />
+				<div className="flex flex-col gap-2">
+					<p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
+					<div className="flex items-center gap-3 text-green-600">
+						<Map_icon size="20" />
+						<p className="text-gray-500">{nation.address}</p>
+					</div>
+				</div>
+			</div>
+			<div className="grow flex flex-col gap-1 items-center justify-center pt-6">
+				<No_event_icon size="30" />
+				<p>Inget aktivt event</p>
+			</div>
+		</div>
+	);
 }
 
 export default Nation_info;
