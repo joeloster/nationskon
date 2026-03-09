@@ -5,6 +5,7 @@ import post_logout from "../../api/posts/post_logout.js";
 import { BRAND } from "../../misc/consts.js";
 import Check_icon from "../../icons/Check_icon.jsx";
 import X_icon from "../../icons/X_icon.jsx";
+import Logout_icon from "../../icons/Logout_icon.jsx";
 import Loader from "../Loader.jsx";
 
 function Admin_header() {
@@ -39,16 +40,16 @@ function Admin_header() {
     }
 
     return (
-        <div className="sticky top-0 z-10 flex items-baseline justify-between p-4 text-blue-600 bg-white">
+        <div className="sticky top-0 z-10 flex justify-between p-4 text-blue-600 bg-white">
             <p className="text-3xl font-bold">
                 {BRAND} <span className="text-xl font-light">- admin</span>
             </p>
             {!logout_step ? (
-                <button onClick={next_step} className="text-gray-600 flex justify-center w-20">
-                    Logga ut
+                <button onClick={next_step} className="text-gray-600 flex justify-center pt-2">
+                    <Logout_icon />
                 </button>
             ) : (
-                <button onClick={handle_logout} className="text-red-800 flex justify-center w-20">
+                <button onClick={handle_logout} className="text-red-800 flex justify-center pt-2">
                     {button_content}
                 </button>
             )}
