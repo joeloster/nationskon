@@ -113,7 +113,7 @@ function Active_event_control_panel({ nation }) {
 
 		let res_three = true;
 		if (queue_range_updated) {
-			const string_to_post = `${queue_range[0]} - ${queue_range[1]}`;
+			const string_to_post = `${to10[0]} - ${to10[1]}`;
 
 			res_three = await post_queue_range({ queue_range: string_to_post, event_id: active_event.id });
 		}
