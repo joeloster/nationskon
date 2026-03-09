@@ -85,11 +85,7 @@ function Nation_info({ nation, type, wrapper_style }) {
 
 				<div className="flex flex-col gap-4 p-4">
 					<div className="flex items-center gap-2">
-						{queue_range.queue_range ? (
-							<Time_table_item queue_range={queue_range} />
-						) : (
-							<p className="text-lg">Ingen registrerad längd på kön</p>
-						)}
+						{queue_range.queue_range && <Time_table_item queue_range={queue_range} />}
 						{one_in_one_out.one_in_one_out && (
 							<div className="flex gap-4 items-center rounded-full bg-red-50 py-0.5 px-3 text-red-500 w-fit">
 								<One_in_one_out_icon size="22" />
@@ -97,6 +93,10 @@ function Nation_info({ nation, type, wrapper_style }) {
 							</div>
 						)}
 					</div>
+
+					{!queue_range.queue_range && !one_in_one_out.one_in_one_out && (
+						<p className="px-2 text-gray-500">Ingen registrerad uppskattning av köläget</p>
+					)}
 
 					{comment.comment !== "" && (
 						<div className="flex items-start gap-4 px-2">

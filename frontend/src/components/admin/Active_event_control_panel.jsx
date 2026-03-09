@@ -35,6 +35,8 @@ function Active_event_control_panel({ nation }) {
 
 	const values_updated = queue_range_updated || oioo_updated || comment_updated;
 
+	const to10 = [Math.floor(queue_range[0] / 10) * 10, Math.floor(queue_range[1] / 10) * 10];
+
 	useEffect(() => {
 		if (!nation?.id) return;
 
@@ -111,12 +113,13 @@ function Active_event_control_panel({ nation }) {
 			});
 		}
 
-		let res_three = true;
-		if (queue_range_updated) {
-			const string_to_post = `${to10[0]} - ${to10[1]}`;
+		let string_to_post = `${to10[0]} - ${to10[1]}`;
 
-			res_three = await post_queue_range({ queue_range: string_to_post, event_id: active_event.id });
+		if (to10[0] === to10[1]) {
+			string_to_post = `${to10[0]} - ${to10[1] + 10}`;
 		}
+
+		const res_three = await post_queue_range({ queue_range: string_to_post, event_id: active_event.id });
 
 		const success = res_one && res_two && res_three;
 		const message = success ? <Check_icon /> : <X_icon />;
@@ -149,8 +152,6 @@ function Active_event_control_panel({ nation }) {
 				</div>
 			</div>
 		);
-
-	const to10 = [Math.floor(queue_range[0] / 10) * 10, Math.floor(queue_range[1] / 10) * 10];
 
 	return (
 		<div className="flex flex-col gap-4 w-full text-gray-700">
