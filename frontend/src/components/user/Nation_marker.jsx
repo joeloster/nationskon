@@ -17,11 +17,7 @@ function Nation_marker({ nation, onclick, unlock_map }) {
 	}, [nation.id]);
 
 	const icon = generate_logo(
-		nation_type.type
-			? nation_type.type === "pub"
-				? "/pin-bar-red.png"
-				: "/pin-klubb-red.png"
-			: "/pin-nothing.png",
+		nation_type.type ? (nation_type.type === "pub" ? "/pins/bar.png" : "/pins/klubb.png") : "/pins/nation.png",
 	);
 
 	return (

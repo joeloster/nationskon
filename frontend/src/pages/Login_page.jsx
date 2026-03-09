@@ -2,7 +2,6 @@ import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import post_login from "../api/posts/post_login.js";
-import { BRAND } from "../misc/consts.js";
 import Loader from "../components/Loader.jsx";
 import Check_icon from "../icons/Check_icon.jsx";
 import X_icon from "../icons/X_icon.jsx";
@@ -50,12 +49,8 @@ function Login_page() {
 			</a>
 
 			<div className="flex flex-col items-center gap-12 w-full">
-				<h1 className="flex flex-col items-center">
-					<p className="text-lg text-gray-600">Välkommen till</p>
-					<a href="/" className="text-blue-600 text-3xl">
-						{BRAND}
-					</a>
-				</h1>
+				<img src={`/logo.png`} className="w-32 h-32 aspect-square" />
+
 				<div className="flex flex-col items-center gap-6 w-4/5 md:w-1/2">
 					<div className="w-full flex flex-col gap-1">
 						<p className="text-gray-600">Användarnamn</p>
