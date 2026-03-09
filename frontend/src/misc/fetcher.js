@@ -1,6 +1,3 @@
-import { DEV } from "./consts.js";
-import { DEV_BASE_URL } from "./consts.js";
-
 async function fetcher(endpoint, method = "GET", body) {
 	try {
 		const settings = {
