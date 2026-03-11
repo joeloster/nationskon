@@ -4,7 +4,7 @@ import update_passwords from "../admin/update_passwords.js";
 import update_single_password from "../admin/update_single_password.js";
 import create_nation from "../admin/create_nation.js";
 import create_admin from "../admin/create_admin.js";
-import get_event_logs from "../admin/get_logs.js";
+import get_event_logs from "../admin/get_event_logs.js";
 import get_all_nation_types from "../funcs/api/gets/get_all_nation_types.js";
 import get_nations from "../admin/get_nations.js";
 import get_admins from "../admin/get_admins.js";

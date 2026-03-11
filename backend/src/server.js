@@ -14,14 +14,14 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use(
-    helmet({
-        contentSecurityPolicy: {
-            directives: {
-                ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-                "img-src": ["'self'", "tile.jawg.io", "*.jawg.io", "data:"],
-            },
-        },
-    }),
+	helmet({
+		contentSecurityPolicy: {
+			directives: {
+				...helmet.contentSecurityPolicy.getDefaultDirectives(),
+				"img-src": ["'self'", "tile.jawg.io", "*.jawg.io", "data:"],
+			},
+		},
+	}),
 );
 
 app.set("trust proxy", 1);
@@ -30,7 +30,7 @@ app.use("/api", router);
 
 app.use(express.static(dist_path));
 app.get("/{*path}", (req, res) => {
-    res.sendFile(path.join(dist_path, "index.html"));
+	res.sendFile(path.join(dist_path, "index.html"));
 });
 
 app.listen(3039, "127.0.0.1");
