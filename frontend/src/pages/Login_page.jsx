@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import post_login from "../api/posts/post_login.js";
@@ -40,6 +40,10 @@ function Login_page() {
 			}, 300);
 		}, 600);
 	}
+
+	useEffect(() => {
+		document.body.style.background = "#eff6ff";
+	}, []);
 
 	return (
 		<div className="relative flex flex-col items-center justify-center h-svh">

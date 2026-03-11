@@ -1,7 +1,12 @@
+import { useEffect } from "react";
 import Loader from "../Loader.jsx";
 import Nation_item from "./Nation_item.jsx";
 
 function List_view({ nations }) {
+	useEffect(() => {
+		document.body.style.background = "#eff6ff";
+	}, []);
+
 	if (nations.length < 1)
 		return (
 			<div className="flex h-full justify-center items-center">

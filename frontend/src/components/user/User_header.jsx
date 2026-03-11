@@ -1,4 +1,3 @@
-import { BRAND } from "../../misc/consts.js";
 import { use_user_page_context } from "../../contexts/User_page_context.jsx";
 import Login_icon from "../../icons/Login_icon.jsx";
 

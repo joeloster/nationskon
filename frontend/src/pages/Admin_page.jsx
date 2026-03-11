@@ -11,6 +11,9 @@ function Admin_page() {
 	const [is_loading, set_is_loading] = useState(true);
 
 	useEffect(() => {
+		document.body.style.background = "#ffffff";
+	}, []);
+	useEffect(() => {
 		load_data({ getter: get_nation, setter: set_nation, loader: set_is_loading });
 	}, []);
 

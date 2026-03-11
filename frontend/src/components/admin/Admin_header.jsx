@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import post_logout from "../../api/posts/post_logout.js";
-import { BRAND } from "../../misc/consts.js";
 import Check_icon from "../../icons/Check_icon.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Logout_icon from "../../icons/Logout_icon.jsx";
@@ -46,11 +45,11 @@ function Admin_header() {
 				<span className="text-xl font-light">admin</span>
 			</p>
 			{!logout_step ? (
-				<button onClick={next_step} className="text-gray-600 flex justify-center pt-2">
+				<button onClick={next_step} className="text-blue-600 flex justify-center pt-3">
 					<Logout_icon />
 				</button>
 			) : (
-				<button onClick={handle_logout} className="text-red-800 flex justify-center pt-2">
+				<button onClick={handle_logout} className="text-red-800 flex justify-center pt-3">
 					{button_content}
 				</button>
 			)}
