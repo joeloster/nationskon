@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 import post_nation_type from "../../api/posts/post_nation_type.js";
 import Loader from "../Loader.jsx";
@@ -9,6 +9,7 @@ import Club_icon from "../../icons/Club_icon.jsx";
 import Time_range_picker from "./Time_range_picker.jsx";
 
 function Create_event_panel({ callback }) {
+	const create_event_button_ref = useRef(null);
 	const [event_name, set_event_name] = useState("");
 	const [event_type, set_event_type] = useState("");
 	const [event_open_hours, set_event_open_hours] = useState("");
@@ -45,6 +46,9 @@ function Create_event_panel({ callback }) {
 	useEffect(() => {
 		set_event_open_hours(`${start_hour}.${start_min} - ${end_hour}.${end_min}`);
 	}, [start_hour, start_min, end_hour, end_min]);
+	useEffect(() => {
+		create_event_button_ref.current.scrollIntoView({ behavior: "smooth" });
+	}, []);
 
 	function Type_alt({ type, type_img }) {
 		return (
@@ -91,6 +95,7 @@ function Create_event_panel({ callback }) {
 			/>
 
 			<button
+				ref={create_event_button_ref}
 				disabled={is_disabled}
 				className="flex justify-center items-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50 h-10"
 				onClick={() => create_event()}
