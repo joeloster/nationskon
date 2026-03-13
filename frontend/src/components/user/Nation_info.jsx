@@ -100,10 +100,10 @@ function Nation_info({ nation, type, wrapper_style }) {
 						)}
 					</div>
 					{!queue_range.queue_range && !one_in_one_out.one_in_one_out && (
-						<p className="px-2 text-gray-500">Ingen registrerad uppskattning av köläget</p>
+						<p className="px-2 text-gray-500 text-sm">Ingen registrerad uppskattning av köläget</p>
 					)}
 					{comment.comment !== "" && (
-						<div className="flex items-start gap-4 px-2">
+						<div className="flex items-start gap-4 px-2 text-gray-500">
 							<div className="pt-0.5">
 								<Comment_icon size="24" />
 							</div>

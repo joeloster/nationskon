@@ -41,7 +41,9 @@ function Admin_header() {
 	return (
 		<div className="sticky top-0 z-10 flex justify-between p-4 text-blue-600 bg-white">
 			<p className="text-3xl font-bold flex items-center gap-4">
-				<img src="/logo.png" alt="" className="md:w-16 md:h-16 w-12 h-12" />
+				<a href="/">
+					<img src="/logo.png" alt="" className="md:w-16 md:h-16 w-12 h-12" />
+				</a>
 				<span className="text-xl font-light">admin</span>
 			</p>
 			{!logout_step ? (
