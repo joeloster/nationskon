@@ -14,14 +14,14 @@ function get_event_logs(req, res) {
 			return res.status(400).json({ message: "Invalid table" });
 		}
 
-		let params = [nation_id, event_id];
+		const params = [nation_id, event_id];
 		let query = `
             SELECT * FROM ${table}
             WHERE nation_id = ?
             AND nation_type_id = ?
         `;
 
-		if (between_hours) {
+		if (between_hours === "true") {
 			if (!from_time || !to_time) {
 				return res.status(400).json({ message: "Invalid arguments" });
 			}
@@ -36,12 +36,12 @@ function get_event_logs(req, res) {
 			params.push(from_time, to_time);
 		} else {
 			if (from_date) {
-				query += `AND datetime(updated_at, + '1 hour') >= ?`;
+				query += ` AND datetime(updated_at, '+1 hour') >= ?`;
 				params.push(from_date);
 			}
 
 			if (to_date) {
-				query += `AND datetime(updated_at, + '1 hour') <= ?`;
+				query += ` AND datetime(updated_at, '+1 hour') <= ?`;
 				params.push(to_date);
 			}
 		}
