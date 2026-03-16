@@ -25,9 +25,7 @@ function get_event_logs(req, res) {
 			if (!from_time || !to_time) {
 				return res.status(400).json({ message: "Invalid arguments" });
 			}
-			console.log(from_time);
-			console.log(to_time);
-			console.log("hej");
+
 			query += `
 				AND time(updated_at, '+1 hour') 
 				BETWEEN ?

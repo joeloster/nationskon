@@ -82,7 +82,6 @@ function Map_view({ nations, set_hidden_nav }) {
 					height: "100%",
 					width: "100%",
 					zIndex: 2,
-					borderRadius: "6px",
 					backgroundColor: "#f1ede8",
 				}}
 			>
