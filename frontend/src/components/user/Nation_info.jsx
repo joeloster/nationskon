@@ -53,7 +53,7 @@ function Nation_info({ nation, type, wrapper_style }) {
 				<div className="flex flex-col gap-6 p-4 items-start">
 					<div className="flex flex-col gap-4 w-full">
 						<div className="flex gap-6 w-full">
-							<img src={`/nationer/${nation.logo_url}`} alt="" style={{ width: 70, height: 70 }} />
+							<img src={`/nationer/${nation.logo_url}`} alt="" style={{ width: 60, height: 60 }} />
 							<div className="flex flex-col w-full">
 								<div className="flex justify-between items-center">
 									<p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
@@ -84,6 +84,12 @@ function Nation_info({ nation, type, wrapper_style }) {
 				</div>
 
 				<div className="flex flex-col gap-4 p-4">
+					{update && (
+						<div className="flex gap-3 text-sm text-gray-500 px-2">
+							<p>Uppdaterad</p>
+							{update}
+						</div>
+					)}
 					<div className="flex items-center gap-2">
 						{queue_range.queue_range && <Time_table_item queue_range={queue_range} />}
 						{one_in_one_out.one_in_one_out && (
@@ -93,24 +99,16 @@ function Nation_info({ nation, type, wrapper_style }) {
 							</div>
 						)}
 					</div>
-
 					{!queue_range.queue_range && !one_in_one_out.one_in_one_out && (
-						<p className="px-2 text-gray-500">Ingen registrerad uppskattning av köläget</p>
+						<p className="px-2 text-gray-500 text-sm">Ingen registrerad uppskattning av köläget</p>
 					)}
-
 					{comment.comment !== "" && (
-						<div className="flex items-start gap-4 px-2">
+						<div className="flex items-start gap-4 px-2 text-gray-500">
 							<div className="pt-0.5">
 								<Comment_icon size="24" />
 							</div>
 
 							<p className="text-lg break-all">{comment.comment}</p>
-						</div>
-					)}
-					{update && (
-						<div className="flex gap-3 text-sm text-gray-500 px-2">
-							<p>Uppdaterad</p>
-							{update}
 						</div>
 					)}
 				</div>
@@ -121,7 +119,7 @@ function Nation_info({ nation, type, wrapper_style }) {
 	return (
 		<div className={wrapper_style}>
 			<div className="flex gap-6 p-4 items-center">
-				<img src={`/nationer/${nation.logo_url}`} alt="" style={{ width: 50, height: 50 }} />
+				<img src={`/nationer/${nation.logo_url}`} alt="" style={{ width: 60, height: 60 }} />
 				<div className="flex flex-col gap-2">
 					<p className="text-xl md:text-2xl font-semibold">{nation.name}</p>
 					<div className="flex items-center gap-3 text-green-600">

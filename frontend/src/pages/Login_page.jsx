@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import post_login from "../api/posts/post_login.js";
@@ -41,6 +41,10 @@ function Login_page() {
 		}, 600);
 	}
 
+	useEffect(() => {
+		document.body.style.background = "#eff6ff";
+	}, []);
+
 	return (
 		<div className="relative flex flex-col items-center justify-center h-svh">
 			<a href="/" className="absolute top-6 left-6 flex gap-2 text-gray-600">
@@ -49,7 +53,9 @@ function Login_page() {
 			</a>
 
 			<div className="flex flex-col items-center gap-12 w-full">
-				<img src={`/logo.png`} className="w-32 h-32 aspect-square" />
+				<a href="/">
+					<img src={`/logo.png`} className="w-32 h-32 aspect-square" />
+				</a>
 
 				<div className="flex flex-col items-center gap-6 w-4/5 md:w-1/2">
 					<div className="w-full flex flex-col gap-1">

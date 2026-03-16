@@ -7,33 +7,6 @@ button {
 html,
 body {
 	font-family: fonten;
-	background-color: #eff6ff;
-}
-
-.popup .leaflet-popup-content-wrapper {
-	width: 98svw;
-	max-width: 650px;
-	height: auto !important;
-	padding: 16px;
-	margin: 0;
-	font-family: fonten;
-}
-
-.popup .leaflet-popup-content {
-	width: 100% !important;
-	height: auto !important;
-	margin: 0 !important;
-	padding: 0;
-	display: flex;
-	flex-direction: column;
-}
-
-.popup .leaflet-popup-content * {
-	margin: 0;
-}
-
-.leaflet-popup-tip-container {
-	display: none;
 }
 
 @font-face {

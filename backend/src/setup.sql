@@ -17,7 +17,7 @@ CREATE TABLE nations (
 
 CREATE TABLE admins (
     id TEXT PRIMARY KEY,
-    email TEXT NOT NULL UNIQUE,
+    email TEXT NOT NULL,
     username TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     nation_id TEXT NOT NULL,

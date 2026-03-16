@@ -13,32 +13,32 @@ import Protected_routes from "./Protected_routes.jsx";
 import Layout from "./components/Layout.jsx";
 
 function Router() {
-    return (
-        <BrowserRouter>
-            <Routes>
-                <Route
-                    path="/"
-                    element={
-                        <User_page_context_provider>
-                            <Layout header={<User_header />} main={<User_page />} />
-                        </User_page_context_provider>
-                    }
-                />
-                <Route path="/login" element={<Login_page />} />
-                <Route
-                    path="/admin"
-                    element={
-                        <Protected_routes>
-                            <Admin_page_context_provider>
-                                <Layout header={<Admin_header />} main={<Admin_page />} center_main={true} />
-                            </Admin_page_context_provider>
-                        </Protected_routes>
-                    }
-                />
-                <Route path="*" element={<Not_found_page />} />
-            </Routes>
-        </BrowserRouter>
-    );
+	return (
+		<BrowserRouter>
+			<Routes>
+				<Route
+					path="/"
+					element={
+						<User_page_context_provider>
+							<Layout header={<User_header />} main={<User_page />} />
+						</User_page_context_provider>
+					}
+				/>
+				<Route path="/login" element={<Login_page />} />
+				<Route
+					path="/admin"
+					element={
+						<Protected_routes>
+							<Admin_page_context_provider>
+								<Layout header={<Admin_header />} main={<Admin_page />} center_main={true} />
+							</Admin_page_context_provider>
+						</Protected_routes>
+					}
+				/>
+				<Route path="*" element={<Not_found_page />} />
+			</Routes>
+		</BrowserRouter>
+	);
 }
 
 export default Router;

@@ -37,15 +37,15 @@ export default function Droppy({ nation, on_close }) {
 	return (
 		<div
 			ref={droppy_ref}
-			className={`absolute bottom-0 z-10 left-1/2 -translate-x-1/2 h-100! rounded-t-2xl w-full max-w-160 bg-white
-					transition-transform duration-300 ease-out
+			className={`fixed bottom-0 z-10 left-1/2 -translate-x-1/2 h-85! rounded-t-2xl w-full max-w-160 bg-white
+					transition-transform duration-300 ease-out flex flex-col
 					${visible ? "translate-y-0" : "translate-y-full"}`}
 		>
-			<div className="flex flex-col gap-2">
+			<div className="overflow-y-auto">
 				<Nation_info
 					nation={nation}
 					type={nation_type.type ? nation_type : undefined}
-					wrapper_style="flex flex-col gap-2 text-gray-700 max-h-100"
+					wrapper_style="flex flex-col gap-2 text-gray-700"
 				/>
 			</div>
 		</div>
