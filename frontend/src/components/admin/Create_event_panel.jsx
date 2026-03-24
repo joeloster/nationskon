@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 
 import post_nation_type from "../../api/posts/post_nation_type.js";
+import scroll_to_segment from "../../misc/scroll_to_segment.js";
 import Loader from "../Loader.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";
@@ -10,7 +11,8 @@ import Lunch_icon from "../../icons/Lunch_icon.jsx";
 import Time_range_picker from "./Time_range_picker.jsx";
 
 function Create_event_panel({ callback }) {
-	const create_event_button_ref = useRef(null);
+	const upper_bound_ref = useRef(null);
+	const lower_bound_ref = useRef(null);
 	const [event_name, set_event_name] = useState("");
 	const [event_type, set_event_type] = useState("");
 	const [event_open_hours, set_event_open_hours] = useState("");
@@ -47,8 +49,9 @@ function Create_event_panel({ callback }) {
 	useEffect(() => {
 		set_event_open_hours(`${start_hour}.${start_min} - ${end_hour}.${end_min}`);
 	}, [start_hour, start_min, end_hour, end_min]);
+
 	useEffect(() => {
-		create_event_button_ref.current.scrollIntoView({ behavior: "smooth" });
+		scroll_to_segment(upper_bound_ref, lower_bound_ref);
 	}, []);
 
 	function Type_alt({ type, type_img }) {
@@ -76,13 +79,15 @@ function Create_event_panel({ callback }) {
 	return (
 		<div className="flex flex-col gap-6 p-2 text-gray-700">
 			<div className="w-full flex flex-col gap-1">
-				<p className="text-xs uppercase pl-1">Eventnamn</p>
+				<p ref={upper_bound_ref} className="text-xs uppercase pl-1">
+					Eventnamn
+				</p>
 				<input
 					value={event_name}
 					onChange={(e) => set_event_name(e.target.value)}
 					placeholder="namn"
 					type="text"
-					className="border border-gray-200 rounded-lg text-sm p-2 bg-gray-50 text-gray-500 outline-none focus:outline-none focus:border-gray-300 placeholder:text-xs w-full"
+					className="border border-gray-200 rounded-lg text-base p-2 bg-gray-50 text-gray-500 outline-none focus:outline-none focus:border-gray-300 placeholder:text-base w-full"
 				/>
 			</div>
 
@@ -107,7 +112,7 @@ function Create_event_panel({ callback }) {
 			/>
 
 			<button
-				ref={create_event_button_ref}
+				ref={lower_bound_ref}
 				disabled={is_disabled}
 				className="flex justify-center items-center p-2 bg-blue-600 text-white rounded-lg disabled:opacity-50 h-10"
 				onClick={() => create_event()}

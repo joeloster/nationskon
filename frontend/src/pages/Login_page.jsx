@@ -66,7 +66,7 @@ function Login_page() {
 							placeholder="t.ex. Lunds-nation"
 							value={username}
 							onChange={(e) => set_username(e.target.value)}
-							className="bg-gray-50 rounded-lg p-2 border border-gray-200 outline-none focus:outline-none focus:border-gray-300 text-gray-500"
+							className="bg-gray-50 rounded-lg p-2 border border-gray-200 outline-none focus:outline-none focus:border-gray-300 text-gray-500 text-base placeholder:text-base"
 							onKeyDown={(e) => {
 								if (e.key === "Enter" && input_ref_two.current.value.length > 0) {
 									handle_login();
@@ -86,7 +86,7 @@ function Login_page() {
 								placeholder="t.ex. 04x5ha"
 								value={password}
 								onChange={(e) => set_password(e.target.value)}
-								className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300"
+								className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300 text-base placeholder:text-base"
 								onKeyDown={(e) => {
 									if (e.key === "Enter" && input_ref_one.current.value.length > 0) {
 										handle_login();

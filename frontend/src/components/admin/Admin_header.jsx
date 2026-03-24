@@ -39,7 +39,7 @@ function Admin_header() {
 	}
 
 	return (
-		<div className="sticky top-0 z-10 flex justify-between p-4 text-blue-600 bg-white">
+		<div className="sticky top-0 z-10 flex justify-between px-4 py-2 text-blue-600 bg-white">
 			<p className="text-3xl font-bold flex items-center gap-4">
 				<a href="/">
 					<img src="/logo.png" alt="" className="md:w-16 md:h-16 w-12 h-12" />

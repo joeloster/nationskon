@@ -25,7 +25,7 @@ function Admin_page() {
 		);
 
 	return (
-		<div className="p-2 md:p-4 flex flex-col gap-4 h-full w-full bg-white">
+		<div className="p-2 md:p-4 flex flex-col gap-2 h-full w-full bg-white">
 			{nation.name ? (
 				<div className="flex items-center gap-6 px-1.25">
 					<img src={`/nationer/${nation.logo_url}`} alt="" style={{ width: 55, height: 55 }} />
@@ -35,11 +35,11 @@ function Admin_page() {
 				<Loader color="#2563eb" size={20} />
 			)}
 
-			<div className="grid md:grid-cols-2 gap-4 h-full w-full">
-				<div className="flex justify-center p-2 bg-blue-50 rounded-lg">
+			<div className="grid md:grid-cols-2 gap-4 w-full items-start">
+				<div className="flex justify-center p-2 bg-blue-50 rounded-lg min-h-[calc(50dvh-5.5rem)] md:min-h-[calc(100dvh-11rem)]">
 					<Active_event_control_panel nation={nation} />
 				</div>
-				<div className="flex justify-center p-2 bg-blue-50 rounded-lg">
+				<div className="flex justify-center p-2 bg-blue-50 rounded-lg min-h-[calc(50dvh-5.5rem)] md:min-h-[calc(100dvh-11rem)]">
 					<Events nation={nation} />
 				</div>
 			</div>

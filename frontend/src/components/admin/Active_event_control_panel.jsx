@@ -244,8 +244,8 @@ function Active_event_control_panel({ nation }) {
 								)}
 							</div>
 							{show_reset_button_with_ooio_inc && (
-								<button onClick={() => reset_changes()} className="pr-3 text-sm text-red-800">
-									<Back_icon size="16" />
+								<button onClick={() => reset_changes()} className="pr-3 text-red-800">
+									<Back_icon size="20" />
 								</button>
 							)}
 						</div>
@@ -261,8 +261,8 @@ function Active_event_control_panel({ nation }) {
 							</div>
 
 							{show_reset_button_with_tai_inc && (
-								<button onClick={() => reset_changes()} className="pr-3 text-sm text-red-800">
-									<Back_icon size="16" />
+								<button onClick={() => reset_changes()} className="pr-3 text-red-800">
+									<Back_icon size="20" />
 								</button>
 							)}
 						</div>
@@ -312,7 +312,7 @@ function Active_event_control_panel({ nation }) {
 										comment_ref.current.blur();
 									}
 								}}
-								className="w-full p-2 rounded-lg bg-gray-100 border border-gray-200 outline-none focus:outline-none focus:border-gray-300 placeholder:text-xs text-sm text-gray-500"
+								className="w-full p-2 rounded-lg bg-gray-100 border border-gray-200 outline-none focus:outline-none focus:border-gray-300 placeholder:text-base text-base text-gray-500"
 							/>
 						</div>
 					)}

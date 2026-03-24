@@ -115,10 +115,9 @@ function Nation_info({ nation, type, wrapper_style }) {
 
 				<div className="flex flex-col gap-4 p-4">
 					{updated_at && (
-						<div className="flex gap-3 text-sm text-gray-500 px-2">
-							<p>Uppdaterad</p>
-							{updated_at}
-						</div>
+						<p className="text-sm text-gray-500 px-1">
+							Uppdaterad <span>{updated_at}</span>
+						</p>
 					)}
 					<div className="flex items-center gap-2">
 						{queue_range.queue_range && <Time_table_item queue_range={queue_range.queue_range} />}
@@ -141,12 +140,10 @@ function Nation_info({ nation, type, wrapper_style }) {
 					{no_updates_text()}
 
 					{comment.comment !== "" && (
-						<div className="flex items-start gap-4 px-2 text-gray-500">
-							<div className="pt-0.5">
-								<Comment_icon size="24" />
-							</div>
+						<div className="flex items-center gap-2 px-1 text-gray-500">
+							<Comment_icon size="24" />
 
-							<p className="text-lg break-all">{comment.comment}</p>
+							<p className="break-all">{comment.comment}</p>
 						</div>
 					)}
 				</div>
