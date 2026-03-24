@@ -15,7 +15,7 @@ function Footer({ observer_ref }) {
 				</p>
 				<p>
 					Stämmer inte prognosen? Rapportera gärna under aktuellt event. Tillsammans ser vi till att nyttja
-					vår tid inne på nationerna.
+					vår tid INNE på nationerna.
 				</p>
 				<div className="flex items-center gap-2">
 					<Mail_icon size="16" />

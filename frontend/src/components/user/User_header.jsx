@@ -8,7 +8,9 @@ function User_header() {
 		<div
 			className={`flex justify-between items-center fixed top-0 w-full z-10 p-4 h-18 text-blue-600 ${view === "map" ? "bg-transparent pointer-events-none" : "bg-blue-50"}`}
 		>
-			<img src="/logo.png" alt="" className="md:w-16 md:h-16 w-12 h-12" />
+			<a href="/">
+				<img src="/logo.png" alt="" className="md:w-16 md:h-16 w-12 h-12" />
+			</a>
 
 			<a href="/admin" className="pointer-events-auto pt-1.25">
 				<Login_icon size="28" />

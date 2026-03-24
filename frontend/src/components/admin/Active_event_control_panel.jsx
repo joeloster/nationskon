@@ -8,12 +8,15 @@ import post_one_in_one_out from "../../api/posts/post_one_in_one_out.js";
 import post_queue_range from "../../api/posts/post_queue_range.js";
 import update_active_event_comment from "../../api/patches/update_active_event_comment.js";
 import { use_admin_page_context } from "../../contexts/Admin_page_context.jsx";
-import Event_type from "./Event_type.jsx";
+import Event_card from "./Event_card.jsx";
 import Toggle from "../Toggle.jsx";
 import Loader from "../Loader.jsx";
 import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";
 import Back_icon from "../../icons/Back_icon.jsx";
+import post_table_availability from "../../api/posts/post_table_availability.js";
+
+// måste refaktoriseras, delas upp, har inte orkat
 
 function Active_event_control_panel({ nation }) {
 	const comment_ref = useRef(null);
@@ -22,20 +25,35 @@ function Active_event_control_panel({ nation }) {
 
 	const [initial_queue_range, set_initial_queue_range] = useState([0, 0]);
 	const [queue_range, set_queue_range] = useState([0, 0]);
+	const [initial_oioo, set_initial_oioo] = useState(false);
 	const [oioo, set_oioo] = useState(false);
+	const [initial_comment, set_initial_comment] = useState("");
 	const [comment, set_comment] = useState("");
+	const [initial_table_availability, set_initial_table_availability] = useState("");
+	const [table_availability, set_table_availability] = useState("");
 
 	const [queue_range_updated, set_queue_range_updated] = useState(false);
 	const [oioo_updated, set_oioo_updated] = useState(false);
 	const [comment_updated, set_comment_updated] = useState(false);
+	const [table_availability_updated, set_table_availability_updated] = useState(false);
 
-	const [is_loading_ooio, set_is_loading_ooio] = useState(true);
 	const [is_loading_event, set_is_loading_event] = useState(true);
+	const [is_loading_ooio, set_is_loading_ooio] = useState(true);
 	const [is_loading_comment, set_is_loading_comment] = useState(true);
 
-	const values_updated = queue_range_updated || oioo_updated || comment_updated;
+	const values_updated = queue_range_updated || oioo_updated || comment_updated || table_availability_updated;
 
 	const to10 = [Math.floor(queue_range[0] / 10) * 10, Math.floor(queue_range[1] / 10) * 10];
+	const range = to10[0] === to10[1] ? `${to10[0]}` : `${to10[0]} - ${to10[1]}`;
+	const ooio_included = active_event.type === "club";
+	const table_availability_included = active_event.type === "pub" || active_event.type === "lunch";
+	const table_availability_options = ["Fullt", "1 - 2", "2 - 3", "4 - 5", "Flera"];
+
+	const show_reset_button_with_ooio_inc =
+		(queue_range_updated || oioo_updated || comment_updated || table_availability_updated) && ooio_included;
+	const show_reset_button_with_tai_inc =
+		(queue_range_updated || oioo_updated || comment_updated || table_availability_updated) &&
+		table_availability_included;
 
 	useEffect(() => {
 		if (!nation?.id) return;
@@ -51,11 +69,21 @@ function Active_event_control_panel({ nation }) {
 	useEffect(() => {
 		async function load_event_info() {
 			if (!nation?.id || !active_event?.id) return;
+
+			set_initial_queue_range([10, 30]);
+			set_queue_range([10, 30]);
+			set_initial_oioo(false);
+			set_oioo(false);
+			set_initial_comment("");
+			set_comment("");
+			set_initial_table_availability("");
+			set_table_availability("");
+
 			try {
-				const res = await get_event_info(nation.id, active_event.id);
+				const res = await get_event_info(nation.id, active_event.id, active_event.type);
 
 				if (res.ok) {
-					const { one_in_one_out, queue_range, comment } = res.data;
+					const { one_in_one_out, queue_range, comment, table_availability } = res.data;
 
 					let queue_range_formatted;
 					let queue_range_array;
@@ -65,9 +93,20 @@ function Active_event_control_panel({ nation }) {
 						queue_range_array = queue_range_formatted.split("-").map(Number);
 					}
 
-					set_initial_queue_range(queue_range_array ?? [10, 30]);
-					set_queue_range(queue_range_array ?? [10, 30]);
-					set_oioo(one_in_one_out.one_in_one_out ?? false);
+					set_initial_queue_range(queue_range_array ?? [0, 0]);
+					set_queue_range(queue_range_array ?? [0, 0]);
+
+					if (one_in_one_out.one_in_one_out !== undefined) {
+						set_initial_oioo(one_in_one_out.one_in_one_out ?? false);
+						set_oioo(one_in_one_out.one_in_one_out ?? false);
+					}
+
+					if (table_availability.availability !== undefined) {
+						set_initial_table_availability(table_availability.availability ?? "");
+						set_table_availability(table_availability.availability ?? "");
+					}
+
+					set_initial_comment(comment.comment ?? "");
 					set_comment(comment.comment ?? "");
 				}
 			} catch (error) {
@@ -80,6 +119,17 @@ function Active_event_control_panel({ nation }) {
 
 		load_event_info();
 	}, [nation?.id, active_event?.id]);
+
+	function reset_changes() {
+		set_queue_range_updated(false);
+		set_oioo_updated(false);
+		set_comment_updated(false);
+		set_table_availability_updated(false);
+		set_queue_range(initial_queue_range);
+		set_oioo(initial_oioo);
+		set_comment(initial_comment);
+		set_table_availability(initial_table_availability);
+	}
 
 	function handle_one_in_one_out() {
 		set_oioo((prev) => !prev);
@@ -96,9 +146,17 @@ function Active_event_control_panel({ nation }) {
 		set_comment_updated(true);
 	}
 
+	function handle_table_availability(table_availability) {
+		set_table_availability(table_availability);
+		set_table_availability_updated(true);
+	}
+
 	async function handle_update() {
 		set_button_content(<Loader color={"#FFFFFF"} size={20} />);
 		set_initial_queue_range(queue_range);
+		set_initial_oioo(oioo);
+		set_initial_comment(comment);
+		set_initial_table_availability(table_availability);
 
 		let res_one = true;
 		if (oioo_updated) {
@@ -115,13 +173,26 @@ function Active_event_control_panel({ nation }) {
 
 		let string_to_post = `${to10[0]} - ${to10[1]}`;
 
-		if (to10[0] === to10[1]) {
+		if (to10[0] === to10[1] && to10[0] === 0) {
+			string_to_post = `${to10[0]} - ${to10[1]}`;
+		} else if (to10[0] === to10[1]) {
 			string_to_post = `${to10[0]} - ${to10[1] + 10}`;
 		}
 
-		const res_three = await post_queue_range({ queue_range: string_to_post, event_id: active_event.id });
+		let res_three = true;
+		if (queue_range_updated) {
+			res_three = await post_queue_range({ queue_range: string_to_post, event_id: active_event.id });
+		}
 
-		const success = res_one && res_two && res_three;
+		let res_four = true;
+		if (table_availability_updated) {
+			res_four = await post_table_availability({
+				table_availability: table_availability,
+				event_id: active_event.id,
+			});
+		}
+
+		const success = res_one && res_two && res_three && res_four;
 		const message = success ? <Check_icon /> : <X_icon />;
 
 		setTimeout(() => {
@@ -131,6 +202,7 @@ function Active_event_control_panel({ nation }) {
 				set_oioo_updated(false);
 				set_queue_range_updated(false);
 				set_comment_updated(false);
+				set_table_availability_updated(false);
 			}, 600);
 		}, 600);
 	}
@@ -157,36 +229,39 @@ function Active_event_control_panel({ nation }) {
 		<div className="flex flex-col gap-4 w-full text-gray-700">
 			<p className="flex items-center text-lg h-16">Aktivt event</p>
 			<div className="flex flex-col gap-2">
-				<Event_type event={active_event} />
+				<Event_card event={active_event} />
 
 				<div className="flex flex-col rounded-lg shadow border border-gray-100 bg-gray-50 p-4 gap-6">
-					<div className="flex items-center gap-4">
-						<p className="uppercase text-xs">En in en ut</p>
+					{ooio_included && (
+						<div className="flex items-center justify-between">
+							<div className="flex items-center gap-4">
+								<p className="uppercase text-xs">En in en ut</p>
 
-						{is_loading_ooio ? (
-							<Loader color="#2563eb" size={20} />
-						) : (
-							<Toggle size={32} setter={handle_one_in_one_out} value={oioo} />
-						)}
-					</div>
+								{is_loading_ooio ? (
+									<Loader color="#2563eb" size={20} />
+								) : (
+									<Toggle size={32} setter={handle_one_in_one_out} value={oioo} />
+								)}
+							</div>
+							{show_reset_button_with_ooio_inc && (
+								<button onClick={() => reset_changes()} className="pr-3 text-sm text-red-800">
+									<Back_icon size="16" />
+								</button>
+							)}
+						</div>
+					)}
 
 					<div className="flex flex-col gap-2">
 						<div className="flex items-center justify-between">
 							<div className="flex items-center gap-4 uppercase text-xs">
 								<p>Uppskatta personer i kön</p>
 								<div className="bg-gray-100 py-1 px-3 w-22 rounded-full text-center border border-gray-200">
-									<p className="text-green-700 text-sm">{`${to10[0]} - ${to10[1]}`}</p>
+									<p className="text-green-700 text-sm">{range}</p>
 								</div>
 							</div>
 
-							{queue_range_updated && (
-								<button
-									onClick={() => {
-										set_queue_range_updated(false);
-										set_queue_range(initial_queue_range);
-									}}
-									className="pr-3 text-sm text-red-800"
-								>
+							{show_reset_button_with_tai_inc && (
+								<button onClick={() => reset_changes()} className="pr-3 text-sm text-red-800">
 									<Back_icon size="16" />
 								</button>
 							)}
@@ -202,6 +277,23 @@ function Active_event_control_panel({ nation }) {
 								step={1}
 							/>
 						</div>
+
+						{table_availability_included && (
+							<div className="flex flex-col gap-4 uppercase text-xs">
+								<p>Uppskatta antalet kediga bord</p>
+								<div className="flex flex-wrap gap-4">
+									{table_availability_options.map((option, index) => (
+										<button
+											key={index}
+											onClick={() => handle_table_availability(option)}
+											className={`bg-gray-100 py-1 px-3 w-22 rounded-full text-center border border-gray-200 ${table_availability === option ? "bg-gray-200 border-gray-300" : "bg-gray-100 border-gray-200"}`}
+										>
+											<p className="text-blue-600 text-sm">{option}</p>
+										</button>
+									))}
+								</div>
+							</div>
+						)}
 					</div>
 
 					{is_loading_comment ? (

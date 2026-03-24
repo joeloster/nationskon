@@ -16,6 +16,7 @@ function Nation_marker({ nation, onclick, unlock_map }) {
 		});
 	}, [nation.id]);
 
+	// fixa en lunch icon
 	const icon = generate_logo(
 		nation_type.type ? (nation_type.type === "pub" ? "/pins/bar.png" : "/pins/klubb.png") : "/pins/nation.png",
 	);

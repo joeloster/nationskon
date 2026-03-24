@@ -63,7 +63,7 @@ function Login_page() {
 						<input
 							ref={input_ref_one}
 							type="text"
-							placeholder="t.ex. lunds-nation"
+							placeholder="t.ex. Lunds-nation"
 							value={username}
 							onChange={(e) => set_username(e.target.value)}
 							className="bg-gray-50 rounded-lg p-2 border border-gray-200 outline-none focus:outline-none focus:border-gray-300 text-gray-500"
@@ -83,7 +83,7 @@ function Login_page() {
 							<input
 								ref={input_ref_two}
 								type={show_password ? "text" : "password"}
-								placeholder="t.ex. 02745"
+								placeholder="t.ex. 04x5ha"
 								value={password}
 								onChange={(e) => set_password(e.target.value)}
 								className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300"

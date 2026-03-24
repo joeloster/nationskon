@@ -9,13 +9,24 @@ import Map_icon from "../../icons/Map_icon.jsx";
 import Comment_icon from "../../icons/Comment_icon.jsx";
 import Pub_icon from "../../icons/Pub_icon.jsx";
 import Club_icon from "../../icons/Club_icon.jsx";
+import Lunch_icon from "../../icons/Lunch_icon.jsx";
+import Table_icon from "../../icons/Table_icon.jsx";
 
 function Nation_info({ nation, type, wrapper_style }) {
 	const [queue_range, set_queue_range] = useState({});
 	const [one_in_one_out, set_one_in_one_out] = useState({ one_in_one_out: false, updated_at: "" });
 	const [comment, set_comment] = useState({ comment: "", updated_at: "" });
+	const [table_availability, set_table_availability] = useState({ availability: "", created_at: "" });
 
-	const times = [queue_range?.updated_at, comment?.updated_at, one_in_one_out?.updated_at]
+	const one_in_one_out_included = type && type.type === "club";
+	const table_availability_included = type && (type.type === "pub" || type.type === "lunch");
+
+	const times = [
+		queue_range?.updated_at,
+		comment?.updated_at,
+		one_in_one_out?.updated_at,
+		table_availability?.created_at,
+	]
 		.filter(Boolean)
 		.map((t) => new Date(t + "Z"));
 
@@ -27,18 +38,23 @@ function Nation_info({ nation, type, wrapper_style }) {
 		timeZone: "Europe/Stockholm",
 	});
 
-	const update = local_time.slice(-8).slice(0, 5);
+	const updated_at = local_time.slice(-8).slice(0, 5);
 
 	useEffect(() => {
 		async function load_event_info() {
 			if (!nation?.id || !type?.id) return;
 
-			const res = await get_event_info(nation.id, type && type.id);
+			const res = await get_event_info(nation.id, type && type.id, type && type.type);
 
 			if (res.ok) {
-				const { one_in_one_out, queue_range, comment } = res.data;
+				const { one_in_one_out, queue_range, comment, table_availability } = res.data;
 
-				set_one_in_one_out(one_in_one_out ?? { one_in_one_out: false, updated_at: "" });
+				if (one_in_one_out.one_in_one_out !== undefined)
+					set_one_in_one_out(one_in_one_out ?? { one_in_one_out: false, updated_at: "" });
+
+				if (table_availability.availability !== undefined)
+					set_table_availability(table_availability ?? { availability: "", created_at: "" });
+
 				set_queue_range(queue_range ?? {});
 				set_comment(comment ?? { comment: "", updated_at: "" });
 			}
@@ -46,6 +62,14 @@ function Nation_info({ nation, type, wrapper_style }) {
 
 		load_event_info();
 	}, [nation?.id, type?.id]);
+
+	function no_updates_text() {
+		if (!queue_range.queue_range && !one_in_one_out.one_in_one_out && one_in_one_out_included) {
+			return <p className="px-2 text-gray-500 text-sm">Ingen registrerad uppskattning av köläget</p>;
+		} else if (!queue_range.queue_range && !table_availability.availability && table_availability_included) {
+			return <p className="px-2 text-gray-500 text-sm">Ingen registrerad uppskattning av platssituationen</p>;
+		}
+	}
 
 	if (type) {
 		return (
@@ -63,7 +87,13 @@ function Nation_info({ nation, type, wrapper_style }) {
 									</div>
 								</div>
 								<div className="flex items-center gap-2 text-gray-600">
-									{type.type === "pub" ? <Pub_icon size="18" /> : <Club_icon size="18" />}
+									{type.type === "pub" ? (
+										<Pub_icon size="18" />
+									) : type.type === "club" ? (
+										<Club_icon size="18" />
+									) : (
+										<Lunch_icon size="18" />
+									)}
 									<p className="break-all">{type.name}</p>
 								</div>
 							</div>
@@ -84,24 +114,32 @@ function Nation_info({ nation, type, wrapper_style }) {
 				</div>
 
 				<div className="flex flex-col gap-4 p-4">
-					{update && (
+					{updated_at && (
 						<div className="flex gap-3 text-sm text-gray-500 px-2">
 							<p>Uppdaterad</p>
-							{update}
+							{updated_at}
 						</div>
 					)}
 					<div className="flex items-center gap-2">
-						{queue_range.queue_range && <Time_table_item queue_range={queue_range} />}
-						{one_in_one_out.one_in_one_out && (
+						{queue_range.queue_range && <Time_table_item queue_range={queue_range.queue_range} />}
+
+						{one_in_one_out_included && one_in_one_out.one_in_one_out && (
 							<div className="flex gap-4 items-center rounded-full bg-red-50 py-0.5 px-3 text-red-500 w-fit">
 								<One_in_one_out_icon size="22" />
 								<p className="text-lg">En in en ut</p>
 							</div>
 						)}
+
+						{table_availability_included && table_availability.availability && (
+							<div className="flex gap-4 items-center rounded-full bg-purple-50 py-0.5 px-3 text-purple-600 w-fit">
+								<Table_icon size="26" />
+								<p className="text-lg">{table_availability.availability}</p>
+							</div>
+						)}
 					</div>
-					{!queue_range.queue_range && !one_in_one_out.one_in_one_out && (
-						<p className="px-2 text-gray-500 text-sm">Ingen registrerad uppskattning av köläget</p>
-					)}
+
+					{no_updates_text()}
+
 					{comment.comment !== "" && (
 						<div className="flex items-start gap-4 px-2 text-gray-500">
 							<div className="pt-0.5">

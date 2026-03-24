@@ -6,6 +6,7 @@ import X_icon from "../../icons/X_icon.jsx";
 import Check_icon from "../../icons/Check_icon.jsx";
 import Pub_icon from "../../icons/Pub_icon.jsx";
 import Club_icon from "../../icons/Club_icon.jsx";
+import Lunch_icon from "../../icons/Lunch_icon.jsx";
 import Time_range_picker from "./Time_range_picker.jsx";
 
 function Create_event_panel({ callback }) {
@@ -51,13 +52,23 @@ function Create_event_panel({ callback }) {
 	}, []);
 
 	function Type_alt({ type, type_img }) {
+		function generate_content() {
+			switch (type) {
+				case "pub":
+					return "Pub";
+				case "club":
+					return "Klubb";
+				case "lunch":
+					return "Lunch";
+			}
+		}
 		return (
 			<button
 				onClick={() => set_event_type(type)}
 				className={`flex gap-2 items-center justify-center w-full p-2 rounded-lg border text-sm grow ${event_type === type ? "bg-gray-200 border-gray-300" : "bg-gray-50 border-gray-200"}`}
 			>
 				{type_img}
-				{type === "pub" ? "Pub" : "Klubb"}
+				{generate_content()}
 			</button>
 		);
 	}
@@ -80,6 +91,7 @@ function Create_event_panel({ callback }) {
 				<div className="flex gap-4">
 					<Type_alt type={"pub"} type_img={<Pub_icon size="16" />} />
 					<Type_alt type={"club"} type_img={<Club_icon size="16" />} />
+					<Type_alt type={"lunch"} type_img={<Lunch_icon size="16" />} />
 				</div>
 			</div>
 

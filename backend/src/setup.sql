@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS queue_updates;
 DROP TABLE IF EXISTS nation_status;
 DROP TABLE IF EXISTS nation_types;
 DROP TABLE IF EXISTS active_event_comments;
+DROP TABLE IF EXISTS table_availability;
 
 CREATE TABLE nations (
     id TEXT PRIMARY KEY,
@@ -32,7 +33,7 @@ CREATE TABLE queue_updates (
     nation_type_id TEXT NOT NULL,
     queue_range TEXT NOT NULL,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (nation_id) REFERENCES nations(id),
+    FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
     FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
 );
 
@@ -43,7 +44,7 @@ CREATE TABLE nation_status (
     one_in_one_out BOOLEAN DEFAULT 0,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (nation_id, nation_type_id),
-    FOREIGN KEY (nation_id) REFERENCES nations(id),
+    FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
     FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
 );
 
@@ -54,7 +55,17 @@ CREATE TABLE active_event_comments (
     comment TEXT NOT NULL,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(nation_id, nation_type_id),
-    FOREIGN KEY (nation_id) REFERENCES nations(id),
+    FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
+    FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
+);
+
+CREATE TABLE table_availability (
+    id TEXT PRIMARY KEY,
+    nation_id TEXT NOT NULL,
+    nation_type_id TEXT NOT NULL,
+    availability TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
     FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
 );
 
@@ -67,7 +78,7 @@ CREATE TABLE nation_types (
     active BOOLEAN DEFAULT 0,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (nation_id) REFERENCES nations(id),
+    FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
     UNIQUE (nation_id, name)
 );
 

@@ -111,6 +111,7 @@ export function select_active_nation_type(nation_id) {
 export function set_active_nation_type(nation_id, event_id) {
 	if (!nation_id || !event_id) throw new Error("Invalid arguments");
 
+	// vid flera aktiva parallella event ska alla inte sättas till 0
 	db.prepare("UPDATE nation_types SET active = 0 WHERE nation_id = ?").run(nation_id);
 	db.prepare("UPDATE nation_types SET active = 1, updated_at = CURRENT_TIMESTAMP WHERE nation_id = ? AND id = ?").run(
 		nation_id,
@@ -121,7 +122,7 @@ export function set_active_nation_type(nation_id, event_id) {
 export function insert_nation_type(nation_id, type, name, open_hours) {
 	if (!nation_id || !type || !name || !open_hours) throw new Error("Invalid arguments");
 
-	const valid_types = ["club", "pub"];
+	const valid_types = ["club", "pub", "lunch"];
 
 	if (!valid_types.includes(type)) throw new Error("Invalid arguments");
 
@@ -186,4 +187,35 @@ export function select_admin(username) {
 	const data = db.prepare("SELECT * FROM admins WHERE username = ?").get(username);
 
 	return data;
+}
+
+export function insert_table_availability(nation_id, event_id, availability) {
+	if (!nation_id || !event_id || !availability) throw new Error("Invalid arguments");
+
+	db.prepare("INSERT INTO table_availability (id, nation_id, nation_type_id, availability) VALUES (?, ?, ?, ?)").run(
+		crypto.randomUUID(),
+		nation_id,
+		event_id,
+		availability,
+	);
+}
+
+export function select_table_availability(nation_id, event_id) {
+	if (!nation_id || !event_id) throw new Error("Invalid arguments");
+
+	const data = db
+		.prepare(
+			`
+		SELECT availability, created_at
+		FROM table_availability
+		WHERE nation_id = ?
+		AND nation_type_id = ?
+		AND created_at >= datetime('now', '-8 hours')
+		ORDER BY created_at DESC
+		LIMIT 1
+	`,
+		)
+		.get(nation_id, event_id);
+
+	return data ?? { availability: undefined, created_at: "" };
 }
