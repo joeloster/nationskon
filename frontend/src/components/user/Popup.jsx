@@ -4,15 +4,15 @@ import load_data from "../../misc/load_data.js";
 import get_active_nation_type from "../../api/gets/get_active_nation_type.js";
 import Nation_info from "./Nation_info.jsx";
 
-export default function Droppy({ nation, on_close }) {
+function Popup({ nation, on_close }) {
 	const [nation_type, set_nation_type] = useState({});
 	const [visible, set_visible] = useState(false);
 
-	const droppy_ref = useRef(null);
+	const popup_ref = useRef(null);
 
 	useEffect(() => {
 		function handle_click_outside(event) {
-			if (droppy_ref.current && !droppy_ref.current.contains(event.target)) {
+			if (popup_ref.current && !popup_ref.current.contains(event.target)) {
 				on_close();
 			}
 		}
@@ -36,7 +36,7 @@ export default function Droppy({ nation, on_close }) {
 
 	return (
 		<div
-			ref={droppy_ref}
+			ref={popup_ref}
 			className={`fixed bottom-0 z-10 left-1/2 -translate-x-1/2 h-85! rounded-t-2xl w-full max-w-160 bg-white
 					transition-transform duration-300 ease-out flex flex-col
 					${visible ? "translate-y-0" : "translate-y-full"}`}
@@ -51,3 +51,5 @@ export default function Droppy({ nation, on_close }) {
 		</div>
 	);
 }
+
+export default Popup;

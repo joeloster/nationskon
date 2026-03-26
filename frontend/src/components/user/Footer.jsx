@@ -10,7 +10,7 @@ function Footer({ observer_ref }) {
 			</div>
 			<div className="flex flex-col gap-2 px-2 text-xs text-gray-500">
 				<p>
-					Nationskön ger inga garantier. I samarbete med nationerna strävar vi efter så goda prognoser som
+					Nationskön.se ger inga garantier. I samarbete med nationerna strävar vi efter så goda prognoser som
 					möjligt.
 				</p>
 				<p>

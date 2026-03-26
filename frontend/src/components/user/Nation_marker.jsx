@@ -16,10 +16,20 @@ function Nation_marker({ nation, onclick, unlock_map }) {
 		});
 	}, [nation.id]);
 
-	// fixa en lunch icon
-	const icon = generate_logo(
-		nation_type.type ? (nation_type.type === "pub" ? "/pins/bar.png" : "/pins/klubb.png") : "/pins/nation.png",
-	);
+	function generate_path(event_type) {
+		switch (event_type) {
+			case "club":
+				return "/pins/club.png";
+			case "pub":
+				return "pins/pub.png";
+			case "lunch":
+				return "/pins/lunch.png";
+			default:
+				return "/pins/nation.png";
+		}
+	}
+	const path = generate_path(nation_type.type);
+	const icon = generate_logo(path);
 
 	return (
 		<Marker

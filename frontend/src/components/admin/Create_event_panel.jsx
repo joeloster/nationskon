@@ -68,7 +68,7 @@ function Create_event_panel({ callback }) {
 		return (
 			<button
 				onClick={() => set_event_type(type)}
-				className={`flex gap-2 items-center justify-center w-full p-2 rounded-lg border text-sm grow ${event_type === type ? "bg-gray-200 border-gray-300" : "bg-gray-50 border-gray-200"}`}
+				className={`flex gap-2 items-center justify-center w-full p-2 rounded-lg border text-sm grow ${event_type === type ? "bg-gray-300 border-gray-400" : "bg-gray-50 border-gray-200"}`}
 			>
 				{type_img}
 				{generate_content()}
@@ -87,7 +87,7 @@ function Create_event_panel({ callback }) {
 					onChange={(e) => set_event_name(e.target.value)}
 					placeholder="namn"
 					type="text"
-					className="border border-gray-200 rounded-lg text-base p-2 bg-gray-50 text-gray-500 outline-none focus:outline-none focus:border-gray-300 placeholder:text-base w-full"
+					className="border border-gray-200 rounded-lg text-base p-2 bg-gray-50 text-gray-700 outline-none focus:outline-none focus:border-gray-300 placeholder:text-base w-full"
 				/>
 			</div>
 

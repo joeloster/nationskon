@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 
 import get_event_info from "../../api/gets/get_event_info.js";
+import { use_user_page_context } from "../../contexts/User_page_context.jsx";
 import One_in_one_out_icon from "../../icons/One_in_one_out_icon.jsx";
 import Time_table_item from "./Time_table_item.jsx";
 import No_event_icon from "../../icons/No_event_icon.jsx";
@@ -13,6 +14,7 @@ import Lunch_icon from "../../icons/Lunch_icon.jsx";
 import Table_icon from "../../icons/Table_icon.jsx";
 
 function Nation_info({ nation, type, wrapper_style }) {
+	const { view } = use_user_page_context();
 	const [queue_range, set_queue_range] = useState({});
 	const [one_in_one_out, set_one_in_one_out] = useState({ one_in_one_out: false, updated_at: "" });
 	const [comment, set_comment] = useState({ comment: "", updated_at: "" });
@@ -74,7 +76,9 @@ function Nation_info({ nation, type, wrapper_style }) {
 	if (type) {
 		return (
 			<div className={wrapper_style + " overflow-y-auto"}>
-				<div className="flex flex-col gap-6 p-4 items-start">
+				<div
+					className={`flex flex-col gap-6 p-4 items-start bg-gray-50 ${view === "list" ? "rounded-t-lg" : "rounded-t-2xl"}`}
+				>
 					<div className="flex flex-col gap-4 w-full">
 						<div className="flex gap-6 w-full">
 							<img src={`/nationer/${nation.logo_url}`} alt="" style={{ width: 60, height: 60 }} />
@@ -140,8 +144,10 @@ function Nation_info({ nation, type, wrapper_style }) {
 					{no_updates_text()}
 
 					{comment.comment !== "" && (
-						<div className="flex items-center gap-2 px-1 text-gray-500">
-							<Comment_icon size="24" />
+						<div className="flex items-start gap-2 px-1 text-gray-500">
+							<div>
+								<Comment_icon size="24" />
+							</div>
 
 							<p className="break-all">{comment.comment}</p>
 						</div>
@@ -163,7 +169,7 @@ function Nation_info({ nation, type, wrapper_style }) {
 					</div>
 				</div>
 			</div>
-			<div className="grow flex flex-col gap-1 items-center justify-center pt-6">
+			<div className="grow flex flex-col gap-1 items-center justify-center pt-6 pb-2">
 				<No_event_icon size="30" />
 				<p>Inget aktivt event</p>
 			</div>

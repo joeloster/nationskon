@@ -23,7 +23,7 @@ function List_view({ nations, observer_ref }) {
 						<Nation_item
 							key={n.id}
 							nation={n}
-							wrapper_style={"rounded-lg shadow h-auto w-full md:w-2/3 p-2 bg-white text-gray-700"}
+							wrapper_style={"rounded-lg shadow h-auto w-full md:w-2/3 bg-white text-gray-700"}
 						/>
 					);
 				})}

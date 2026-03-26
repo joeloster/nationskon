@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import { MAP_KEY } from "../../misc/consts.js";
 import { DEV_MAP_KEY } from "../../misc/consts.js";
 import Nation_marker from "./Nation_marker.jsx";
-import Droppy from "./Droppy.jsx";
+import Popup from "./Popup.jsx";
 
 function Map_view({ nations, set_hidden_nav }) {
 	const [locked_nation, set_locked_nation] = useState(null);
@@ -102,7 +102,7 @@ function Map_view({ nations, set_hidden_nav }) {
 					);
 				})}
 			</MapContainer>
-			{locked_nation && <Droppy nation={locked_nation} on_close={unlock_map} />}
+			{locked_nation && <Popup nation={locked_nation} on_close={unlock_map} />}
 		</div>
 	);
 }

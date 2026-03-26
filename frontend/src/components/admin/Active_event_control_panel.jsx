@@ -280,13 +280,13 @@ function Active_event_control_panel({ nation }) {
 
 						{table_availability_included && (
 							<div className="flex flex-col gap-4 uppercase text-xs">
-								<p>Uppskatta antalet kediga bord</p>
+								<p>Uppskatta antalet lediga bord</p>
 								<div className="flex flex-wrap gap-4">
 									{table_availability_options.map((option, index) => (
 										<button
 											key={index}
 											onClick={() => handle_table_availability(option)}
-											className={`bg-gray-100 py-1 px-3 w-22 rounded-full text-center border border-gray-200 ${table_availability === option ? "bg-gray-200 border-gray-300" : "bg-gray-100 border-gray-200"}`}
+											className={`bg-gray-100 py-1 px-3 w-22 rounded-full text-center border border-gray-200 ${table_availability === option ? "bg-gray-300 border-gray-400" : "bg-gray-100 border-gray-200"}`}
 										>
 											<p className="text-blue-600 text-sm">{option}</p>
 										</button>
