@@ -111,7 +111,6 @@ export function select_active_nation_type(nation_id) {
 export function set_active_nation_type(nation_id, event_id) {
 	if (!nation_id || !event_id) throw new Error("Invalid arguments");
 
-	// vid flera aktiva parallella event ska alla inte sättas till 0
 	db.prepare("UPDATE nation_types SET active = 0 WHERE nation_id = ?").run(nation_id);
 	db.prepare("UPDATE nation_types SET active = 1, updated_at = CURRENT_TIMESTAMP WHERE nation_id = ? AND id = ?").run(
 		nation_id,
@@ -218,4 +217,15 @@ export function select_table_availability(nation_id, event_id) {
 		.get(nation_id, event_id);
 
 	return data ?? { availability: undefined, created_at: "" };
+}
+
+export function insert_user_report(nation_id, event_id, value) {
+	if (!nation_id || !event_id || !value) throw new Error("Invalid arguments");
+
+	db.prepare("INSERT INTO user_reports (id, nation_id, nation_type_id, value) VALUES (?, ?, ?, ?)").run(
+		crypto.randomUUID(),
+		nation_id,
+		event_id,
+		value,
+	);
 }

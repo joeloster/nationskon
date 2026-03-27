@@ -47,7 +47,7 @@ function Active_event_control_panel({ nation }) {
 	const range = to10[0] === to10[1] ? `${to10[0]}` : `${to10[0]} - ${to10[1]}`;
 	const ooio_included = active_event.type === "club";
 	const table_availability_included = active_event.type === "pub" || active_event.type === "lunch";
-	const table_availability_options = ["Fullt", "1 - 2", "2 - 3", "4 - 5", "Flera"];
+	const table_availability_options = ["Inga lediga", "1 - 2", "2 - 3", "4 - 5", "Flera lediga"];
 
 	const show_reset_button_with_ooio_inc =
 		(queue_range_updated || oioo_updated || comment_updated || table_availability_updated) && ooio_included;
@@ -286,9 +286,9 @@ function Active_event_control_panel({ nation }) {
 										<button
 											key={index}
 											onClick={() => handle_table_availability(option)}
-											className={`bg-gray-100 py-1 px-3 w-22 rounded-full text-center border border-gray-200 ${table_availability === option ? "bg-gray-300 border-gray-400" : "bg-gray-100 border-gray-200"}`}
+											className={`bg-gray-100 py-1 px-3 w-26 rounded-full text-center border border-gray-200 ${table_availability === option ? "bg-gray-300 border-gray-400" : "bg-gray-100 border-gray-200"}`}
 										>
-											<p className="text-blue-600 text-sm">{option}</p>
+											<p className="text-blue-600 text-[13px]">{option}</p>
 										</button>
 									))}
 								</div>

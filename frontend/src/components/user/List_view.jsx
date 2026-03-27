@@ -17,13 +17,13 @@ function List_view({ nations, observer_ref }) {
 
 	return (
 		<div className="relative top-18 flex flex-col items-center gap-4 bg-blue-50">
-			<div className="flex flex-col items-center gap-4 w-full p-2">
+			<div className="flex flex-col items-center gap-6 w-full p-2">
 				{nations.map((n) => {
 					return (
 						<Nation_item
 							key={n.id}
 							nation={n}
-							wrapper_style={"rounded-lg shadow h-auto w-full md:w-2/3 bg-white text-gray-700"}
+							wrapper_style={"rounded-lg shadow-md h-auto w-full md:w-2/3 bg-white text-gray-700"}
 						/>
 					);
 				})}

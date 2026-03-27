@@ -14,9 +14,10 @@ function Footer({ observer_ref }) {
 					möjligt.
 				</p>
 				<p>
-					Stämmer inte prognosen? Rapportera gärna under aktuellt event. Tillsammans ser vi till att nyttja
-					vår tid INNE på nationerna.
+					Stämmer inte prognosen? Rapportera gärna vid aktuellt event. Tillsammans ser vi till att nyttja vår
+					tid INNE på nationerna.
 				</p>
+				<p>Vid övrig kontakt:</p>
 				<div className="flex items-center gap-2">
 					<Mail_icon size="16" />
 					<p>contact@nationskön.se</p>

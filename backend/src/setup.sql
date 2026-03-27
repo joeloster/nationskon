@@ -5,6 +5,7 @@ DROP TABLE IF EXISTS nation_status;
 DROP TABLE IF EXISTS nation_types;
 DROP TABLE IF EXISTS active_event_comments;
 DROP TABLE IF EXISTS table_availability;
+DROP TABLE IF EXISTS user_reports;
 
 CREATE TABLE nations (
     id TEXT PRIMARY KEY,
@@ -80,6 +81,16 @@ CREATE TABLE nation_types (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
     UNIQUE (nation_id, name)
+);
+
+CREATE TABLE user_reports (
+    id TEXT PRIMARY KEY,
+    nation_id TEXT NOT NULL,
+    nation_type_id NOT NULL,
+    value INTEGER NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (nation_id) REFERENCES nations(id),
+    FOREIGN KEY (nation_type_id) REFERENCES nation_types(id)
 );
 
 INSERT INTO admins (id, email, username, password_hash, nation_id) VALUES ('78b9c6d1-651a-483f-97ef-eff320534a3c', 'joeloster@example.com', 'dev', 'REDACTED_BCRYPT_HASH', 'ec8c9fbc-b2d3-407c-a39d-8f17ddbd6ff1');

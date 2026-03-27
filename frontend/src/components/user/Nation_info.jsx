@@ -12,13 +12,16 @@ import Pub_icon from "../../icons/Pub_icon.jsx";
 import Club_icon from "../../icons/Club_icon.jsx";
 import Lunch_icon from "../../icons/Lunch_icon.jsx";
 import Table_icon from "../../icons/Table_icon.jsx";
+import Report_icon from "../../icons/Report_icon.jsx";
+import Report_popup from "./Report_popup.jsx";
 
-function Nation_info({ nation, type, wrapper_style }) {
+function Nation_info({ nation, type, wrapper_style, report_popup_ref }) {
 	const { view } = use_user_page_context();
 	const [queue_range, set_queue_range] = useState({});
 	const [one_in_one_out, set_one_in_one_out] = useState({ one_in_one_out: false, updated_at: "" });
 	const [comment, set_comment] = useState({ comment: "", updated_at: "" });
 	const [table_availability, set_table_availability] = useState({ availability: "", created_at: "" });
+	const [show_report_popup, set_show_report_popup] = useState(false);
 
 	const one_in_one_out_included = type && type.type === "club";
 	const table_availability_included = type && (type.type === "pub" || type.type === "lunch");
@@ -76,6 +79,13 @@ function Nation_info({ nation, type, wrapper_style }) {
 	if (type) {
 		return (
 			<div className={wrapper_style + " overflow-y-auto"}>
+				<Report_popup
+					report_popup_ref={report_popup_ref}
+					nation={nation}
+					event_type={type}
+					is_open={show_report_popup}
+					setter={set_show_report_popup}
+				/>
 				<div
 					className={`flex flex-col gap-6 p-4 items-start bg-gray-50 ${view === "list" ? "rounded-t-lg" : "rounded-t-2xl"}`}
 				>
@@ -106,17 +116,20 @@ function Nation_info({ nation, type, wrapper_style }) {
 
 					<div className="flex flex-col gap-1 w-full">
 						<div className="flex items-center gap-3 text-green-600">
-							<Clock_icon size="20" />
-							<p className="text-gray-500">{type.open_hours}</p>
-						</div>
-
-						<div className="flex items-center gap-3 text-green-600">
 							<Map_icon size="20" />
 							<p className="text-gray-500">{nation.address}</p>
 						</div>
+						<div className="flex items-center justify-between">
+							<div className="flex items-center gap-3 text-green-600">
+								<Clock_icon size="20" />
+								<p className="text-gray-500">{type.open_hours}</p>
+							</div>
+							<button onClick={() => set_show_report_popup(true)} className="text-gray-500 pr-2">
+								<Report_icon size="20" />
+							</button>
+						</div>
 					</div>
 				</div>
-
 				<div className="flex flex-col gap-4 p-4">
 					{updated_at && (
 						<p className="text-sm text-gray-500 px-1">

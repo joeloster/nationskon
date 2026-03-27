@@ -3,6 +3,7 @@ import post_queue_range from "../funcs/api/posts/post_queue_range.js";
 import post_one_in_one_out from "../funcs/api/posts/post_one_in_one_out.js";
 import post_nation_type from "../funcs/api/posts/post_nation_type.js";
 import post_table_availability from "../funcs/api/posts/post_table_availability.js";
+import post_user_report from "../funcs/api/posts/post_user_report.js";
 import get_all_nations from "../funcs/api/gets/get_all_nations.js";
 import get_nation from "../funcs/api/gets/get_nation.js";
 import get_all_nation_types from "../funcs/api/gets/get_all_nation_types.js";
@@ -15,8 +16,10 @@ import update_nation_type_comment from "../funcs/api/patches/update_nation_type_
 import login from "../funcs/auth/login.js";
 import logout from "../funcs/auth/logout.js";
 import authenticate_admin from "../middleware/authenticate_admin.js";
-import rate_limit_public from "../middleware/rate_limit.js";
+import rate_limit_public from "../middleware/rate_limit_public.js";
+import rate_limit_user_reports from "../middleware/rate_limit_user_reports.js";
 import super_admin_router from "./super_admin_router.js";
+import authenticate_super_admin from "../middleware/authenticate_super_admin.js";
 
 const router = express.Router();
 
@@ -29,6 +32,7 @@ router.post("/post_queue_range", authenticate_admin, post_queue_range);
 router.post("/post_one_in_one_out", authenticate_admin, post_one_in_one_out);
 router.post("/post_nation_type", authenticate_admin, post_nation_type);
 router.post("/post_table_availability", authenticate_admin, post_table_availability);
+router.post("/post_user_report", rate_limit_user_reports, post_user_report);
 router.get("/get_all_nations", rate_limit_public, get_all_nations);
 router.get("/get_nation", authenticate_admin, get_nation);
 router.get("/get_all_nation_types/:nation_id", authenticate_admin, get_all_nation_types);
@@ -38,6 +42,6 @@ router.delete("/delete_nation_type/:event_id", authenticate_admin, delete_nation
 router.patch("/activate_nation_type", authenticate_admin, update_activate_nation_type);
 router.patch("/deactivate_nation_type", authenticate_admin, update_deactivate_nation_type);
 router.patch("/update_event_comment", authenticate_admin, update_nation_type_comment);
-router.use("/admin", super_admin_router);
+router.use("/admin", authenticate_super_admin, super_admin_router);
 
 export default router;

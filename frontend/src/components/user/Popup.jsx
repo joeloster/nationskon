@@ -9,10 +9,14 @@ function Popup({ nation, on_close }) {
 	const [visible, set_visible] = useState(false);
 
 	const popup_ref = useRef(null);
+	const report_popup_ref = useRef(null);
 
 	useEffect(() => {
 		function handle_click_outside(event) {
-			if (popup_ref.current && !popup_ref.current.contains(event.target)) {
+			const in_popup = popup_ref.current?.contains(event.target);
+			const in_report_popup = report_popup_ref.current?.contains(event.target);
+
+			if (!in_popup && !in_report_popup) {
 				on_close();
 			}
 		}
@@ -46,6 +50,7 @@ function Popup({ nation, on_close }) {
 					nation={nation}
 					type={nation_type.type ? nation_type : undefined}
 					wrapper_style="flex flex-col gap-2 text-gray-700"
+					report_popup_ref={report_popup_ref}
 				/>
 			</div>
 		</div>
