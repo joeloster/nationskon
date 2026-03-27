@@ -97,8 +97,9 @@ function Report_popup({ nation, event_type, is_open, setter, report_popup_ref })
 				</div>
 
 				<button
+					disabled={value === null}
 					onClick={() => handle_report()}
-					className="w-full h-12 bg-blue-600 rounded-lg text-white flex items-center justify-center"
+					className="w-full h-12 bg-blue-600 rounded-lg text-white flex items-center justify-center disabled:opacity-50"
 				>
 					{button_content}
 				</button>
