@@ -83,7 +83,7 @@ function Login_page() {
 							<input
 								ref={input_ref_two}
 								type={show_password ? "text" : "password"}
-								placeholder="t.ex. 04x5ha"
+								placeholder="t.ex. A04x5haF"
 								value={password}
 								onChange={(e) => set_password(e.target.value)}
 								className="bg-gray-50 rounded-lg p-2 border border-gray-200 w-full outline-none focus:outline-none focus:border-gray-300 text-base placeholder:text-base"
