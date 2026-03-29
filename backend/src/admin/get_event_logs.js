@@ -14,6 +14,8 @@ function get_event_logs(req, res) {
 			return res.status(400).json({ message: "Invalid table" });
 		}
 
+		const timestamp_col = table === "crowd_level" ? "created_at" : "updated_at";
+
 		const params = [nation_id, event_id];
 		let query = `
             SELECT * FROM ${table}
@@ -27,19 +29,19 @@ function get_event_logs(req, res) {
 			}
 
 			query += `
-				AND time(updated_at, '+1 hour') 
+				AND time(${timestamp_col}, '+1 hour') 
 				BETWEEN ?
 				AND ?
 			`;
 			params.push(from_time, to_time);
 		} else {
 			if (from_date) {
-				query += ` AND datetime(updated_at, '+1 hour') >= ?`;
+				query += ` AND datetime(${timestamp_col}, '+1 hour') >= ?`;
 				params.push(from_date);
 			}
 
 			if (to_date) {
-				query += ` AND datetime(updated_at, '+1 hour') <= ?`;
+				query += ` AND datetime(${timestamp_col}, '+1 hour') <= ?`;
 				params.push(to_date);
 			}
 		}
