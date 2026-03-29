@@ -1,10 +1,9 @@
 DROP TABLE IF EXISTS nations;
+DROP TABLE IF EXISTS crowd_level;
 DROP TABLE IF EXISTS admins;
-DROP TABLE IF EXISTS queue_updates;
 DROP TABLE IF EXISTS nation_status;
 DROP TABLE IF EXISTS nation_types;
 DROP TABLE IF EXISTS active_event_comments;
-DROP TABLE IF EXISTS table_availability;
 DROP TABLE IF EXISTS user_reports;
 
 CREATE TABLE nations (
@@ -17,6 +16,16 @@ CREATE TABLE nations (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE crowd_level (
+    id TEXT PRIMARY KEY,
+    nation_id TEXT NOT NULL,
+    nation_type_id NOT NULL,
+    level INTEGER NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
+    FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
+);
+
 CREATE TABLE admins (
     id TEXT PRIMARY KEY,
     email TEXT NOT NULL,
@@ -26,16 +35,6 @@ CREATE TABLE admins (
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE
-);
-
-CREATE TABLE queue_updates (
-    id TEXT PRIMARY KEY,
-    nation_id TEXT NOT NULL,
-    nation_type_id TEXT NOT NULL,
-    queue_range TEXT NOT NULL,
-    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
-    FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
 );
 
 CREATE TABLE nation_status (
@@ -56,16 +55,6 @@ CREATE TABLE active_event_comments (
     comment TEXT NOT NULL,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(nation_id, nation_type_id),
-    FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
-    FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
-);
-
-CREATE TABLE table_availability (
-    id TEXT PRIMARY KEY,
-    nation_id TEXT NOT NULL,
-    nation_type_id TEXT NOT NULL,
-    availability TEXT NOT NULL,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
     FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
 );

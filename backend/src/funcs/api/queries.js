@@ -1,28 +1,29 @@
 import db from "../../db.js";
 
-export function insert_queue_range(nation_id, event_id, queue_range) {
-	if (!nation_id || !event_id || !queue_range) throw new Error("Invalid arguments");
+export function insert_crowd_level(nation_id, event_id, crowd_level) {
+	if (!nation_id || !event_id || !crowd_level) throw new Error("Invalid arguments");
 
-	db.prepare("INSERT INTO queue_updates (id, nation_id, nation_type_id, queue_range) VALUES (?, ?, ?, ?)").run(
+	db.prepare("INSERT INTO crowd_level (id, nation_id, nation_type_id, level) VALUES (?, ?, ?, ?)").run(
 		crypto.randomUUID(),
 		nation_id,
 		event_id,
-		queue_range,
+		crowd_level,
 	);
 }
-
-export function select_latest_queue_range(nation_id, event_id) {
-	if (!nation_id || !event_id) throw new Error("Invalid arguments");
+export function select_crowd_level(nation_id, event_id) {
+	if (!nation_id || !event_id) throw new Error("Invald arguments");
 
 	const data = db
 		.prepare(
 			`
-            SELECT * 
-            FROM queue_updates 
-            WHERE nation_id = ? 
-            AND nation_type_id = ? 
-            AND updated_at >= datetime('now', '-8 hours') 
-            ORDER BY updated_at DESC LIMIT 1`,
+		SELECT level, created_at
+		FROM crowd_level
+		WHERE nation_id = ?
+		AND nation_type_id = ?
+		AND created_at >= datetime('now', '-8 hours')
+		ORDER BY created_at DESC
+		LIMIT 1
+	`,
 		)
 		.get(nation_id, event_id);
 
@@ -186,37 +187,6 @@ export function select_admin(username) {
 	const data = db.prepare("SELECT * FROM admins WHERE username = ?").get(username);
 
 	return data;
-}
-
-export function insert_table_availability(nation_id, event_id, availability) {
-	if (!nation_id || !event_id || !availability) throw new Error("Invalid arguments");
-
-	db.prepare("INSERT INTO table_availability (id, nation_id, nation_type_id, availability) VALUES (?, ?, ?, ?)").run(
-		crypto.randomUUID(),
-		nation_id,
-		event_id,
-		availability,
-	);
-}
-
-export function select_table_availability(nation_id, event_id) {
-	if (!nation_id || !event_id) throw new Error("Invalid arguments");
-
-	const data = db
-		.prepare(
-			`
-		SELECT availability, created_at
-		FROM table_availability
-		WHERE nation_id = ?
-		AND nation_type_id = ?
-		AND created_at >= datetime('now', '-8 hours')
-		ORDER BY created_at DESC
-		LIMIT 1
-	`,
-		)
-		.get(nation_id, event_id);
-
-	return data ?? { availability: undefined, created_at: "" };
 }
 
 export function insert_user_report(nation_id, event_id, value) {

@@ -1,8 +1,7 @@
 import express from "express";
-import post_queue_range from "../funcs/api/posts/post_queue_range.js";
+import post_crowd_level from "../funcs/api/posts/post_crowd_level.js";
 import post_one_in_one_out from "../funcs/api/posts/post_one_in_one_out.js";
 import post_nation_type from "../funcs/api/posts/post_nation_type.js";
-import post_table_availability from "../funcs/api/posts/post_table_availability.js";
 import post_user_report from "../funcs/api/posts/post_user_report.js";
 import get_all_nations from "../funcs/api/gets/get_all_nations.js";
 import get_nation from "../funcs/api/gets/get_nation.js";
@@ -28,10 +27,9 @@ router.get("/verify", authenticate_admin, (req, res) => {
 	res.status(200).json({ message: "OK" });
 });
 router.post("/logout", logout);
-router.post("/post_queue_range", authenticate_admin, post_queue_range);
+router.post("/post_crowd_level", authenticate_admin, post_crowd_level);
 router.post("/post_one_in_one_out", authenticate_admin, post_one_in_one_out);
 router.post("/post_nation_type", authenticate_admin, post_nation_type);
-router.post("/post_table_availability", authenticate_admin, post_table_availability);
 router.post("/post_user_report", rate_limit_user_reports, post_user_report);
 router.get("/get_all_nations", rate_limit_public, get_all_nations);
 router.get("/get_nation", authenticate_admin, get_nation);

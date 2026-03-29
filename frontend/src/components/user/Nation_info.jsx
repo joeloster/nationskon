@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import get_event_info from "../../api/gets/get_event_info.js";
 import { use_user_page_context } from "../../contexts/User_page_context.jsx";
 import One_in_one_out_icon from "../../icons/One_in_one_out_icon.jsx";
-import Time_table_item from "./Time_table_item.jsx";
 import No_event_icon from "../../icons/No_event_icon.jsx";
 import Clock_icon from "../../icons/Clock_icon.jsx";
 import Map_icon from "../../icons/Map_icon.jsx";
@@ -11,27 +10,24 @@ import Comment_icon from "../../icons/Comment_icon.jsx";
 import Pub_icon from "../../icons/Pub_icon.jsx";
 import Club_icon from "../../icons/Club_icon.jsx";
 import Lunch_icon from "../../icons/Lunch_icon.jsx";
-import Table_icon from "../../icons/Table_icon.jsx";
 import Report_icon from "../../icons/Report_icon.jsx";
 import Report_popup from "./Report_popup.jsx";
 
 function Nation_info({ nation, type, wrapper_style, report_popup_ref }) {
 	const { view } = use_user_page_context();
-	const [queue_range, set_queue_range] = useState({});
+	const [crowd_level, set_crowd_level] = useState({ level: null, created_at: "" });
 	const [one_in_one_out, set_one_in_one_out] = useState({ one_in_one_out: false, updated_at: "" });
 	const [comment, set_comment] = useState({ comment: "", updated_at: "" });
-	const [table_availability, set_table_availability] = useState({ availability: "", created_at: "" });
 	const [show_report_popup, set_show_report_popup] = useState(false);
 
 	const one_in_one_out_included = type && type.type === "club";
-	const table_availability_included = type && (type.type === "pub" || type.type === "lunch");
+	const crowd_level_css_config = {
+		1: { bg: "bg-green-50", text: "text-green-600", dot: "bg-green-600", content: "Lågt tryck" },
+		2: { bg: "bg-yellow-50", text: "text-yellow-500", dot: "bg-yellow-500", content: "Medel tryck" },
+		3: { bg: "bg-red-50", text: "text-red-500", dot: "bg-red-500", content: "Högt tryck" },
+	};
 
-	const times = [
-		queue_range?.updated_at,
-		comment?.updated_at,
-		one_in_one_out?.updated_at,
-		table_availability?.created_at,
-	]
+	const times = [comment?.updated_at, one_in_one_out?.updated_at, crowd_level?.created_at]
 		.filter(Boolean)
 		.map((t) => new Date(t + "Z"));
 
@@ -52,15 +48,12 @@ function Nation_info({ nation, type, wrapper_style, report_popup_ref }) {
 			const res = await get_event_info(nation.id, type && type.id, type && type.type);
 
 			if (res.ok) {
-				const { one_in_one_out, queue_range, comment, table_availability } = res.data;
+				const { one_in_one_out, comment, crowd_level } = res.data;
 
 				if (one_in_one_out.one_in_one_out !== undefined)
 					set_one_in_one_out(one_in_one_out ?? { one_in_one_out: false, updated_at: "" });
 
-				if (table_availability.availability !== undefined)
-					set_table_availability(table_availability ?? { availability: "", created_at: "" });
-
-				set_queue_range(queue_range ?? {});
+				set_crowd_level(crowd_level ?? { level: null, created_at: "" });
 				set_comment(comment ?? { comment: "", updated_at: "" });
 			}
 		}
@@ -69,10 +62,10 @@ function Nation_info({ nation, type, wrapper_style, report_popup_ref }) {
 	}, [nation?.id, type?.id]);
 
 	function no_updates_text() {
-		if (!queue_range.queue_range && !one_in_one_out.one_in_one_out && one_in_one_out_included) {
-			return <p className="px-2 text-gray-500 text-sm">Ingen registrerad uppskattning av köläget</p>;
-		} else if (!queue_range.queue_range && !table_availability.availability && table_availability_included) {
-			return <p className="px-2 text-gray-500 text-sm">Ingen registrerad uppskattning av platssituationen</p>;
+		if (!crowd_level.level && !one_in_one_out.one_in_one_out && !comment.comment && one_in_one_out_included) {
+			return <p className="px-1 text-gray-500 text-sm">Ingen registrerad uppskattning av köläget</p>;
+		} else if (!crowd_level.level && !comment.comment) {
+			return <p className="px-1 text-gray-500 text-sm">Ingen registrerad uppskattning av platssituationen</p>;
 		}
 	}
 
@@ -137,19 +130,23 @@ function Nation_info({ nation, type, wrapper_style, report_popup_ref }) {
 						</p>
 					)}
 					<div className="flex items-center gap-2">
-						{queue_range.queue_range && <Time_table_item queue_range={queue_range.queue_range} />}
+						{crowd_level.level && (
+							<div
+								className={`flex gap-4 items-center rounded-full py-0.5 px-3 w-fit ${crowd_level_css_config[crowd_level.level].bg}`}
+							>
+								<div
+									className={`h-4 w-4 rounded-full ${crowd_level_css_config[crowd_level.level].dot}`}
+								></div>
+								<p className={`text-lg ${crowd_level_css_config[crowd_level.level].text}`}>
+									{crowd_level_css_config[crowd_level.level].content}
+								</p>
+							</div>
+						)}
 
 						{one_in_one_out_included && one_in_one_out.one_in_one_out && (
 							<div className="flex gap-4 items-center rounded-full bg-red-50 py-0.5 px-3 text-red-500 w-fit">
 								<One_in_one_out_icon size="22" />
 								<p className="text-lg">En in en ut</p>
-							</div>
-						)}
-
-						{table_availability_included && table_availability.availability && (
-							<div className="flex gap-4 items-center rounded-full bg-purple-50 py-0.5 px-3 text-purple-600 w-fit">
-								<Table_icon size="26" />
-								<p className="text-lg">{table_availability.availability}</p>
 							</div>
 						)}
 					</div>

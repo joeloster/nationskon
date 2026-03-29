@@ -8,7 +8,7 @@ function get_event_logs(req, res) {
 			return res.status(400).json({ message: "Invalid arguments" });
 		}
 
-		const valid_tables = ["queue_updates", "nation_status", "active_event_comments"];
+		const valid_tables = ["crowd_level", "nation_status", "active_event_comments"];
 
 		if (!valid_tables.includes(table)) {
 			return res.status(400).json({ message: "Invalid table" });
