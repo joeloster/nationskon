@@ -27,7 +27,7 @@ function Nation_info({ nation, type, wrapper_style, report_popup_ref }) {
 	const table_availability_included = type && (type.type === "pub" || type.type === "lunch");
 
 	const times = [
-		queue_range?.updated_at,
+		queue_range?.created_at,
 		comment?.updated_at,
 		one_in_one_out?.updated_at,
 		table_availability?.created_at,
@@ -69,10 +69,15 @@ function Nation_info({ nation, type, wrapper_style, report_popup_ref }) {
 	}, [nation?.id, type?.id]);
 
 	function no_updates_text() {
-		if (!queue_range.queue_range && !one_in_one_out.one_in_one_out && one_in_one_out_included) {
-			return <p className="px-2 text-gray-500 text-sm">Ingen registrerad uppskattning av köläget</p>;
-		} else if (!queue_range.queue_range && !table_availability.availability && table_availability_included) {
-			return <p className="px-2 text-gray-500 text-sm">Ingen registrerad uppskattning av platssituationen</p>;
+		if (!queue_range.queue_range && !one_in_one_out.one_in_one_out && !comment.comment && one_in_one_out_included) {
+			return <p className="px-1 text-gray-500 text-sm">Ingen registrerad uppskattning av köläget</p>;
+		} else if (
+			!queue_range.queue_range &&
+			!table_availability.availability &&
+			!comment.comment &&
+			table_availability_included
+		) {
+			return <p className="px-1 text-gray-500 text-sm">Ingen registrerad uppskattning av platssituationen</p>;
 		}
 	}
 

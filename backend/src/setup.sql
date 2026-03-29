@@ -33,7 +33,7 @@ CREATE TABLE queue_updates (
     nation_id TEXT NOT NULL,
     nation_type_id TEXT NOT NULL,
     queue_range TEXT NOT NULL,
-    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (nation_id) REFERENCES nations(id) ON DELETE CASCADE,
     FOREIGN KEY (nation_type_id) REFERENCES nation_types(id) ON DELETE CASCADE
 );

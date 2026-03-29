@@ -21,8 +21,8 @@ export function select_latest_queue_range(nation_id, event_id) {
             FROM queue_updates 
             WHERE nation_id = ? 
             AND nation_type_id = ? 
-            AND updated_at >= datetime('now', '-8 hours') 
-            ORDER BY updated_at DESC LIMIT 1`,
+            AND created_at >= datetime('now', '-8 hours') 
+            ORDER BY created_at DESC LIMIT 1`,
 		)
 		.get(nation_id, event_id);
 

@@ -70,8 +70,8 @@ function Active_event_control_panel({ nation }) {
 		async function load_event_info() {
 			if (!nation?.id || !active_event?.id) return;
 
-			set_initial_queue_range([10, 30]);
-			set_queue_range([10, 30]);
+			set_initial_queue_range([0, 0]);
+			set_queue_range([0, 0]);
 			set_initial_oioo(false);
 			set_oioo(false);
 			set_initial_comment("");
