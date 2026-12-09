@@ -2,8 +2,6 @@ import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer } from "react-leaflet";
 import { useState, useEffect, useRef } from "react";
 
-import { MAP_KEY } from "../../misc/consts.js";
-import { DEV_MAP_KEY } from "../../misc/consts.js";
 import Nation_marker from "./Nation_marker.jsx";
 import Popup from "./Popup.jsx";
 
@@ -87,7 +85,7 @@ function Map_view({ nations, set_hidden_nav }) {
 			>
 				<TileLayer
 					attribution='&copy; <a href="http://jawg.io">Jawg</a>'
-					url={`https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=${DEV_MAP_KEY}`}
+					url={`https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=${import.meta.env.VITE_MAP_KEY}`}
 				/>
 				{nations.map((n) => {
 					return (

@@ -1,5 +1,5 @@
 import L from "leaflet";
-import { MAP_ICON_SIZE } from "./consts.js";
+import { MAP_ICON_SIZE } from "./constants.js";
 
 function generate_logo(logo_url) {
 	if (logo_url === "") return;

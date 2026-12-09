@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { JWT_SECRET } from "../consts.js";
+import { JWT_SECRET } from "../config.js";
 
 function authenticate_admin(req, res, next) {
 	try {

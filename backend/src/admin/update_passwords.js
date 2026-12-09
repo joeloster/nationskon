@@ -2,8 +2,7 @@ import bcrypt from "bcrypt";
 import resend from "../resend.js";
 import db from "../db.js";
 import generate_password from "./scripts/generate_password.js";
-import { EMAIL } from "../consts.js";
-import { DEV_EMAIL } from "../consts.js";
+import { EMAIL_FROM } from "../config.js";
 
 async function update_passwords(req, res) {
 	try {
@@ -15,7 +14,7 @@ async function update_passwords(req, res) {
 			const new_password = generate_password(5);
 
 			const response = await resend.emails.send({
-				from: DEV_EMAIL,
+				from: EMAIL_FROM,
 				to: admin.email,
 				subject: "Veckans nya lösenord",
 				html: `<p>Tjena! Här kommer ert nya lösenord för veckan: <strong>${new_password}</strong></p>`,

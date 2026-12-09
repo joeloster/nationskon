@@ -1,4 +1,4 @@
-import { BRAND } from "../../misc/consts.js";
+import { BRAND } from "../../misc/constants.js";
 import Mail_icon from "../../icons/Mail_icon.jsx";
 
 function Footer({ observer_ref }) {

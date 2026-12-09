@@ -24,6 +24,7 @@ app.use(
 	}),
 );
 
+// Trust the one proxy in front of us (nginx) so req.ip is the visitor's IP, not 127.0.0.1.
 app.set("trust proxy", 1);
 
 app.use("/api", router);

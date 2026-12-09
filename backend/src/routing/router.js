@@ -18,12 +18,13 @@ import logout from "../funcs/auth/logout.js";
 import authenticate_admin from "../middleware/authenticate_admin.js";
 import rate_limit_public from "../middleware/rate_limit_public.js";
 import rate_limit_user_reports from "../middleware/rate_limit_user_reports.js";
+import rate_limit_login from "../middleware/rate_limit_login.js";
 import super_admin_router from "./super_admin_router.js";
 import authenticate_super_admin from "../middleware/authenticate_super_admin.js";
 
 const router = express.Router();
 
-router.post("/login", login);
+router.post("/login", rate_limit_login, login);
 router.get("/verify", authenticate_admin, (req, res) => {
 	res.status(200).json({ message: "OK" });
 });

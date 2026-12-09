@@ -1,7 +1,6 @@
 import { Resend } from "resend";
-import { RESEND_KEY } from "./consts.js";
-import { DEV_RESEND_KEY } from "./consts.js";
+import { RESEND_API_KEY } from "./config.js";
 
-const resend = new Resend(DEV_RESEND_KEY);
+const resend = new Resend(RESEND_API_KEY);
 
 export default resend;

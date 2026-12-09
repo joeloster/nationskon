@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import { select_admin } from "../api/queries.js";
-import { JWT_SECRET } from "../../consts.js";
+import { JWT_SECRET } from "../../config.js";
 
 async function login(req, res) {
 	try {
